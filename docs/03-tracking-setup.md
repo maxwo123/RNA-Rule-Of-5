@@ -1,103 +1,85 @@
-# Tracking Setup
+# Keeping Track
 
-How to track skills and tasks across a 10-month project without the tracking itself becoming the project.
+How to stay organized over 10 months without the organizing itself becoming the project.
 
 ---
 
-## The two-layer approach
+## Two places, two jobs
 
-| Layer | Lives in | Purpose | Updated |
+| | Where | What it's for | How often |
 |---|---|---|---|
-| **Source of truth** | [`../SKILLS.md`](../SKILLS.md) in this repo | Skills with evidence links. Version-controlled, survives everything, is part of your credential. | When you finish a skill |
-| **Working surface** | Notion | Daily task board, hours logged, reading queue, calendar view. Nice to look at, easy to update from your phone. | Daily/weekly |
+| **The official record** | [`../SKILLS.md`](../SKILLS.md) in this repo | Skills, with links proving you learned them. Saved forever, part of what people will judge your work by. | When you finish a skill |
+| **Day-to-day** | Notion | Task list, hours, reading queue, calendar. Nicer to look at, easy to update from your phone. | Weekly |
 
-**Why both:** Notion is a better daily interface, but it isn't part of your portfolio and it isn't version-controlled. A PI will look at your GitHub repo, not your Notion. So the repo holds the record; Notion holds the workflow.
+**Why both:** Notion is a better daily workspace, but it isn't part of what you show people and it doesn't keep a history. A professor will look at your GitHub, not your Notion.
 
-**If you only do one, do the repo.** `SKILLS.md` with real evidence links is worth more than the prettiest Notion dashboard.
-
----
-
-## Notion MCP — current status
-
-⚠️ **The Notion MCP server was not connected in the Claude Code session that generated this repo.** If you had it configured, it wasn't active here.
-
-To connect it:
-
-```bash
-claude mcp add --transport http notion https://mcp.notion.com/mcp
-```
-
-Then run `/mcp` inside Claude Code to complete the OAuth flow in your browser. Once connected, ask Claude to create and populate the databases directly — no CSV import needed.
-
-Check what's connected at any time with:
-
-```bash
-claude mcp list
-```
+**If you only do one, do the repo.** `SKILLS.md` with real links beats the prettiest dashboard.
 
 ---
 
-## Manual import (works right now, no MCP required)
+## Setting up Notion
 
-Two CSV files are ready in [`../notion/`](../notion/):
+You already have Notion connected to Claude Code, but it didn't load in the session where these files were written. Run `/mcp` to check its status and reconnect it. Once it's working, just ask Claude to build the databases directly — you won't need the CSV files below.
 
-- **`skills-tracker.csv`** — 50 skills with module, phase, category, hours, and a "Why It Matters" column
-- **`project-tasks.csv`** — 44 tasks mapped to work packages with target dates
+### If you'd rather do it by hand
 
-### To import
+Two files are ready in [`../notion/`](../notion/):
 
-1. In Notion, create a new page called **RNA Rule of 5**
-2. Type `/database` → **Table view** → **New database**
-3. Click the `⋯` menu at the top right → **Merge with CSV**
-4. Select the CSV file
-5. Notion will infer column types — fix these three by hand:
-   - **Status** → change to a *Select* property (Not started / In progress / Done)
-   - **Date Completed** / **Target Date** → change to a *Date* property
-   - **Hours** → change to a *Number* property
+- **`skills-tracker.csv`** — 50 skills with module, phase, hours, and why each one matters
+- **`project-tasks.csv`** — 44 tasks with target dates
 
-### Recommended views once imported
+**To import:**
 
-**Skills database:**
-- **Board grouped by Phase** — your default. Shows Summer/Fall/Winter/Spring columns.
-- **Board grouped by Category** — shows the shape of what you're learning (Programming / Cheminformatics / Statistics / ML / Communication). Useful when someone asks "what are you actually good at?"
-- **Table filtered to Status = In progress** — what you're working on right now, nothing else.
+1. Make a new Notion page called **RNA Rule of 5**
+2. Type `/database` and pick **Table view**
+3. Click the `⋯` menu at the top right, then **Merge with CSV**
+4. Pick the file
+5. Notion will guess the column types. Fix three by hand: **Status** should be a *Select*, the date columns should be *Date*, and **Hours** should be a *Number*.
 
-**Tasks database:**
-- **Calendar by Target Date** — makes the 10-month timeline feel real
-- **Board grouped by Work Package** — mirrors the project plan
-- **Table filtered to Target Date within the next 14 days** — your weekly planning view
+### Views worth setting up
 
-### Linking the two
+**For skills:**
+- Grouped by Phase — gives you Summer / Fall / Winter / Spring columns
+- Grouped by Category — shows the shape of what you're learning, useful when someone asks what you're actually good at
+- Filtered to "in progress" — just what you're doing now
 
-Add a **Relation** property on the Tasks database pointing at Skills. Then each task shows which skills it exercises, and each skill shows the tasks that produced its evidence. This takes about five minutes and is the single most useful bit of Notion structure here.
+**For tasks:**
+- Calendar view — makes the timeline feel real
+- Filtered to the next 14 days — your weekly planning view
+
+**Worth five minutes:** add a Relation property linking tasks to skills. Then each task shows which skills it builds, and each skill shows the work that proves it.
 
 ---
 
-## Weekly rhythm
+## Fifteen minutes a week
 
-Fifteen minutes, once a week. That's the whole system.
+That's the whole system.
 
-1. **Log hours** in the learning log at the bottom of `SKILLS.md` — one or two sentences on what you did and what broke.
-2. **Move any completed skill** to ✅ in `SKILLS.md` *with an evidence link*. No link, no checkmark.
-3. **Update the progress table** at the top of `SKILLS.md`.
-4. **Look at the next 14 days** in the Notion calendar view and pick the next three tasks.
-5. **Commit and push.** The commit history becomes a record of consistent work, which is itself evidence.
+1. **Write in the learning log** at the bottom of `SKILLS.md` — a sentence or two on what you did and what broke.
+2. **Tick off any finished skill**, with a link. No link, no tick.
+3. **Update the progress table** at the top.
+4. **Look at the next two weeks** and pick your next three tasks.
+5. **Save and push your work.** Your commit history becomes proof of steady effort, which counts for something on its own.
 
-The learning log matters more than it looks. When you write the methods section eight months from now — or when a PI says *"walk me through what you did"* — that log is the difference between reconstructing from memory and reading it off the page.
-
----
-
-## Ship something every month
-
-The milestones in [`01-project-plan.md`](01-project-plan.md) are spaced roughly six weeks apart, and each produces a visible artifact. Long solo projects die from invisibility, not difficulty. Some ways to stay visible:
-
-- Push commits weekly, even small ones
-- Write a short README section when a work package completes
-- Post a figure to a lab Slack, a group chat, or your own notes
-- Tell someone what you found — explaining it out loud is how you find out whether you understand it
+The learning log matters more than it looks. Eight months from now, when you're writing your methods section or a professor asks you to walk them through the project, that log is the difference between reconstructing from memory and just reading it off the page.
 
 ---
 
-## A note on tool churn
+## Finish something every month
 
-You will be tempted to reorganize the tracking system. Obsidian, Linear, a custom dashboard, a different Notion template. **This is procrastination wearing a productivity costume.** The system above is deliberately minimal because the project is the point. If you catch yourself redesigning the tracker, go read a paper instead.
+The milestones in [`01-project-plan.md`](01-project-plan.md) are about six weeks apart, and each one produces something you can point at.
+
+Long solo projects usually die from feeling invisible, not from being too hard. So:
+
+- Push your work weekly, even small changes
+- Add a line to the README when you finish a step
+- Show a figure to someone — a friend, a group chat, anyone
+- Explain what you found out loud. That's how you discover whether you actually understand it.
+
+---
+
+## One warning
+
+At some point you'll be tempted to reorganize all of this. A different app, a better template, a custom dashboard.
+
+**That's procrastination dressed up as productivity.** The system above is deliberately minimal because the project is the point. If you catch yourself redesigning the tracker, go read a paper instead.

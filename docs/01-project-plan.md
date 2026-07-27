@@ -1,229 +1,219 @@
-# Project Plan
+# The Plan
 
-**Title (working):** *Does RNA-privileged chemical space survive a property-matched control? An artifact-controlled re-evaluation of RNA-binder-likeness rules on public data.*
+*What you're going to do, in order. Read [`00-research-brief.md`](00-research-brief.md) first if you haven't.*
 
-**Timeline:** August 2026 → June 2027 (summer sprint + two academic terms, part-time)
-**Target output:** a preprint on chemRxiv or bioRxiv, a public curated dataset with a DOI, and a reproducible codebase.
+**Working title:** *Do the "rules" for RNA-binding molecules hold up when you use a fair comparison group?*
 
----
-
-## 1. The question, stated precisely
-
-> **When "non-binders" are matched to RNA binders on basic physicochemical properties, and when assay-format artifacts and general promiscuity are controlled for, how much of the reported separation between RNA-binding and non-RNA-binding chemical space remains?**
-
-The literature reports that RNA binders are more aromatic, flatter, more lipophilic and more cationic than protein-targeted drugs, and packages this as design guidance for screening libraries. Two 2025–2026 papers show that *machine learning models* trained on these comparisons are substantially exploiting set-composition artifacts rather than RNA recognition. **Nobody has run the same control on the descriptor-level claims themselves.**
+**Timeline:** August 2026 → June 2027, part-time
+**Goal:** a preprint, a cleaned-up public dataset anyone can reuse, and code that runs
 
 ---
 
-## 2. Hypotheses
+## 1. The question, in one sentence
 
-These are written so they can be *wrong*. If you can't imagine the result that would falsify a hypothesis, it isn't one.
+> **When you compare RNA binders against non-binders that were chosen fairly, how much of the reported difference between them is still there?**
 
-| # | Hypothesis | Falsified if… |
+That's it. Everything below is a way of answering that carefully.
+
+---
+
+## 2. What you're testing
+
+These are written so they can turn out to be **wrong**. That's the point — if you can't picture the result that would prove you wrong, you haven't asked a real question.
+
+| | The idea | You'd be wrong if… |
 |---|---|---|
-| **H1** | The physicochemical separation between RNA binders and non-binders shrinks substantially when the negative set is property-matched rather than arbitrarily chosen (FDA drugs / BindingDB). | Effect sizes for the key descriptors (aromatic rings, fraction sp³, logP, charge) are statistically indistinguishable between the matched and unmatched comparisons. |
-| **H2** | A meaningful fraction of apparent "RNA-privileged" character is explained by **promiscuity / frequent-hitter behavior** in the small-molecule microarray assay, not RNA-specific recognition. | RNA-binder property signatures are unchanged after removing compounds that hit many unrelated targets, and after stratifying by number of RNA targets hit. |
-| **H3** | The **STaR rules'** enrichment on fully public data, evaluated with chemical-cluster splits and proper confidence intervals, is small (point estimate ~1.3×) and its confidence interval includes values of little practical use. | The rules show enrichment substantially and reliably above ~1.5× with a CI excluding 1.0, robust across splits. |
-| **H4** | Whatever signal survives is **not uniform across RNA structural classes** (hairpin, bulge, internal loop, G-quadruplex, riboswitch) or across **assay types**. | Property signatures are statistically consistent across structural classes and assay formats. |
+| **H1** | The differences between RNA binders and non-binders get much smaller when you use a fair comparison group instead of FDA-approved drugs. | The differences stay about the same size no matter which comparison group you use. |
+| **H2** | A lot of what looks like "RNA-binding character" is really just "this molecule is sticky and binds everything." | Removing the sticky molecules doesn't change the picture at all. |
+| **H3** | The STaR rules barely beat random guessing on public data, and you can't be confident they beat it at all. | The rules reliably do much better than random, with the uncertainty range clearly excluding "no better than random." |
+| **H4** | Whatever signal survives isn't the same across different RNA shapes or different lab techniques. | The pattern looks consistent no matter how you slice the data. |
 
-**Note the framing.** You are not trying to prove the rules are wrong. H1–H4 could all come out the other way, and that would be a *better* paper: the first independent, artifact-controlled validation of RNA-privileged chemical space on auditable public data. Both outcomes publish. That is the mark of a well-chosen question.
+**Read the framing carefully.** You are not trying to prove these rules wrong. Every one of these could come out the other way, and that would be a *better* paper — the first independent confirmation using data anyone can check.
+
+Both outcomes are publishable. That's what makes this a good question rather than a risky one.
 
 ---
 
-## 3. Why this is the right project for you specifically
+## 3. Why this project fits you
 
-| Requirement | Status |
+| What you need | Do you have it? |
 |---|---|
-| Uses only public data | ✅ ROBIN (CC BY 4.0), R-BIND SI, HARIBOSS (CC0), ChEMBL, PubChem |
-| Runs on a laptop | ✅ No GPU, no docking, no MD, no structure prediction |
-| Doesn't require prior comp-chem background | ✅ RDKit descriptors + pandas + scikit-learn + careful statistics |
-| Doesn't compete with funded labs on their turf | ✅ It's an audit, not a model. Nobody with proprietary data can scoop an audit *of public data*. |
-| Both outcomes are publishable | ✅ See §2 |
-| Bounded scope | ✅ Fixed datasets, fixed descriptor panel, fixed comparisons |
-| Teaches transferable skills | ✅ Curation, splitting, matched controls, enrichment statistics — the core competencies of computational drug discovery |
+| Data that's free and public | ✅ Everything, and it's small |
+| Runs on a laptop | ✅ No graphics card, no simulations, no supercomputer |
+| Doesn't need prior computational experience | ✅ You'll learn what you need as you go |
+| Can't get scooped by a big lab | ✅ It's an audit of public data — a company with private data can't beat you to it |
+| Works out either way | ✅ See above |
+| Small enough to finish | ✅ Fixed datasets, fixed list of properties, fixed comparisons |
 
-**The failure mode to guard against** is scope creep into model-building. If you find yourself training a graph neural network, you have left the project. Write that on a sticky note.
+**One thing to guard against.** The most likely way this project goes wrong is drifting into building a prediction model. That would put you up against funded companies with private data. If you ever find yourself training a neural network, stop and reread this section.
 
----
-
-## 4. Work packages
-
-Each WP maps onto a curriculum module (see [`02-curriculum.md`](02-curriculum.md)). You learn the skill by doing the work package — there is no separate "practice" phase.
-
-### WP0 — Reproducible foundation
-**Module 1 · ~2 weeks**
-
-- `uv` project, locked dependencies, `src/` + `notebooks/` + `data/raw|processed` structure
-- Git/GitHub workflow, `.gitignore` that keeps large raw data out of version control
-- A `data/raw/PROVENANCE.md` recording, for every file: URL, download date, SHA-256, license, and citation
-
-**Done when:** a stranger can clone the repo, run `uv sync`, and execute a notebook end-to-end.
+Write it on a sticky note: **I am checking other people's work, not building a model.**
 
 ---
 
-### WP1 — Data acquisition
-**Module 2 · ~1 week**
+## 4. The work, step by step
 
-Download and checksum:
-- ROBIN (GitHub CSVs + Figshare)
-- R-BIND 2.0 supporting information spreadsheets
-- HARIBOSS compound export
-- A ChEMBL protein-binder reference set (via `chembl_webresource_client`)
-- FDA-approved drug set (for replicating the original comparison)
+Each step lines up with a module in [`02-curriculum.md`](02-curriculum.md). You learn the skill *by doing the step* — there's no separate practice phase.
 
-**Deliverable:** `data/raw/` populated, `PROVENANCE.md` complete.
+### Step 0 — Get set up
+**Module 1 · about 2 weeks**
 
-**First real finding to record:** resolve the R-BIND 2.0 count discrepancy (153 vs 164 vs 175). Write down the actual number and how you determined it. This goes in the paper's methods.
+Install Python, set up the folders, learn enough git to save your work.
 
----
+You'll create a folder structure where `data/raw` is never edited by hand, and every change happens in code. And you'll keep a file recording where every dataset came from — the link, the date you downloaded it, and its license.
 
-### WP2 — Curation and standardization pipeline
-**Module 3 · ~3 weeks · This is the most important WP in the project**
-
-Build `src/curate.py` — a single script, raw → clean parquet, zero manual steps:
-
-1. Parse SMILES; log and quarantine failures
-2. `rdMolStandardize`: `Normalizer` → `LargestFragmentChooser` (salt strip) → `Uncharger` → canonical tautomer
-3. Deduplicate on **InChIKey after standardization**, never on raw SMILES
-4. Apply explicit inclusion filters (MW range, element whitelist) with a logged count at each step
-5. Emit a curation log: N in, N out, N lost at each stage, and why
-
-**Done when:** the log shows a nonzero loss at multiple stages and you can explain every one. *If your log says "3,412 in, 3,412 out," you did it wrong.*
+**Done when:** someone else could download your project and run it.
 
 ---
 
-### WP3 — Replication checkpoint 🚩
-**Module 4 · ~2 weeks · Go/no-go gate**
+### Step 1 — Get the data
+**Module 2 · about 1 week**
 
-**Before doing anything novel, reproduce the published result.** Compute the R-BIND-vs-FDA property comparison from Morgan 2017 / R-BIND 2.0 and check whether you recover:
+Download ROBIN, the R-BIND spreadsheets, some structural data, and a set of protein-binding molecules to compare against.
 
-- fraction sp³ significantly lower in R-BIND (p<0.001)
-- aromatic rings significantly higher (p<0.001)
-- logP higher
-- stereocenters lower
-- MW/TPSA/rotatable bonds *not* significant in the n=104 set
-
-**Why this gate exists:** if you cannot reproduce a known answer, every novel result you produce afterwards is uninterpretable. This is also the single most valuable thing a self-taught beginner can have — a ground truth to check yourself against.
-
-**Done when:** you have a table comparing your numbers to the published numbers, and any discrepancy is explained (different descriptor implementation, different standardization, different compound count).
+**Also in this step:** figure out how many molecules are actually in R-BIND. The paper says 153, the spreadsheet has 164 rows, another source says 175. Nobody has sorted this out publicly. Whatever you find goes into your paper.
 
 ---
 
-### WP4 — Property-matched decoy construction
-**Module 5 · ~3 weeks · The methodological core**
+### Step 2 — Clean the data
+**Module 3 · about 3 weeks · the most important step in the project**
 
-Implement DUD-E-style matched decoy selection: for each RNA binder, draw N non-binders matched on molecular weight, cLogP, HBD, HBA, rotatable bonds, and net formal charge, while being *dissimilar* by ECFP4 Tanimoto (so they're property-matched but structurally distinct).
+Write one script that takes the raw files and produces a clean dataset, with no manual steps.
 
-Build **three** negative sets so the comparison is a controlled experiment, not a single number:
-- **N1 — naive:** FDA drugs (what the 2017 paper used)
-- **N2 — assay-internal:** ROBIN compounds that were screened but did *not* hit any RNA (the fairest available negative)
-- **N3 — property-matched:** decoys matched to the binders as above
+Cleaning means: reading every structure, removing the salt parts that aren't really the drug, making sure the same molecule written two different ways gets counted once, and throwing out anything unusable — while **counting and recording every molecule you drop and why**.
 
-**Deliverable:** `src/match_decoys.py` + a figure showing the property distributions of all four sets (binders, N1, N2, N3) overlaid, demonstrating the matching worked.
+**Done when:** your log shows you lost molecules at several stages and you can explain every single loss.
 
----
+If the log says "3,412 in, 3,412 out," something is wrong. Real data is never that clean.
 
-### WP5 — The core comparison 🎯
-**Module 6 · ~3 weeks**
-
-Re-run the full descriptor comparison across all three negative sets. For each of ~20 descriptors report:
-
-- Effect size (Cliff's delta or standardized mean difference) **with bootstrap confidence intervals** — *not* just p-values, which are meaningless at these sample sizes without effect sizes
-- Multiple-testing correction (Benjamini–Hochberg) across the descriptor panel
-- The degradation curve: how each effect size changes from N1 → N2 → N3
-
-**This table is the paper.** Everything before it is setup; everything after is robustness.
+> **Why this matters more than it sounds.** If your RNA binders get their salts stripped and your comparison molecules don't, you'll "discover" a difference that you created yourself. That's exactly the kind of mistake this whole project is about. Don't make it.
 
 ---
 
-### WP6 — Promiscuity and assay-artifact control
-**Module 7 · ~3 weeks**
+### Step 3 — Reproduce a known result 🚩
+**Module 4 · about 2 weeks · STOP AND CHECK HERE**
 
-- Compute, for each ROBIN hit, the number of distinct RNA targets it hit (ROBIN reports 36 targets; 36% of hits were promiscuous)
-- Cross-reference against PubChem BioAssay activity counts for general frequent-hitter behavior
-- Apply PAINS filters and aggregation alerts via RDKit
-- Re-run WP5 on the **selective** binders only (hit ≤2 targets) versus the promiscuous ones
+**Before doing anything new, get an answer somebody already published.**
 
-**The question:** is "RNA-binder-likeness" partly just "microarray-frequent-hitter-likeness"? This tests H2 and is the most novel single component of the project.
+Recalculate the original R-BIND versus FDA-drugs comparison and check that you find what they found: RNA binders flatter, more aromatic, greasier, fewer stereocenters — and molecular weight and TPSA *not* significantly different.
 
----
+**Why this checkpoint exists:** if you can't reproduce a known answer, then any new answer you produce afterwards means nothing. You'd have no way to tell a discovery from a bug.
 
-### WP7 — Rule evaluation under honest splits
-**Module 8 · ~3 weeks**
+It's also the most valuable thing a self-taught beginner can have — a right answer to check yourself against.
 
-- Implement the STaR 2-of-4 filter exactly as published
-- Evaluate on public data: pass rates, enrichment factor at 1%/5%, BEDROC, PR-AUC — each with bootstrap CIs
-- Compare against baselines: random, Lipinski Ro5, QED, and an ECFP4 + random forest model
-- Evaluate under **random / Murcko scaffold / Butina cluster** splits and report the full degradation curve
-
-**Expected:** enrichment near the ~1.3× the STaR authors themselves report on ROBIN, with a CI that tells you how seriously to take it.
+**Done when:** you have a table comparing your numbers to the published numbers, and you can explain any differences.
 
 ---
 
-### WP8 — Stratified robustness
-**Module 9 · ~2 weeks**
+### Step 4 — Build a fair comparison group
+**Module 5 · about 3 weeks · the core technique**
 
-Re-run the key comparison stratified by:
-- **RNA structural class** (from R-BIND annotations / HARIBOSS): hairpin, bulge, internal loop, G-quadruplex, dsRNA
-- **Assay type** (R-BIND records this): FID, SPR, ITC, NMR, MS, cellular
+This is the new part.
 
-⚠️ **Check the per-stratum N before committing to this WP.** R-BIND 2.0 couldn't analyze triple helices or riboswitches at all because they had <5 ligands each. If your strata are too small, report that as a finding ("the public data cannot support motif-specific rules") rather than forcing an underpowered analysis.
+For each RNA binder, find non-binder molecules that are similar in the basic ways — same rough size, same greasiness, same number of H-bond donors and acceptors — but structurally different molecules. That way, any difference you find afterwards *can't* be explained by size or greasiness, because you matched on those.
+
+You'll build **three** comparison groups so this is a controlled experiment rather than a single number:
+
+1. **The naive one** — FDA-approved drugs. What the original paper used.
+2. **The fair one** — molecules from the *same experiment* that were tested and didn't bind. Same library, same technique, same everything. These are already sitting in your ROBIN file: 24,572 tested minus 2,003 binders leaves 22,569.
+3. **The matched one** — molecules deliberately chosen to match the binders on basic properties.
+
+**Done when:** you have a figure showing all four groups' properties, where groups 1 and 3 look obviously different from each other.
 
 ---
 
-### WP9 — Write-up and release
-**Modules 10–11 · ~6 weeks**
+### Step 5 — The main result 🎯
+**Module 6 · about 3 weeks**
 
-- Deposit the curated dataset on Zenodo with a DOI, CC BY 4.0
-- Tag a release of the code
-- Write the preprint: question → data → curation (with losses) → replication check → matched-control result → robustness → limitations
-- Post to chemRxiv (chemistry-leaning) or bioRxiv
-- Email it, with the repo link, to a UCI pharm-sci or chemistry PI
+Run the same comparison against all three groups, and see how the differences change.
 
-**Candidate journals if you go further:** *J Cheminform* (Research or Data Note — most accessible high-quality venue for exactly this kind of audit), *JCIM* (explicitly hospitable to critical and negative methodology), *RNA*, *Scientific Data* (for the dataset alone).
+For each property you'll report **how big** the difference is (not just whether it's statistically detectable) along with a range showing how certain you are. You'll also correct for the fact that testing 20 properties at once gives you about one false alarm by chance.
+
+**This table is the paper.** Everything before it is setup and everything after is double-checking.
+
+---
+
+### Step 6 — Deal with the sticky molecules
+**Module 7 · about 3 weeks**
+
+Some molecules bind lots of unrelated things. One binds 21 of 27 targets in your dataset. Those aren't recognizing RNA — they're just sticky.
+
+You'll count how many targets each molecule binds, check whether it shows up as active all over other public experiments, and then rerun the main comparison using only the picky molecules.
+
+**The question:** is "looks like an RNA binder" partly just "looks sticky"? This is the most original piece of the project.
+
+The nice part: the counting is one line of code. Your data file has one column per target, so you just add up the columns.
+
+---
+
+### Step 7 — Test the STaR rules properly
+**Module 8 · about 3 weeks**
+
+Take the published 2-of-4 rule, apply it to public data, and measure how much better than random it does — with an honest uncertainty range.
+
+Compare it against simple baselines: random guessing, Lipinski's rule, and a basic prediction model.
+
+**What to expect:** something close to the ~1.3× the rule's own authors reported. Your contribution is saying how *certain* that number is, which nobody has done.
+
+---
+
+### Step 8 — Check whether the answer changes by category
+**Module 9 · about 2 weeks**
+
+Redo the key comparison separately for different RNA shapes (hairpins, G-quadruplexes, and so on) and different lab techniques.
+
+⚠️ **Count how many molecules are in each category before you analyze anything.** The R-BIND authors couldn't analyze certain RNA shapes at all because they had fewer than 5 molecules each. If your categories are too small, **say so and stop** — "the public data isn't good enough to answer this" is a legitimate and useful finding. Forcing an analysis on 4 data points is not.
+
+---
+
+### Step 9 — Write it up and share it
+**Modules 10–11 · about 6 weeks**
+
+Post your cleaned dataset publicly so it gets a permanent ID and other people can use it. Tag a version of your code. Write the paper. Post it as a preprint. Email it to a professor at UCI.
+
+Structure of the write-up: the question → where the data came from → how you cleaned it and what you lost → what you did → how you know it's not a mistake → the result with its uncertainty → what your study can't tell you.
 
 ---
 
 ## 5. Milestones
 
-| Date | Milestone | Evidence it happened |
+| When | What | How you know it happened |
 |---|---|---|
-| **Mid-Aug 2026** | Environment + repo working | Someone else can clone and run it |
-| **End Aug 2026** | All raw data downloaded and documented | `PROVENANCE.md` complete with checksums |
-| **Mid-Sep 2026** | Curation pipeline runs end-to-end | `curate.py` + curation log |
-| **End Sep 2026** | 🚩 **Replication gate passed** | Table of my numbers vs published numbers |
-| **Nov 2026** | Matched decoy sets built | Four-way property distribution figure |
-| **Dec 2026** | 🎯 **Core result in hand** | The effect-size degradation table |
-| **Feb 2027** | Promiscuity control complete | Selective vs promiscuous comparison |
-| **Mar 2027** | Rule evaluation + splits complete | Enrichment table with CIs |
-| **Apr 2027** | Full draft | 4-page preprint-format document |
-| **Jun 2027** | Preprint posted, dataset DOI issued | chemRxiv/bioRxiv link |
+| Mid-Aug 2026 | Setup working | Someone else can run your project |
+| End Aug 2026 | Data downloaded and documented | Your provenance file is complete |
+| Mid-Sep 2026 | Cleaning script works | The script plus its log |
+| End Sep 2026 | 🚩 **Reproduced a published result** | Your numbers next to theirs |
+| Nov 2026 | Fair comparison groups built | The four-group figure |
+| Dec 2026 | 🎯 **Main result** | The comparison table |
+| Feb 2027 | Sticky-molecule analysis done | Picky vs. sticky comparison |
+| Mar 2027 | Rule testing done | Enrichment table with uncertainty |
+| Apr 2027 | Full draft written | ~4 pages with 3 figures |
+| Jun 2027 | Preprint posted | A public link |
 
 ---
 
-## 6. Risks and what to do about them
+## 6. What could go wrong
 
-| Risk | Likelihood | Mitigation |
+| Risk | How likely | What to do |
 |---|---|---|
-| **Scope creep into model-building** | High | The sticky note. Re-read §3. If you're training a GNN, stop. |
-| Can't reproduce published descriptor values | Medium | Expected and fine — different RDKit versions and standardization choices shift numbers. Document the discrepancy; it becomes a methods contribution. |
-| Per-stratum N too small in WP8 | High | Pre-plan to report "the data cannot support this" as the finding. Don't force it. |
-| Someone publishes this first | Low | It's been open since Dec 2025 and nobody has taken it. If it happens, your replication + promiscuity angle is still distinct. |
-| RNAdecoyDB becomes public mid-project | Medium | This is *good* — use it as an external validation of your own matching, and cite it. Recheck quarterly. |
-| Paywalled key paper (Wen 2026) | Certain | UCI library access. Do this in week 1, not month 6. |
-| Losing motivation over a long timeline | Real | The milestones above are deliberately spaced ~6 weeks apart. Each produces a visible artifact. Ship something every month. |
+| **Drifting into building a model** | High | The sticky note. Reread section 3. |
+| Your numbers don't match the published ones | Medium | Expected, and fine. Different software versions shift things. Document the difference — that becomes part of your contribution. |
+| Categories too small in Step 8 | High | Plan from the start to report "there isn't enough data" as your finding. Don't force it. |
+| Someone publishes this first | Low | It's been open since December 2025 and nobody's taken it. Even if they did, your sticky-molecule angle is separate. |
+| A key paper is paywalled | Certain | Get UCI library access in week one, not month six. |
+| Losing motivation over 10 months | Real | The milestones are spaced about six weeks apart and each one produces something visible. Ship something every month. |
 
 ---
 
-## 7. Ground rules
+## 7. Rules to work by
 
-Adopted deliberately, because they are the habits that separate work that holds up from work that doesn't.
+These are the habits that separate work that holds up from work that doesn't.
 
-1. **`data/raw/` is read-only, forever.** Every transformation happens in code.
-2. **Restart-and-run-all before every commit.** Out-of-order notebook execution means your results are unreproducible and possibly wrong.
-3. **Log every compound you lose and why.** Curation losses are results, not embarrassments.
-4. **Effect sizes with confidence intervals, always.** A p-value without an effect size is not a finding.
-5. **Never split randomly** when a scaffold, cluster, or temporal split is available — and report all of them.
-6. **Report negative results.** "The descriptor didn't separate the classes after matching" is the most likely outcome of this project and it is the point.
-7. **State limitations before a reviewer does.** Section 7 of your preprint should be the most honest part of it.
+1. **Never edit `data/raw/` by hand.** Every change happens in code.
+2. **Restart your notebook and run it top to bottom before saving.** If you ran cells out of order, your results might not be real.
+3. **Count every molecule you throw away, and why.** Those counts go in the paper.
+4. **Always report how big a difference is, not just whether it's "significant."** A p-value alone isn't a finding.
+5. **Never split data randomly** when a better method exists — and report all the ways you tried.
+6. **Report results that don't work out.** "The difference disappeared once we controlled properly" is the most likely outcome here, and it's the whole point.
+7. **List your study's weaknesses yourself**, before anyone else does.
 8. **If you can't explain a number to a chemist in two minutes, you don't understand it yet.**

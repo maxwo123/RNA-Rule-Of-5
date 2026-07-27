@@ -1,145 +1,147 @@
 # Skills Ledger
 
-Every skill in the curriculum, with the artifact that proves I learned it.
+Every skill in the course, with proof that you actually learned it.
 
-**Rule:** a skill is only checked off when there is a **link to a commit, notebook, or file** in this repo that demonstrates it. "I read about it" is not learned. "I used it to produce a result someone else can reproduce" is learned.
+**The rule:** only tick a skill off when you can **link to something in this repo** that shows it — a saved notebook, a script, a commit. Reading about something doesn't count. Using it to produce a result someone else could reproduce does.
 
-**Status key:** ⬜ not started · 🟡 in progress · ✅ done (with evidence link)
+**Status:** ⬜ not started · 🟡 working on it · ✅ done, with a link
+
+*Unfamiliar terms are explained in [`docs/04-glossary.md`](docs/04-glossary.md).*
 
 ---
 
 ## Progress
 
-| Phase | Module | Skills | Status |
+| When | Module | Skills done | Status |
 |---|---|---|---|
-| Summer | 1 · Foundations | 0 / 7 | ⬜ |
-| Summer | 2 · Data sources | 0 / 4 | ⬜ |
-| Summer | 3 · Cheminformatics I | 0 / 5 | ⬜ |
-| Summer | 4 · Statistics + replication gate | 0 / 5 | ⬜ |
-| Fall | 5 · Similarity + matched controls | 0 / 5 | ⬜ |
-| Fall | 6 · Core analysis | 0 / 4 | ⬜ |
+| Summer | 1 · Learning to program | 0 / 7 | ⬜ |
+| Summer | 2 · Getting chemical data | 0 / 4 | ⬜ |
+| Summer | 3 · Working with molecules | 0 / 5 | ⬜ |
+| Summer | 4 · Statistics + checkpoint | 0 / 5 | ⬜ |
+| Fall | 5 · Comparing molecules | 0 / 5 | ⬜ |
+| Fall | 6 · The main result | 0 / 4 | ⬜ |
 | Fall | 7 · Machine learning | 0 / 6 | ⬜ |
-| Winter | 8 · Enrichment statistics | 0 / 4 | ⬜ |
-| Winter | 9 · Stratified analysis | 0 / 3 | ⬜ |
-| Spring | 10 · Communication | 0 / 4 | ⬜ |
-| Spring | 11 · Release | 0 / 3 | ⬜ |
+| Winter | 8 · Testing the rules | 0 / 4 | ⬜ |
+| Winter | 9 · Slicing the data | 0 / 3 | ⬜ |
+| Spring | 10 · Writing it up | 0 / 4 | ⬜ |
+| Spring | 11 · Publishing | 0 / 3 | ⬜ |
 | | **Total** | **0 / 50** | |
 
 ---
 
-## Module 1 · Foundations
+## Module 1 · Learning to program
 
-| Skill | Status | Evidence | Date |
+| Skill | Status | Proof | Date |
 |---|---|---|---|
-| Python core (types, control flow, functions, comprehensions) | ⬜ | | |
-| pandas (load, filter, groupby, merge, dedupe) | ⬜ | | |
-| matplotlib/seaborn (`fig, ax` pattern, multi-panel, 300 dpi export) | ⬜ | | |
-| Jupyter discipline (restart-and-run-all, no hidden state) | ⬜ | | |
-| git/GitHub (commit, push, `.gitignore`, read a diff) | ⬜ | | |
-| `uv` environments and lockfiles | ⬜ | | |
-| Reproducible project structure (`raw` vs `processed`) | ⬜ | | |
+| Python basics — variables, loops, decisions, functions | ⬜ | | |
+| pandas — load a table, filter it, group it, combine tables, remove duplicates | ⬜ | | |
+| Making graphs with matplotlib and seaborn | ⬜ | | |
+| Jupyter habits — restart and rerun before saving | ⬜ | | |
+| git and GitHub — save versions, put work online | ⬜ | | |
+| Setting up Python properly with `uv` | ⬜ | | |
+| Organizing a project so raw data never gets edited | ⬜ | | |
 
-## Module 2 · Chemical data sources
+## Module 2 · Getting chemical data
 
-| Skill | Status | Evidence | Date |
+| Skill | Status | Proof | Date |
 |---|---|---|---|
-| Molecular file formats (SMILES, SDF, MOL2, PDB, mmCIF) and what each loses | ⬜ | | |
-| ChEMBL API via `chembl_webresource_client` | ⬜ | | |
-| PubChem PUG-REST | ⬜ | | |
-| Provenance recording (URL, date, SHA-256, license, citation) | ⬜ | | |
+| Molecule file formats and what each one leaves out | ⬜ | | |
+| Downloading from ChEMBL with code instead of clicking | ⬜ | | |
+| Downloading from PubChem | ⬜ | | |
+| Recording where every file came from (link, date, checksum, license) | ⬜ | | |
 
-## Module 3 · Cheminformatics I
+## Module 3 · Working with molecules
 
-| Skill | Status | Evidence | Date |
+| Skill | Status | Proof | Date |
 |---|---|---|---|
-| RDKit SMILES parsing and canonicalization | ⬜ | | |
-| Molecular descriptor calculation (full panel, batched) | ⬜ | | |
-| Standardization (`rdMolStandardize`: normalize, salt strip, uncharge, tautomer) | ⬜ | | |
-| InChIKey deduplication | ⬜ | | |
-| Curation-pitfall awareness (units, aggregation, censored data, stereo, tautomers) | ⬜ | | |
+| Reading molecular structures with RDKit | ⬜ | | |
+| Calculating molecular properties for thousands of molecules at once | ⬜ | | |
+| Standardizing structures — salt stripping, charges, tautomers | ⬜ | | |
+| Finding duplicate molecules reliably | ⬜ | | |
+| Recognizing the classic data-cleaning mistakes (mixed units, duplicates, censored values) | ⬜ | | |
 
-## Module 4 · Statistics + replication gate
+## Module 4 · Statistics and the checkpoint
 
-| Skill | Status | Evidence | Date |
+| Skill | Status | Proof | Date |
 |---|---|---|---|
-| Non-parametric tests (Mann–Whitney U, K–S) and when to use them | ⬜ | | |
-| Effect sizes (Cliff's delta, standardized mean difference) | ⬜ | | |
-| Bootstrap confidence intervals | ⬜ | | |
-| Multiple testing correction (Benjamini–Hochberg) | ⬜ | | |
+| Comparing two groups when the data isn't a bell curve | ⬜ | | |
+| Reporting how *big* a difference is, not just whether it's "significant" | ⬜ | | |
+| Putting an uncertainty range on a number | ⬜ | | |
+| Correcting for testing many properties at once | ⬜ | | |
 | 🚩 **Reproduced a published result** | ⬜ | | |
 
-## Module 5 · Similarity and matched controls
+## Module 5 · Comparing molecules and building fair controls
 
-| Skill | Status | Evidence | Date |
+| Skill | Status | Proof | Date |
 |---|---|---|---|
-| Fingerprints (ECFP/Morgan, radius vs diameter, bit collisions) | ⬜ | | |
-| Tanimoto similarity and its limits | ⬜ | | |
-| SMARTS substructure search | ⬜ | | |
-| Bemis–Murcko scaffold decomposition | ⬜ | | |
-| DUD-E-style property-matched decoy generation | ⬜ | | |
+| Molecular fingerprints — turning a structure into something comparable | ⬜ | | |
+| Measuring how similar two molecules are | ⬜ | | |
+| Searching for substructures | ⬜ | | |
+| Finding a molecule's core skeleton (scaffold) | ⬜ | | |
+| Building a matched control group | ⬜ | | |
 
-## Module 6 · Core analysis
+## Module 6 · The main result
 
-| Skill | Status | Evidence | Date |
+| Skill | Status | Proof | Date |
 |---|---|---|---|
-| Designing a controlled computational comparison | ⬜ | | |
-| Reporting a degradation curve across control conditions | ⬜ | | |
-| Publication-quality multi-panel figures | ⬜ | | |
-| Writing up a null or partial result honestly | ⬜ | | |
+| Designing a comparison that actually answers the question | ⬜ | | |
+| Showing how a result changes as controls get fairer | ⬜ | | |
+| Making figures good enough to publish | ⬜ | | |
+| Writing up a result honestly when it doesn't show what you hoped | ⬜ | | |
 
 ## Module 7 · Machine learning
 
-| Skill | Status | Evidence | Date |
+| Skill | Status | Proof | Date |
 |---|---|---|---|
-| scikit-learn fundamentals and `Pipeline` | ⬜ | | |
-| Scaffold vs cluster vs temporal splitting, and why it matters | ⬜ | | |
-| Proper baselines (majority class, ECFP4 + random forest) | ⬜ | | |
-| Data leakage — recognizing it and demonstrating its cost | ⬜ | | |
-| Imbalanced-data metrics (PR-AUC, EF@1%, BEDROC) | ⬜ | | |
-| Applicability domain estimation | ⬜ | | |
+| Basic model building with scikit-learn | ⬜ | | |
+| Splitting data honestly, and knowing why it matters so much | ⬜ | | |
+| Always comparing against a simple baseline first | ⬜ | | |
+| Spotting data leakage — and demonstrating what it does | ⬜ | | |
+| Measuring performance when hits are rare | ⬜ | | |
+| Knowing when a model shouldn't answer | ⬜ | | |
 
-## Module 8 · Enrichment statistics
+## Module 8 · Testing the rules
 
-| Skill | Status | Evidence | Date |
+| Skill | Status | Proof | Date |
 |---|---|---|---|
-| Implementing a published rule from the paper alone | ⬜ | | |
-| Enrichment factor and BEDROC computation | ⬜ | | |
-| Bootstrap CIs on screening metrics | ⬜ | | |
-| Benchmarking against meaningful baselines | ⬜ | | |
+| Implementing a published rule from the description alone | ⬜ | | |
+| Calculating how much better than random a rule does | ⬜ | | |
+| Putting uncertainty ranges on those numbers | ⬜ | | |
+| Comparing against meaningful baselines | ⬜ | | |
 
-## Module 9 · Stratified analysis
+## Module 9 · Slicing the data
 
-| Skill | Status | Evidence | Date |
+| Skill | Status | Proof | Date |
 |---|---|---|---|
-| Stratified analysis and power assessment | ⬜ | | |
-| Recognizing and reporting when data cannot support an analysis | ⬜ | | |
-| RNA structural vocabulary (motifs, base pairing, stacking) | ⬜ | | |
+| Analyzing subgroups, and checking they're big enough first | ⬜ | | |
+| Recognizing and reporting when the data can't answer a question | ⬜ | | |
+| RNA structure vocabulary — motifs, base pairing, stacking | ⬜ | | |
 
-## Module 10 · Communication
+## Module 10 · Writing it up
 
-| Skill | Status | Evidence | Date |
+| Skill | Status | Proof | Date |
 |---|---|---|---|
-| Reproducible notebook discipline | ⬜ | | |
-| Scientific figure craft (colorblind-safe, labeled, one claim per figure) | ⬜ | | |
-| Writing up computational results in standard structure | ⬜ | | |
-| Stating limitations before a reviewer does | ⬜ | | |
+| Keeping notebooks reproducible | ⬜ | | |
+| Making clear, colorblind-safe, properly labeled figures | ⬜ | | |
+| Structuring a scientific write-up | ⬜ | | |
+| Listing your own study's weaknesses before anyone else does | ⬜ | | |
 
-## Module 11 · Release
+## Module 11 · Publishing
 
-| Skill | Status | Evidence | Date |
+| Skill | Status | Proof | Date |
 |---|---|---|---|
-| Zenodo deposition and DOI minting | ⬜ | | |
-| Preprint submission | ⬜ | | |
-| Software and data citation | ⬜ | | |
+| Publishing a dataset so it gets a permanent ID | ⬜ | | |
+| Posting a preprint | ⬜ | | |
+| Citing the software and data you used | ⬜ | | |
 
 ---
 
 ## Learning log
 
-Short entries. What I worked on, what broke, what I figured out. Newest first.
+Keep this short. One or two sentences per entry. Newest at the top.
 
-*(Add entries as you go — one or two sentences is enough. This is the single most useful thing to have when you write the methods section eight months from now, and when a PI asks "walk me through what you did.")*
+This is the most useful thing you'll have when you write your methods section eight months from now, or when a professor asks you to walk them through what you did. Write down what broke, not just what worked — the broken things are what you actually learned from.
 
-| Date | Hours | What I did | What broke / what I learned |
+| Date | Hours | What I worked on | What broke, what I figured out |
 |---|---|---|---|
 | | | | |
