@@ -1,0 +1,51 @@
+Skill,Module,Phase,Category,Status,Evidence Link,Date Completed,Hours,Why It Matters
+Python core,1 Foundations,Summer,Programming,Not started,,,10,Every analysis starts as a script
+pandas,1 Foundations,Summer,Programming,Not started,,,15,Drug discovery decisions are dataframe operations
+matplotlib and seaborn,1 Foundations,Summer,Programming,Not started,,,8,Figures are how results get communicated
+Jupyter discipline,1 Foundations,Summer,Reproducibility,Not started,,,3,Out-of-order execution makes results unreproducible
+git and GitHub,1 Foundations,Summer,Reproducibility,Not started,,,7,A public repo is an undergraduate's credential
+uv environments and lockfiles,1 Foundations,Summer,Reproducibility,Not started,,,3,Reproducibility starts with a pinned environment
+Reproducible project structure,1 Foundations,Summer,Reproducibility,Not started,,,3,raw data read-only is the foundational discipline
+Molecular file formats,2 Data Sources,Summer,Cheminformatics,Not started,,,5,Each format silently loses different information
+ChEMBL API,2 Data Sources,Summer,Data,Not started,,,6,The primary public bioactivity resource
+PubChem PUG-REST,2 Data Sources,Summer,Data,Not started,,,4,Cross-assay promiscuity data lives here
+Provenance recording,2 Data Sources,Summer,Reproducibility,Not started,,,5,Reviewers will ask which version downloaded when
+RDKit SMILES parsing,3 Cheminformatics I,Summer,Cheminformatics,Not started,,,8,The entry point to all molecular computation
+Molecular descriptor calculation,3 Cheminformatics I,Summer,Cheminformatics,Not started,,,10,Descriptors are the variables in this entire project
+Structure standardization,3 Cheminformatics I,Summer,Cheminformatics,Not started,,,12,Inconsistent standardization creates fake property differences
+InChIKey deduplication,3 Cheminformatics I,Summer,Cheminformatics,Not started,,,5,Duplicate compounds inflate every statistic
+Curation pitfall awareness,3 Cheminformatics I,Summer,Cheminformatics,Not started,,,10,Mixed assay units are the classic silent killer
+Non-parametric testing,4 Statistics,Summer,Statistics,Not started,,,8,Descriptor distributions are not normal
+Effect sizes,4 Statistics,Summer,Statistics,Not started,,,6,A p-value without an effect size is not a finding
+Bootstrap confidence intervals,4 Statistics,Summer,Statistics,Not started,,,6,Small n demands honest uncertainty
+Multiple testing correction,4 Statistics,Summer,Statistics,Not started,,,4,Twenty descriptors means twenty chances at a false positive
+Reproduced a published result,4 Statistics,Summer,Milestone,Not started,,,6,GO/NO-GO GATE - novel results are uninterpretable without this
+Molecular fingerprints,5 Matched Controls,Fall,Cheminformatics,Not started,,,12,ECFP4 is the default representation in the field
+Tanimoto similarity,5 Matched Controls,Fall,Cheminformatics,Not started,,,5,How chemical similarity gets quantified
+SMARTS substructure search,5 Matched Controls,Fall,Cheminformatics,Not started,,,5,Encoding medicinal chemistry intuition as code
+Bemis-Murcko scaffolds,5 Matched Controls,Fall,Cheminformatics,Not started,,,5,Required before scaffold splitting
+Property-matched decoy generation,5 Matched Controls,Fall,Methods,Not started,,,13,The methodological core of this project
+Controlled comparison design,6 Core Analysis,Fall,Methods,Not started,,,10,Knowing which control answers the question
+Degradation curve reporting,6 Core Analysis,Fall,Methods,Not started,,,8,Shows how much signal survives each control
+Publication-quality figures,6 Core Analysis,Fall,Communication,Not started,,,10,One figure equals one claim
+Writing up null results,6 Core Analysis,Fall,Communication,Not started,,,7,The most likely outcome and the point
+scikit-learn and Pipeline,7 Machine Learning,Fall,ML,Not started,,,15,Pipeline makes data leakage structurally impossible
+Scaffold and cluster splitting,7 Machine Learning,Fall,ML,Not started,,,10,Matters more than every algorithm choice combined
+Proper ML baselines,7 Machine Learning,Fall,ML,Not started,,,6,If you cannot beat ECFP4 plus random forest you found nothing
+Data leakage recognition,7 Machine Learning,Fall,ML,Not started,,,8,R-squared above 0.8 means leakage not success
+Imbalanced-data metrics,7 Machine Learning,Fall,ML,Not started,,,6,Screening hit rates are under 1 percent so accuracy is meaningless
+Applicability domain,7 Machine Learning,Fall,ML,Not started,,,5,A model should say I do not know
+Implementing a published rule,8 Enrichment,Winter,Methods,Not started,,,8,Reproducing a specification from the paper alone
+Enrichment factor and BEDROC,8 Enrichment,Winter,Statistics,Not started,,,10,The currency of virtual screening claims
+Bootstrap CIs on screening metrics,8 Enrichment,Winter,Statistics,Not started,,,6,Enrichment is routinely reported without error bars
+Benchmarking against baselines,8 Enrichment,Winter,Methods,Not started,,,6,Random Ro5 and QED are the comparisons that matter
+Stratified analysis and power,9 Stratification,Winter,Statistics,Not started,,,10,R-BIND could not analyze riboswitches for lack of ligands
+Reporting insufficient data,9 Stratification,Winter,Methods,Not started,,,5,Knowing when to stop is a research skill
+RNA structural vocabulary,9 Stratification,Winter,Biology,Not started,,,10,Needed to talk to structural biologists
+Reproducible notebooks,10 Communication,Spring,Reproducibility,Not started,,,8,Restart and run all before every commit
+Scientific figure craft,10 Communication,Spring,Communication,Not started,,,8,Colorblind-safe labeled one claim per figure
+Writing up computational results,10 Communication,Spring,Communication,Not started,,,10,Question data curation method validation result limitations
+Stating limitations first,10 Communication,Spring,Communication,Not started,,,4,Section 7 should be the most honest part
+Zenodo deposition and DOI,11 Release,Spring,Open Science,Not started,,,6,A citable dataset is a real contribution
+Preprint submission,11 Release,Spring,Open Science,Not started,,,8,chemRxiv or bioRxiv
+Software and data citation,11 Release,Spring,Open Science,Not started,,,6,RDKit ChEMBL and scikit-learn funding depends on it

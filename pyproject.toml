@@ -1,0 +1,36 @@
+[project]
+name = "rna-rule-of-5"
+version = "0.1.0"
+description = "An artifact-controlled re-evaluation of RNA-binder-likeness rules on public data"
+authors = [{ name = "Max Wo" }]
+requires-python = ">=3.12"
+dependencies = [
+    # Cheminformatics
+    "rdkit>=2025.3",
+    # Data handling
+    "pandas>=2.2",
+    "numpy>=2.0",
+    "pyarrow>=17.0",
+    # Statistics
+    "scipy>=1.14",
+    "statsmodels>=0.14",
+    "scikit-learn>=1.5",
+    # Plotting
+    "matplotlib>=3.9",
+    "seaborn>=0.13",
+    # Data sources
+    "chembl-webresource-client>=0.10",
+    "requests>=2.32",
+    # Notebooks
+    "jupyterlab>=4.2",
+]
+
+[tool.uv]
+# Add dev-only tools here later if needed.
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]

@@ -1,0 +1,45 @@
+Task,Work Package,Module,Phase,Target Date,Status,Deliverable,Notes
+Install uv and create locked environment,WP0,1,Summer,2026-08-07,Not started,Working uv project,Do not install Anaconda
+Create repo directory structure,WP0,1,Summer,2026-08-07,Not started,data src notebooks figures,raw is read-only forever
+Complete Software Carpentry Python lesson,WP0,1,Summer,2026-08-14,Not started,Notebook of exercises,About 15 hours
+Complete Learn Git Branching,WP0,1,Summer,2026-08-14,Not started,First pushed commits,About 3 hours
+Get UCI library access to paywalled journals,WP0,1,Summer,2026-08-07,Not started,Wen 2026 JCIM PDF,Do this week 1 not month 6
+Read Karroucha 2025 arXiv 2512.15646 twice,WP0,1,Summer,2026-08-14,Not started,Reading notes,Open access best entry point to the field
+Build three-panel ChEMBL figure,WP0,1,Summer,2026-08-21,Not started,Reproducible notebook,Module 1 proof of skill
+Download ROBIN dataset,WP1,2,Summer,2026-08-28,Not started,data/raw populated,GitHub CSVs plus Figshare
+Download R-BIND 2.0 supporting information,WP1,2,Summer,2026-08-28,Not started,SI spreadsheets,ACS SI - website is dead
+Download HARIBOSS compound export,WP1,2,Summer,2026-08-28,Not started,CSV export,CC0 licensed
+Pull ChEMBL protein-binder reference set,WP1,2,Summer,2026-08-28,Not started,Reference set,Via chembl_webresource_client
+Complete PROVENANCE.md for all raw files,WP1,2,Summer,2026-08-31,Not started,PROVENANCE.md,URL date SHA-256 license citation
+Resolve R-BIND compound count discrepancy,WP1,2,Summer,2026-08-31,Not started,Documented answer,153 vs 164 vs 175 - goes in methods
+Complete TeachOpenCADD T001 to T008,WP2,3,Summer,2026-09-14,Not started,Worked notebooks,About 22 hours
+Work through Pat Walters fundamentals notebooks,WP2,3,Summer,2026-09-14,Not started,Worked notebooks,About 10 hours
+Build src/curate.py standardization pipeline,WP2,3,Summer,2026-09-21,Not started,curate.py,Normalize salt strip uncharge tautomer InChIKey dedupe
+Produce curation log with per-stage losses,WP2,3,Summer,2026-09-21,Not started,Curation log,If N in equals N out you did it wrong
+Learn non-parametric tests and effect sizes,WP3,4,Summer,2026-09-28,Not started,Stats notebook,Mann-Whitney Cliffs delta bootstrap
+REPLICATION GATE reproduce R-BIND vs FDA comparison,WP3,4,Summer,2026-09-30,Not started,Comparison table,GO/NO-GO - do not proceed until passed
+Read DUD-E paper Mysinger 2012,WP4,5,Fall,2026-10-15,Not started,Reading notes,This is the technique you are implementing
+Learn fingerprints similarity and scaffolds,WP4,5,Fall,2026-10-31,Not started,Worked notebooks,TeachOpenCADD T004 to T006
+Build src/match_decoys.py,WP4,5,Fall,2026-11-15,Not started,match_decoys.py,DUD-E style property matching
+Construct three negative sets N1 N2 N3,WP4,5,Fall,2026-11-20,Not started,Three datasets,Naive FDA / ROBIN non-hits / property-matched
+Produce four-way property distribution figure,WP4,5,Fall,2026-11-30,Not started,Figure,Demonstrates the matching worked
+CORE RESULT effect sizes across all negative sets,WP5,6,Fall,2026-12-15,Not started,Core result table,Twenty descriptors x three controls with bootstrap CIs
+Write interim results summary,WP5,6,Fall,2026-12-20,Not started,Interim writeup,Explain the table in two minutes
+Complete INRIA scikit-learn MOOC modules 1 to 5,WP6,7,Fall,2027-01-15,Not started,Worked exercises,About 28 hours
+Compute per-compound RNA target hit counts,WP6,7,Winter,2027-01-31,Not started,Promiscuity table,ROBIN reports 36 targets
+Cross-reference PubChem frequent-hitter activity,WP6,7,Winter,2027-02-07,Not started,Frequent-hitter flags,Plus PAINS filters
+Re-run comparison on selective vs promiscuous binders,WP6,7,Winter,2027-02-14,Not started,Stratified result,Tests hypothesis H2
+Demonstrate leakage bug deliberately,WP6,7,Winter,2027-02-14,Not started,Before/after metrics,You will never forget it
+Implement STaR 2-of-4 rule exactly as published,WP7,8,Winter,2027-02-28,Not started,Rule implementation,cLogP MR aromatic rings relative PSA
+Compute enrichment factors with bootstrap CIs,WP7,8,Winter,2027-03-15,Not started,Enrichment table,EF@1% EF@5% BEDROC PR-AUC
+Evaluate under random scaffold and cluster splits,WP7,8,Winter,2027-03-20,Not started,Degradation curve,Report all three
+Check per-stratum sample sizes,WP8,9,Winter,2027-03-25,Not started,N table,Do this BEFORE any stratified statistic
+Stratify by RNA structural class and assay type,WP8,9,Winter,2027-03-31,Not started,Stratified results,Or document that data cannot support it
+Read The Turing Way core chapters,WP9,10,Spring,2027-04-15,Not started,Reading notes,About 8 hours
+Produce three publication-quality figures,WP9,10,Spring,2027-04-30,Not started,Final figures,Colorblind-safe 300 dpi one claim each
+Write four-page preprint draft,WP9,10,Spring,2027-04-30,Not started,Draft manuscript,Question data curation method validation result limitations
+External reproducibility test,WP9,10,Spring,2027-05-07,Not started,Feedback notes,Have someone reproduce Figure 2 unaided
+Deposit dataset on Zenodo with DOI,WP9,11,Spring,2027-05-31,Not started,Zenodo DOI,CC BY 4.0
+Tag code release,WP9,11,Spring,2027-05-31,Not started,GitHub release,Cite the exact version
+Post preprint to chemRxiv or bioRxiv,WP9,11,Spring,2027-06-15,Not started,Preprint link,chemRxiv for chemistry-leaning
+Email a UCI PI with preprint and repo,WP9,11,Spring,2027-06-30,Not started,Sent emails,A reproducible repo makes the email answerable
