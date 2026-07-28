@@ -1,276 +1,311 @@
 # The Course
 
-*A step-by-step plan for teaching yourself the computer skills this project needs — starting from no programming experience at all.*
+*The skills this project needs — filtered down to the ones that are actually yours to learn.*
 
 **Where you're starting:** organic chemistry and intro bio done. No coding. No computational chemistry. A Mac laptop.
 
-**Total time:** about 380 hours spread over 10 months, part-time.
+**Total time:** about 250 hours over 10 months, part-time.
 
 *Any unfamiliar word is in [`04-glossary.md`](04-glossary.md).*
 
 ---
 
-## How this works
+## The principle behind this course
 
-**There's no separate "practice phase."** Every module here teaches you something *and* finishes a real piece of the project at the same time.
+AI writes Python better and faster than you will for the next several years. Pretending otherwise would waste your summer. So this course is built around a sorting question: **what is genuinely yours to know, and what can you hand off?**
 
-This is on purpose. The most common way self-taught projects die is what people call *tutorial hell* — doing exercises forever because you never feel ready for the real thing. You will not feel ready after Module 1. **Start anyway.** Aim for roughly 30% tutorials and 70% struggling with your own actual problem.
+The answer falls into three tiers.
 
-**Each module tells you:**
-- **What you'll learn**
-- **Why it matters** — how it connects to real drug discovery
-- **Where to learn it** — one free resource, and why that one
-- **How long** — realistic for a beginner, including time spent stuck
-- **What you'll have made** — the real project piece
-- **How you'll know you learned it** — a test
+### Tier 1 — Delegate freely
 
-Tick skills off in [`../SKILLS.md`](../SKILLS.md) as you go.
+Syntax. Plotting code. Database queries. File format conversions. Looking up what a function is called. Fixing broken installations. Git commands.
+
+Nobody memorizes these anymore. Ask for the code, read it, run it, move on.
+
+### Tier 2 — Looks like coding, is actually experimental design
+
+This is the tier people get wrong, so here's a concrete example.
+
+Removing salt counterions from a molecule is one line of code. AI writes it instantly. But *deciding* that you must strip salts from your binders and your control molecules **identically** — because doing one and not the other invents a property difference that isn't real — is not a coding decision. That's the experiment. It only happens to be written as code.
+
+Same story with splitting data, choosing a comparison group, handling mixed units, deciding what to do with a measurement recorded as "greater than 10,000."
+
+**This tier is your entire project.** Your paper's argument is that the field made a Tier 2 mistake. You cannot delegate the thing you're writing about.
+
+### Tier 3 — Irreplaceable. This is the actual job.
+
+Knowing whether an answer is right. Recognizing that `0.53` means 0.53 percent. Knowing that ChEMBL's RNA data is 98% one target. Noticing a result is *too good* and therefore probably wrong. Explaining chemically why RNA binders might have more aromatic rings. Deciding a subgroup with 4 molecules can't be analyzed, and saying so out loud.
+
+This is what senior computational chemists actually do all day. Almost none of it is typing.
 
 ---
 
+## Read, don't write
+
+The practical version of all this:
+
+> **You need to read Python fluently. You do not need to write it fluently.**
+
+Reading fluency takes about 25 hours. It's also non-negotiable, for a reason specific to your project: **you are writing a paper about people who failed to check their computational work.** If you can't read the code that produced your results, you can't check it either — and your paper refutes itself.
+
+There's a practical version too. When a professor asks *"why that control group?"* or *"what happened to the 400 molecules your pipeline dropped?"*, the answer "the AI did it" ends both the conversation and the opportunity.
+
+**Every module below marks what to hand off and what to own.**
+
+---
+
+## How this works
+
+**There's no separate practice phase.** Every module teaches something *and* completes a real piece of the project.
+
+The most common way self-taught projects die is *tutorial hell* — doing exercises forever because you never feel ready. You will not feel ready after Module 1. Start anyway.
+
+Tick skills off in [`../SKILLS.md`](../SKILLS.md) as you go.
+
 ## The schedule
 
-You have roughly **8 weeks** before fall classes start in late September. That is not enough time for all of this, and pretending otherwise just makes you feel behind. So:
+You have about **8 weeks** before fall classes start.
 
 | When | Modules | Hours per week |
 |---|---|---|
-| **Summer (Aug – late Sep)** | 1–4 | 15–20 |
-| **Fall (Oct – Dec)** | 5–7 | 6–8 |
-| **Winter (Jan – Mar)** | 8–9 | 6–8 |
-| **Spring (Apr – Jun)** | 10–11 | 5–6 |
-
-By the end of summer you'll be able to pull chemical data off the internet, clean it properly, calculate molecular properties, and reproduce a published analysis. **That's already more than most students bring to a computational lab.**
+| **Summer (Aug – late Sep)** | 1–4 | 10–14 |
+| **Fall (Oct – Dec)** | 5–7 | 5–6 |
+| **Winter (Jan – Mar)** | 8–9 | 4–5 |
+| **Spring (Apr – Jun)** | 10–11 | 4 |
 
 ---
 
 # SUMMER
 
-## Module 1 · Learning to program
-**~55 hours · weeks 1–3 · finishes Step 0**
+## Module 1 · Reading code, and running a project
+**~28 hours · weeks 1–2 · finishes Step 0**
+
+> **Delegate:** writing scripts from scratch, plotting code, fixing installation errors, git commands beyond save-and-push.
+>
+> **Own:** reading a script and predicting what it does. Knowing where your data lives and that raw data is never edited. Restarting and rerunning before you trust a number.
 
 ### What you'll learn
 
-**Python** — the programming language. Just the basics: storing values, repeating things, making decisions, writing reusable chunks of code.
+**Enough Python to read it.** What a variable, a loop, a function, and an import are — well enough to look at 30 lines of someone else's code and follow it. Not well enough to write it from memory, and that's fine.
 
-**pandas** — a Python tool for working with tables. Think of it as Excel that you write instructions for instead of clicking. Loading a file, filtering rows, grouping, combining tables, removing duplicates.
+**What a dataframe is.** pandas holds tables — molecules as rows, properties as columns. You need to understand what filtering, grouping, and merging *do* to a table. You do not need to memorize the commands.
 
-**matplotlib and seaborn** — tools for making graphs.
+**Jupyter habits.** Especially: restart and rerun top to bottom before believing anything. Code run out of order can produce results you can't reproduce.
 
-**Jupyter** — where you'll actually write code. It mixes code, results, and notes in one document, like a lab notebook.
+**Project structure.** Raw data in one folder, never touched. Everything else generated by code.
 
-**git and GitHub** — how you save versions of your work and put it online. GitHub is also where people will look to judge your work.
-
-**Project organization** — keeping raw data separate from processed data, and never editing raw data by hand.
-
-**Deliberately skipped:** classes, decorators, advanced git commands. You don't need them and learning them now would cost you weeks.
+**git, minimally.** Save your work, push it to GitHub. Skip everything else.
 
 ### Why it matters
 
-Every decision in computational drug discovery comes down to a table — molecules as rows, properties as columns. A question like *"which of these 40,000 measurements are real, separate, comparable results?"* is a pandas question. Get it wrong and you build something that confidently produces nonsense.
+Every decision in this field comes down to a table. A question like *"which of these 40,000 measurements are real, separate, comparable results?"* is a table question — and if you get it wrong, everything downstream is confidently wrong.
 
 **The chemistry comes after the spreadsheet.**
 
 ### Where to learn it
 
-**[Software Carpentry: Plotting and Programming in Python](https://swcarpentry.github.io/python-novice-gapminder/)** — about 15 hours, free.
+**[Software Carpentry: Plotting and Programming in Python](https://swcarpentry.github.io/python-novice-gapminder/)** — do about half of it, ~10 hours. Stop once you can read code comfortably; don't grind through every exercise.
 
-Why this one: it was built specifically for scientists with zero programming background who need tables and graphs. Other popular courses spend chapters on building websites and processing text, which you'll never do here.
+Then get the rest of your fluency by reading AI-written code for your actual project and asking "what does this line do?" until you don't have to ask.
 
-For git: **[Learn Git Branching](https://learngitbranching.js.org/)** (visual and interactive, ~3 hours) plus [Software Carpentry's git lesson](https://swcarpentry.github.io/git-novice/) (~4 hours).
+### Setup — first 3 hours
 
-### Setting up your computer — do this in your first 3 hours
-
-You need a way to install Python and its add-on tools. Use one called **`uv`**. Don't install Anaconda — it's the traditional choice but it's slow and causes problems that will eat days of your time.
+Use **`uv`** to install Python. Don't install Anaconda; it causes problems that eat days.
 
 ```bash
-# run once, ever
 curl -LsSf https://astral.sh/uv/install.sh | sh
-
-# then, inside your project folder
 cd ~/Desktop/RNA-Rule-Of-5
 uv sync
 uv run jupyter lab
 ```
 
-That last command opens Jupyter in your browser. That's where you'll work.
+If setup breaks, delete it and start over rather than debugging. That's a Tier 1 problem — not worth your time.
 
 ### Time
-Software Carpentry 15 · practicing pandas on real data 15 · graphs 8 · git 7 · setup 3 · getting stuck 7. **≈ 55 hours**
-
-### What you'll have made
-A working setup, your project folders, and your first saved work on GitHub.
+Half of Software Carpentry 10 · reading real code 8 · setup 3 · git 3 · getting stuck 4. **≈ 28 hours**
 
 ### How you'll know you learned it
-> Download a file of chemical data. Make one figure with three panels showing different things about it. **The real test isn't the figure — it's that someone else could download your project, run it, and get the exact same figure.**
+> Have AI write you a script that loads a data file and makes a figure. **Before running it, write down what you think each section does.** Then run it and check. Repeat until your predictions are right.
+>
+> That's the actual skill: reading code well enough to catch it doing something wrong.
 
 ---
 
-## Module 2 · Getting chemical data
-**~20 hours · week 4 · finishes Step 1**
+## Module 2 · Knowing your data
+**~14 hours · week 3 · finishes Step 1**
+
+> **Delegate:** the download code, API calls, checksum commands, parsing spreadsheets.
+>
+> **Own:** knowing what each dataset actually contains, what's wrong with it, and where every file came from.
 
 ### What you'll learn
 
-**File formats for molecules** — and what each one loses. **SMILES** writes a structure as a line of text but has no 3D information. **SDF** can hold 3D coordinates and extra data. **PDB** and **mmCIF** hold structures of big molecules like RNA.
+**What each file format leaves out.** SMILES is a structure as text with no 3D information and no charge state. SDF can carry 3D coordinates and extra data. PDB and mmCIF hold big structures like RNA. Knowing what's *missing* from a format is how you avoid comparing things that aren't comparable.
 
-**Getting data from databases automatically** — ChEMBL and PubChem both let you request data with code instead of clicking through a website. This matters because clicking isn't repeatable and code is.
+**What's actually in your datasets.** Not how to download them — how to look at one and know whether it can answer your question. ROBIN has 24,572 molecules and 36 targets, 9 of which are DNA, not RNA. R-BIND has ~153 molecules chosen by human judgment with a cutoff of December 2019.
 
-**Recording where things came from** — for every file: the link, the date, a checksum (a fingerprint proving the file hasn't changed), and its license.
+**Provenance discipline.** For every file: the link, the date, a checksum, the license. Written down before you use it.
 
 ### Why it matters
 
-When someone asks "which version of that database, downloaded when, filtered how?" — and someone always asks — the answer needs to already be written down. This is also the fastest way to be useful in a lab, because most research groups genuinely don't know where their own reference data came from.
+When someone asks "which version, downloaded when, filtered how?" — and someone always does — the answer needs to already exist. Most research groups genuinely don't know where their own reference data came from. Being the person who does makes you immediately useful.
 
 ### Where to learn it
 
-The [ChEMBL data access guide](https://chembl.gitbook.io/chembl-interface-documentation/web-services) and the [PubChem tutorial](https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest-tutorial). Both are short. PubChem's is just web links — no special software needed.
+Not from a tutorial. **Open the files and look at them.** Read the papers that produced them, specifically the methods sections. Section 6 of [`00-research-brief.md`](00-research-brief.md) lists the traps already known.
 
 ### Time
-File formats 5 · ChEMBL 6 · PubChem and structures 4 · downloading and documenting your data 5. **≈ 20 hours**
-
-### What you'll have made
-All your raw data downloaded, with a complete record of where each file came from.
+File formats 3 · reading the source papers 6 · downloading and documenting 5. **≈ 14 hours**
 
 ### How you'll know you learned it
-> Figure out how many molecules are really in R-BIND. The paper says 153, the spreadsheet has 164 rows, another source says 175. **This is an actual unanswered question in your project, not a practice exercise.** Write down the answer and how you got it.
+> Figure out how many molecules are really in R-BIND. The paper says 153, the spreadsheet has 164 rows, another source says 175.
+>
+> **This is a genuinely unanswered question**, and no AI can resolve it for you — it requires opening the file, understanding why rows might duplicate, and making a judgment call you can defend.
 
 ---
 
-## Module 3 · Working with molecules in code
-**~45 hours · weeks 5–7 · finishes Step 2**
+## Module 3 · What clean data means
+**~36 hours · weeks 4–6 · finishes Step 2**
+
+> **Delegate:** all of the RDKit code. Every line of it.
+>
+> **Own:** every decision the code encodes, and verifying it did what you asked.
 
 ### What you'll learn
 
-**RDKit** — the main free software for handling molecules in Python. It's the single most important tool in this whole course. You'll use it to:
+This module has almost no coding in it, and it's the most important one in the course.
 
-- Read structures written as SMILES text
-- **Calculate properties** — molecular weight, logP, polar surface area, H-bond donors and acceptors, ring counts, fraction of sp³ carbons. You already understand what these mean from organic chemistry; RDKit just computes them for thousands of molecules at once.
-- **Standardize structures** — strip off salt counterions, fix charges, pick one form when a molecule can be drawn multiple ways (tautomers, which you know from keto-enol)
-- **Find duplicates reliably** — by generating a unique text fingerprint (an InChIKey) for each molecule *after* standardizing
+**What standardization does, chemically.** Salt stripping removes counterions that aren't part of the active molecule. Tautomer canonicalization picks one form when a molecule can be drawn several valid ways — you know keto-enol from orgo; this is the same problem. Uncharging normalizes protonation states.
 
-### The mistakes that ruin datasets
+**Why doing it inconsistently breaks everything.** If your binders get standardized and your controls don't, you will find a difference you created. **This is the exact error your paper is about.**
 
-Learn these now. They're the reason most computational projects quietly fail.
+**The classic dataset-ruining mistakes:**
 
 | Mistake | What goes wrong |
 |---|---|
-| **Duplicates** | The same molecule appears twice under different names, salt forms, or ID numbers. Fix: standardize first, then remove duplicates by InChIKey. |
-| **Stereochemistry** | Two enantiomers can differ 100× in potency but get merged into one row. Decide on purpose what to do. |
-| **Tautomers** | The same molecule drawn two valid ways looks like two different molecules to a computer. Pick one form first. |
-| **Mixed units** | IC50, Ki, and EC50 are **not** the same measurement. nM, µM, and "% inhibition" mixed in one column is the classic silent disaster. |
-| **Combining repeated measurements** | If one molecule was measured six times, what do you report? Take the middle value of same-type measurements — and throw out molecules whose measurements disagree by more than 10×, because that means someone's data is wrong and you don't know whose. |
-| **"Greater than" values** | `>10000 nM` does not mean `10000 nM`. It means "we couldn't measure it." Decide how to handle these. |
+| **Duplicates** | Same molecule, different name or salt form, counted twice. Fix: standardize *first*, then deduplicate. |
+| **Stereochemistry** | Two enantiomers differing 100× in potency merged into one row. |
+| **Tautomers** | One molecule drawn two ways looks like two molecules. |
+| **Mixed units** | IC50, Ki, and EC50 are not the same measurement. nM and µM in one column is the classic silent disaster. |
+| **Repeated measurements** | If a molecule was measured six times, which value do you use? Throw out molecules whose measurements disagree by more than 10× — someone's data is wrong and you can't tell whose. |
+| **"Greater than" values** | `>10000 nM` means "we couldn't measure it," not `10000 nM`. |
+
+**How to audit a pipeline you didn't write.** Read the script AI produced. Check that it standardizes both groups the same way. Check the order of operations. Check the counts at every stage.
 
 ### Why it matters
 
-This is what computational medicinal chemistry actually *is* day to day. When a team asks "is this series of molecules worth pursuing?", the answer comes from calculating properties and comparing structures across thousands of compounds.
-
-**For your project specifically: cleaning isn't preparation, it's the experiment.** If your RNA binders get salt-stripped and your comparison molecules don't, you'll find a "difference" you manufactured yourself. That's the exact error your paper is about. Don't commit it.
+**Cleaning isn't preparation for the experiment. In this project, it *is* the experiment.**
 
 ### Where to learn it
 
-**[TeachOpenCADD](https://projects.volkamerlab.org/teachopencadd/)**, lessons T001 through T008. Free, actively maintained, written as a course rather than a reference manual, and it explains the biology behind each step.
+**[TeachOpenCADD](https://projects.volkamerlab.org/teachopencadd/)** lessons T001–T005 — but read them for the *reasoning*, not to memorize commands. Skim the code, study the explanations.
 
-**Do this one too:** [Pat Walters' cheminformatics tutorials](https://github.com/PatWalters/practical_cheminformatics_tutorials) — over 38 notebooks you can run in your browser without installing anything. TeachOpenCADD teaches the concepts; Walters teaches the judgment calls that no textbook writes down. [His blog](https://patwalters.github.io/) is the best writing in this field — read it regularly, forever.
-
-> ⚠️ **Don't use the official `rdkit-tutorials` repository.** It hasn't been updated since 2023 and will teach you commands that no longer work.
+**[Pat Walters' blog](https://patwalters.github.io/)** is the real resource here. It's almost entirely about subtle ways analyses go wrong. Read it regularly, forever.
 
 ### Time
-TeachOpenCADD 22 · Walters 10 · building your own cleaning script 13. **≈ 45 hours**
-
-### What you'll have made
-One script that turns raw downloaded files into a clean dataset, with no manual steps, that counts how many molecules it removes at each stage.
+Understanding standardization 10 · the failure modes 10 · auditing your own pipeline 16. **≈ 36 hours**
 
 ### How you'll know you learned it
-> Run your script and read its log. **If it says "3,412 in, 3,412 out," something is wrong.** You should be able to point at every molecule you lost and say why: unreadable structure, salt form merged, duplicate removed, wrong size. Write that explanation into your project's README.
+> Have AI write your cleaning script. Then **find a bug in it.**
+>
+> There will be one. Common ones: standardizing only one group, deduplicating before standardizing instead of after, silently dropping molecules whose structures won't parse.
+>
+> Read the log. **If it says "3,412 in, 3,412 out," something is wrong.** You should be able to point at every molecule lost and say why.
 
 ---
 
-## Module 4 · Statistics, and checking your work 🚩
-**~30 hours · weeks 8–9 · finishes Step 3**
+## Module 4 · Statistical judgment, and the checkpoint 🚩
+**~28 hours · weeks 7–8 · finishes Step 3**
+
+> **Delegate:** running the tests. Every statistical function is one line and AI knows them all.
+>
+> **Own:** which test, why, and what the number means.
 
 ### What you'll learn
 
-**Comparing two groups** when the data isn't a nice bell curve — which molecular properties never are. The standard tools here are called the Mann–Whitney U test and the Kolmogorov–Smirnov test. You'll learn when to use them, not the math behind them.
+**Why a p-value alone is not a finding.** With a large enough comparison group, a difference too small to matter becomes "statistically significant." You will always report **how big** the difference is alongside how confident you are it exists.
 
-**Effect size** — *how big* a difference is, as opposed to how confident you are it exists. This is the number that actually matters and it's routinely missing from published papers.
+**What a confidence interval tells you.** "Enrichment 1.3, interval 0.9 to 1.8" says far more than "enrichment 1.3." If the interval includes "no better than random," the result is weak — and you should say so.
 
-**Confidence intervals** — the range showing how uncertain your number is. The computer calculates these for you with a technique called bootstrapping; you just need to know what it means.
+**Why testing 20 properties gives you a false positive.** Test enough things and something looks significant by chance. There's a standard correction.
 
-**Correcting for testing many things at once** — if you test 20 properties, about one will look "significant" purely by chance. There's a standard adjustment for this.
+**Which tests suit which data.** Molecular properties aren't bell curves, so the usual tests don't apply. You need to know *that*, not the mathematics behind the alternatives.
 
 ### Why it matters
 
-With 153 molecules and 20 properties, you'll find fake "significant" results if you don't correct for it. And with very large comparison groups you'll find real differences that are far too small to care about.
+Your entire argument depends on separating "statistically detectable" from "actually matters." That's a judgment, not a calculation.
 
-Your entire argument depends on telling those apart. You cannot make it without effect sizes and confidence intervals.
-
-This also makes you a much better reader. Once you've done this, you'll start noticing how many published comparisons report only p-values — and you'll know why that's not enough.
+It also makes you a much better reader. You'll start noticing how many published comparisons report only p-values — and you'll know why that's not enough.
 
 ### Where to learn it
 
-[Common Statistical Tests are Linear Models](https://lindeloev.github.io/tests-as-linear/) for the concepts, plus the documentation for Python's `scipy.stats`. This isn't a huge amount of theory — maybe 6 hours of ideas, then practice.
+[Common Statistical Tests are Linear Models](https://lindeloev.github.io/tests-as-linear/) for concepts. Skip the mathematics; you're learning what to ask for and how to read the answer.
 
 ### Time
-Concepts 10 · practice 6 · doing the actual comparison 14. **≈ 30 hours**
+Concepts 12 · the replication analysis 16. **≈ 28 hours**
 
-### What you'll have made · **CHECKPOINT** 🚩
-A table putting your calculated numbers next to the published ones, showing you can reproduce a known result.
-
-### How you'll know you learned it
-> **Do not go past this module until you can reproduce a published result, or explain exactly why you can't.**
+### **CHECKPOINT** 🚩
+> **Do not continue until you can reproduce a published result, or explain exactly why you can't.**
 >
-> Acceptable explanations: different software version, different cleaning choices, different number of molecules. Not acceptable: "the numbers are different, moving on."
+> Recalculate the original R-BIND vs FDA comparison and check you get what they got: flatter, more aromatic, greasier, fewer stereocenters — and molecular weight and TPSA *not* significantly different.
 >
-> If you can't get a known answer, you'd have no way to tell a real discovery from a bug in your code.
+> Acceptable explanations for a mismatch: different software version, different cleaning choices, different molecule count. Not acceptable: "the numbers are different, moving on."
+>
+> **This is the most important checkpoint in the course.** If you can't get a known answer, you have no way to tell a discovery from a bug — and that's true whether you wrote the code or an AI did.
 
 ---
 
 # FALL
 
-## Module 5 · Comparing molecules, and building fair controls
-**~40 hours · Oct–Nov · finishes Step 4**
+## Module 5 · Designing a fair comparison
+**~30 hours · Oct–Nov · finishes Step 4**
+
+> **Delegate:** fingerprint calculation, similarity math, the matching algorithm.
+>
+> **Own:** what to match on, what to leave unmatched, and why.
 
 ### What you'll learn
 
-**Molecular fingerprints** — a way of turning a molecule into a long list of 0s and 1s recording which pieces it contains. This lets a computer compare two molecules instantly. The common type is called ECFP4.
+**What a fingerprint represents** — a molecule turned into a list of 0s and 1s recording which substructures it contains, so a computer can compare structures instantly. You need to know what it captures and what it misses.
 
-**Tanimoto similarity** — a 0-to-1 score for how alike two fingerprints are.
+**Matched control design.** Pick control molecules similar to your binders in basic ways — size, greasiness, hydrogen bonding — but structurally different. Then any difference that remains can't be blamed on those basic properties.
 
-**Scaffolds** — the core skeleton of a molecule with the decorations stripped off. Molecules in the same drug series share one.
-
-**Building matched control groups** — picking control molecules that are similar to your test molecules in basic ways, so those basic properties can't explain your result.
+**The judgment call at the center of this module:** *which* properties do you match on? Match on too few and confounders survive. Match on too many and you've matched away the very thing you're trying to measure. **Nobody can tell you the right answer — you have to reason it out and defend it.**
 
 ### Why it matters
 
-Matched controls are how experimental science deals with confounding. You already know the idea from lab; computational chemistry adopted it late and unevenly.
+You already know matched controls from lab. Computational chemistry adopted the idea late and unevenly.
 
-The technique you'll use was invented in a 2012 paper for protein drug discovery. People built control molecules matched on size and greasiness so that software couldn't "win" just by noticing that real drugs are bigger. Then ten years later, other researchers showed that even those controls had exploitable flaws.
+The technique was invented in 2012 for protein drug discovery: build control molecules matched on size and greasiness so software couldn't "win" by noticing real drugs are bigger. A decade later, people showed even those controls had exploitable flaws.
 
-**For RNA, no matched control set exists publicly at all. You're building the first one.**
+**For RNA, no public matched control set exists. You're building the first one.**
 
 ### Where to learn it
 
-**Mysinger et al., "Directory of Useful Decoys, Enhanced," *J Med Chem* 2012, 55, 6582.** Read it as an instruction manual — this is the exact technique you're implementing. Then TeachOpenCADD lessons T004–T006 for fingerprints and similarity.
+**Mysinger et al., "Directory of Useful Decoys, Enhanced," *J Med Chem* 2012, 55, 6582.** Read it as an instruction manual — this is exactly the technique you're implementing.
 
 ### Time
-Fingerprints and similarity 12 · scaffolds 8 · reading the paper and building the matching 20. **≈ 40 hours**
-
-### What you'll have made
-A script producing three control groups, plus a figure showing all four groups' properties side by side.
+Understanding fingerprints 8 · reading the paper 6 · designing and checking your matching 16. **≈ 30 hours**
 
 ### How you'll know you learned it
-> Your matched controls should look **statistically the same** as your binders on size, greasiness, and H-bonding — while being **structurally different** molecules. Show both in one figure. If the matching worked, the property graphs will overlap almost perfectly while the similarity scores stay low.
+> Your matched controls should look **statistically the same** as your binders on size, greasiness, and hydrogen bonding — while being **structurally different** molecules. Show both in one figure.
+>
+> Then answer the hard question in writing: **why those properties and not others?** That paragraph is the intellectual core of your paper.
 
 ---
 
 ## Module 6 · The main result 🎯
-**~35 hours · Nov–Dec · finishes Step 5**
+**~30 hours · Nov–Dec · finishes Step 5**
+
+> **Delegate:** running the comparisons, generating the figures.
+>
+> **Own:** which comparison answers the question, and how to present a result that disappoints you.
 
 ### What you'll learn
 
-No new software. This module is about judgment: knowing which comparison actually answers the question, and how to present a result that might disappoint you.
+No new software at all. This module is pure judgment.
 
-You'll also learn to make figures good enough to publish.
+You'll also learn what makes a figure readable: one claim per figure, axes labeled with units, colors that work for colorblind readers, no rainbow scales.
 
 ### Why it matters
 
@@ -278,218 +313,222 @@ This is where you stop learning tools and start doing science.
 
 ### Where to learn it
 
-[Claus Wilke's *Fundamentals of Data Visualization*](https://clauswilke.com/dataviz/) — free online, the best book there is on making scientific figures.
+[Claus Wilke's *Fundamentals of Data Visualization*](https://clauswilke.com/dataviz/) — free, and the best book on scientific figures. Read the first few chapters; use the rest as reference.
 
 ### Time
-Analysis 20 · figures 10 · writing up what you found 5. **≈ 35 hours**
-
-### What you'll have made
-**The main table of the paper:** every property, compared against every control group, showing how the differences shrink (or don't) as the controls get fairer.
+Analysis and interpretation 18 · figures 8 · writing up 4. **≈ 30 hours**
 
 ### How you'll know you learned it
-> Explain the table to someone in two minutes without them needing to ask a follow-up question. If they ask "so does the rule work or not?" and you can answer with a number and an honest caveat, you've got it.
+> Explain your main table to someone in two minutes without them needing a follow-up question. If they ask "so does the rule work?" and you can answer with a number and an honest caveat, you've got it.
 
 ---
 
-## Module 7 · Machine learning, done honestly
-**~50 hours · Dec–Jan · finishes Step 6**
+## Module 7 · How computational chemists fool themselves
+**~32 hours · Dec–Jan · finishes Step 6**
 
-### What you'll learn — the essential part
+> **Delegate:** all model-building code. Every line.
+>
+> **Own:** recognizing when a result is too good to be true.
 
-**Why how you split your data matters more than which method you use.** If you randomly split molecules into a "teaching" set and a "testing" set, nearly identical molecules end up on both sides. Your model memorizes them and scores brilliantly. Split it so that whole molecular families stay on one side, and the score collapses. **The collapsed score is the true one.**
+### What you'll learn
 
-**Always compare against something simple first.** Before anything sophisticated: what happens if you just guess the most common answer? What about a basic method using fingerprints? If your fancy approach can't beat the basic one, you haven't found anything.
+This module is not really about machine learning. It's about the specific ways this field produces confident wrong answers.
 
-**Data leakage** — information from the test set sneaking into training, making results look far better than they are. This is the most common way this field fools itself.
+**Why how you split data matters more than which method you use.** Split molecules randomly and nearly identical ones land on both sides — your model memorizes them and scores brilliantly. Split so whole molecular families stay together and the score collapses. **The collapsed score is the true one.**
 
-**Measuring performance on lopsided data.** In screening, under 1% of molecules are hits. A model that says "nothing is a hit" is 99% accurate and completely useless. You need measures built for this situation.
+**Data leakage** — information from the test set sneaking into training. The most common way this field fools itself, and something you must be able to spot in code you didn't write.
 
-**Knowing when a model shouldn't answer.** If you ask about a type of molecule the model has never seen, the honest answer is "I don't know."
+**Why lopsided data breaks the obvious measurement.** Under 1% of screened molecules are hits, so a model that says "nothing is a hit" is 99% accurate and useless.
+
+**Always beating a simple baseline first.** If a sophisticated method can't beat a basic one, you haven't found anything.
 
 ### About deep learning — the honest answer
 
-**With fewer than about 1,000 molecules, deep learning is not worth it.** A simple method called a random forest will match or beat it, train in seconds instead of hours, run on your laptop, and be something you can actually explain. This isn't caution — it's what careful comparisons have found repeatedly for years.
+**Below about 1,000 molecules, deep learning is not worth it.** A random forest matches or beats it, trains in seconds, and can be explained. That's not caution — it's what careful comparisons have found for years.
 
-Deep learning starts paying off around 5,000–10,000 molecules. **Your dataset is 153.** Use a random forest and be right.
-
-If you catch yourself installing PyTorch for this project, go reread section 3 of the project plan.
+**Your dataset is 153 molecules.** Use the simple thing and be right.
 
 ### Why it matters
 
-The only reason to build a prediction model is to decide which molecules to make next — and each one costs a chemist weeks of work and real money. A model checked with a random split will confidently recommend variations of things you already made, look great in hindsight, and fail on the genuinely new molecule you needed.
+This is the most transferable skill in the whole course. The ability to look at a reported result and say *"that's too good — where's the leak?"* is what makes someone valuable in a computational lab. It is also the last thing AI will do for you, because it requires knowing what a plausible answer looks like in this specific field.
 
 ### Where to learn it
 
-**[INRIA's scikit-learn course](https://inria.github.io/scikit-learn-mooc/)**, modules 1–5. Free, no signup, written by the people who maintain the software. It's obsessive about *checking your work properly*, which is exactly the skill that carries over to chemistry.
+**[INRIA's scikit-learn course](https://inria.github.io/scikit-learn-mooc/)**, modules 1–3 only — read for the validation reasoning, skip the implementation exercises.
 
-Then read Pat Walters' post ["Some Thoughts on Splitting Chemical Datasets"](http://practicalcheminformatics.blogspot.com/2024/11/some-thoughts-on-splitting-chemical.html). Three times.
+Then Pat Walters' ["Some Thoughts on Splitting Chemical Datasets"](http://practicalcheminformatics.blogspot.com/2024/11/some-thoughts-on-splitting-chemical.html). Three times.
 
 ### Time
-The course 28 · chemistry-specific practice 10 · your sticky-molecule analysis 12. **≈ 50 hours**
-
-### What you'll have made
-Your analysis of which molecules are sticky versus picky, and what happens to the main result when you use only the picky ones.
+Validation concepts 12 · your sticky-molecule analysis 20. **≈ 32 hours**
 
 ### How you'll know you learned it
-> Train the same simple model three ways — random split, scaffold split, cluster split — and report all three scores.
+> **Break your own analysis on purpose.** Introduce the leakage mistake deliberately and watch the score jump.
 >
-> **Then break it on purpose.** Introduce the leakage mistake deliberately and watch your score jump. You will never forget it after that.
+> Then have AI write you a model-training script with a subtle validation flaw, and find it. If you can catch a leak in unfamiliar code, you have the skill that matters.
 
 ---
 
 # WINTER
 
-## Module 8 · Testing the rules properly
-**~30 hours · Jan–Feb · finishes Step 7**
+## Module 8 · Reading claims critically
+**~22 hours · Jan–Feb · finishes Step 7**
+
+> **Delegate:** implementing the rules, computing the metrics.
+>
+> **Own:** deciding what "works" means, and how certain anyone can be.
 
 ### What you'll learn
 
-How to take a rule described in a paper and implement it exactly from the description alone.
+**Enrichment** — if you use a rule to pick molecules, how many more hits do you get than random? 2 means twice as good. 1 means useless.
 
-**Enrichment factor** — if you use a rule to pick molecules, how many more hits do you get than picking at random? 2 means twice as good as random. 1 means the rule is useless.
+**Why these numbers are almost always reported without uncertainty**, often on datasets far too small to support them.
 
-How to put an honest uncertainty range on that number.
+**How to take a rule described in a paper and implement it exactly** from the description alone — which is harder than it sounds, and is itself a form of peer review.
 
 ### Why it matters
 
-"Enrichment factor 3.2" is the standard claim in this field, and it's usually reported with no uncertainty at all, often on datasets far too small to support it.
-
-Learning to put a confidence interval on one of these will change how you read every screening paper for the rest of your career.
+Learning to put an honest uncertainty range on an enrichment number will change how you read every screening paper for the rest of your career.
 
 ### Where to learn it
 
-Truchon & Bayly, "Evaluating Virtual Screening Methods," *J Chem Inf Model* 2007, 47, 488. It explains clearly why the most commonly reported score is the wrong one for screening.
+Truchon & Bayly, *J Chem Inf Model* 2007, 47, 488 — explains why the most commonly reported score is the wrong one for screening.
 
 ### Time
-Concepts 8 · implementing the rules and baselines 10 · testing across splits 12. **≈ 30 hours**
-
-### What you'll have made
-A table showing how the STaR rules perform against simple baselines, with uncertainty ranges.
+Concepts 8 · implementing and testing 14. **≈ 22 hours**
 
 ### How you'll know you learned it
-> Report the enrichment with a confidence interval and say plainly whether that interval excludes "no better than random." The rule's own authors reported about 1.3×. Your job is to say how sure anyone can be about that.
+> Report the enrichment with a confidence interval and say plainly whether it excludes "no better than random." The rule's own authors reported about 1.3×. **Your contribution is saying how sure anyone can be about that** — which nobody has done.
 
 ---
 
-## Module 9 · Slicing the data, and knowing when to stop
-**~25 hours · Feb–Mar · finishes Step 8**
+## Module 9 · RNA structure, and knowing when to stop
+**~22 hours · Feb–Mar · finishes Step 8**
+
+> **Delegate:** the subgroup analysis code.
+>
+> **Own:** the chemistry, and the decision to stop.
 
 ### What you'll learn
 
-How to analyze subgroups, and how to tell when a subgroup is too small to say anything about.
+**RNA structure vocabulary** — hairpins, bulges, internal loops, G-quadruplexes, pseudoknots, riboswitches. How bases pair beyond standard Watson-Crick, and why stacking dominates.
 
-**RNA structure vocabulary** — hairpins, bulges, internal loops, G-quadruplexes, pseudoknots, riboswitches. How bases pair in ways beyond standard Watson-Crick, and why stacking is the dominant force holding RNA shapes together.
+This is real domain knowledge and it's genuinely yours to learn. It's also what lets you *interpret* your result — if aromatic rings turn out to matter, stacking is why, and you need to be able to say that.
 
-### Why it matters
+**When a subgroup is too small to analyze.** The R-BIND authors couldn't examine certain RNA shapes because they had fewer than 5 molecules each.
 
-The R-BIND authors couldn't analyze certain RNA shapes because they had fewer than 5 molecules each. That's not a flaw in their paper — it's a fact about the whole field, and it deserves to be said clearly.
-
-**"The available data can't answer this" is a legitimate result.** Having the discipline to report it instead of forcing an analysis on 4 data points is a genuine research skill, and a rare one.
-
-This module also gives you enough vocabulary to talk to structural biologists — useful for your fall classes and for approaching a professor.
+**"The available data can't answer this" is a legitimate result.** Reporting it instead of forcing an analysis on 4 data points is a real research skill, and a rare one. AI will happily analyze 4 data points if you ask.
 
 ### Where to learn it
 
-The RNA chapters of [*Molecular Biology of the Cell*](https://www.ncbi.nlm.nih.gov/books/NBK21054/), free on NCBI.
-
-**Optional and fun, ~4 hours:** install ViennaRNA and use it to predict how an RNA sequence folds. It runs instantly on a laptop and gives you real intuition. Don't go further into structural software than this — see the traps section.
+The RNA chapters of [*Molecular Biology of the Cell*](https://www.ncbi.nlm.nih.gov/books/NBK21054/), free on NCBI. This overlaps your fall coursework — use both.
 
 ### Time
-Reading about RNA structure 8 · the analysis 13 · playing with ViennaRNA 4. **≈ 25 hours**
+RNA structure 12 · the analysis and the stopping decision 10. **≈ 22 hours**
 
 ### How you'll know you learned it
-> Report how many molecules are in each category **before** reporting any result from that category. If any group has fewer than 10, say so right in the figure caption.
+> Report the number of molecules in each category **before** any result from it. If a group has fewer than 10, say so in the figure caption.
+>
+> Then explain, in chemistry terms, why the properties that survived your analysis would matter for binding RNA. **That paragraph is something no AI can write for you**, because it requires committing to an interpretation you'd defend out loud.
 
 ---
 
 # SPRING
 
-## Module 10 · Writing it up
-**~30 hours · Apr–May · finishes Step 9**
+## Module 10 · Writing it up honestly
+**~24 hours · Apr–May · finishes Step 9**
+
+> **Delegate:** drafting prose, formatting, reference management.
+>
+> **Own:** what's true, what's uncertain, and what your study can't show.
 
 ### What you'll learn
 
-**Making your work reproducible** — restarting and rerunning your notebooks before saving, moving heavy code out into separate files, writing notes that explain *why* rather than *what*.
+**Structuring a scientific write-up:** the question → where the data came from → how you cleaned it and what you lost → what you did → how you know it isn't a mistake → the result with its uncertainty → what it can't tell you.
 
-**Making good figures** — save them at high resolution, use color schemes that work for colorblind readers, never use a rainbow color scale, always label axes with units, and make each figure say exactly one thing.
+**Reproducibility as a practice** — restarting notebooks, moving heavy code into separate files, writing notes that explain *why*.
 
-**Structuring a scientific write-up** — question, where the data came from, how you cleaned it and what you lost, what you did, how you know it isn't a mistake, the result with its uncertainty, and what your study can't tell you.
+**Stating your own weaknesses first.** AI will draft a limitations section, but it can't know which limitation actually worries you. That judgment is the difference between a real paper and a plausible-sounding one.
 
 ### Why it matters
 
-Bluntly: as an undergraduate with no publications, **a well-documented public repository is your credential.** A professor deciding whether to take you into their lab can read your code in ten minutes and learn more than from your transcript.
+As an undergraduate with no publications, **a well-documented public repository is your credential.** A professor can read it in ten minutes and learn more than from your transcript.
 
-And enough computational papers are irreproducible that "this person writes down their decisions" genuinely makes you stand out.
+And enough computational work is irreproducible that "this person writes down their decisions" genuinely stands out.
 
 ### Where to learn it
 
-**[The Turing Way](https://the-turing-way.netlify.app/)** — a free handbook on doing reproducible research. Pair it with Wilke's visualization book from Module 6.
+**[The Turing Way](https://the-turing-way.netlify.app/)** — a free handbook on reproducible research.
 
 ### Time
-Turing Way 8 · figures 6 · writing the draft 16. **≈ 30 hours**
+Turing Way 6 · figures 6 · writing and revising 12. **≈ 24 hours**
 
 ### How you'll know you learned it
-> Give your repository to someone in a different field and ask them to recreate Figure 2 using only what's in it, with no help from you. **Every question they have to ask you is something missing from your documentation.**
+> Give your repository to someone in a different field and ask them to recreate Figure 2 from it alone, with no help. **Every question they ask is something missing from your documentation.**
 
 ---
 
 ## Module 11 · Publishing and reaching out
-**~20 hours · May–Jun · finishes Step 9**
+**~12 hours · May–Jun · finishes Step 9**
+
+> **Delegate:** formatting the submission, drafting the email.
+>
+> **Own:** the claim you're willing to defend.
 
 ### What you'll learn
-
-How to deposit a dataset so it gets a permanent ID and can be cited. How to post a preprint. How to write an email to a professor that actually gets a reply.
-
-### What you'll have made
-Your dataset published with a permanent link. Your code tagged as a release. Your preprint posted. Emails sent.
+How to deposit a dataset so it gets a permanent citable ID. How to post a preprint. How to write an email a professor answers.
 
 ### How you'll know you learned it
-> Email a UCI professor in pharmaceutical sciences or chemistry with your preprint and repository link.
+> Email a UCI professor with your preprint and repository.
 >
-> **A finished, reproducible project makes that email answerable** in a way that "I'm interested in computational drug discovery" never is.
+> **Be ready for them to ask why you chose your control group.** If you can answer that in your own words, the whole course worked.
 
 ---
 
 # Traps to avoid
 
-Ranked by how much time they'll cost you.
+### 1. Using "AI can do it" as permission not to understand
+The specific risk of the approach this course takes. Delegating the *typing* is efficient. Delegating the *understanding* means producing work you can't defend, and you won't discover that until someone asks you a question you can't answer.
 
-### 1. Never starting because you don't feel ready
-By far the most common failure. You'll feel unprepared after Module 1. Start anyway. Past roughly 120 hours of tutorials without touching your own data, every additional hour is wasted.
+**The test:** could you explain, out loud, why each step of your pipeline is there? If not, you've delegated one tier too far.
 
-### 2. Getting stuck installing things
-People genuinely lose **weeks** to broken software installations. Prevention: use `uv`, keep everything in one project folder, never run installation commands with `sudo`. **If your setup breaks, delete it and rebuild rather than debugging.** Rebuilding takes 90 seconds. Debugging takes four hours.
+### 2. Never starting because you don't feel ready
+You'll feel unprepared after Module 1. Start anyway.
 
-### 3. Skipping the cleaning step
-It feels like boring busywork. It's the entire game. A model built on messy data produces beautiful, meaningless numbers, and you won't find out until someone asks a hard question. In your project specifically, cleaning *is* the subject matter.
+### 3. Trusting code that runs
+Code that runs without errors can still be wrong. AI-written code is *especially* likely to run cleanly while doing something subtly different from what you meant. **Running is not the same as correct.**
 
-### 4. Splitting data randomly
-The field's most persistent self-deception. **If your model scores above about 0.8 on chemistry data, assume you have a leak, not a breakthrough.**
+### 4. Skipping the cleaning step
+It feels like busywork. It's the entire game — and in this project it's literally the subject matter.
 
-### 5. Jumping to deep learning
-Neural networks are more interesting than random forests, which is exactly the trap. On 153 molecules a neural network is worse in every way that matters. Earn the right to use one by first showing the simple thing isn't good enough.
+### 5. Believing a good score
+**If your model scores above about 0.8 on chemistry data, assume a leak, not a breakthrough.**
 
 ### Smaller traps
 
-- **Treating docking scores as truth.** Docking predicts *shapes*, not binding strength, and for RNA it gets the shape right only about half the time. **This project deliberately has no docking in it.** That's on purpose.
-- **Running notebook cells out of order.** If cell 47 ran before cell 12, your results might not be reproducible. Restart and rerun before trusting any number.
-- **Chasing every new AI model.** A new one comes out monthly. Getting genuinely good at RDKit beats being vaguely familiar with twenty tools.
-- **Trusting old tutorials.** Check when a resource was last updated. Outdated guides teach commands that no longer work.
-- **Installing heavyweight simulation software.** Multi-day struggles with nearly zero payoff at your stage. This project needs none of it.
-- **Paying for a course.** Everything listed here is free and better than the paid options.
-- **Forgetting UCI has resources.** You get free supercomputer time just for having a UCInetID, library access to paywalled journals (**use this in week one**), and professors who do exactly this work.
+- **Treating docking scores as truth.** For RNA it gets the answer right about half the time. **This project has no docking in it, deliberately.**
+- **Running notebook cells out of order.** Restart and rerun before trusting any number.
+- **Chasing every new AI model.** A new one comes out monthly.
+- **Trusting old tutorials.** Check when a resource was last updated.
+- **Paying for a course.** Everything here is free and better.
+- **Forgetting UCI's resources.** Free supercomputer time with your UCInetID, library access to paywalled journals (**use it in week one**), and professors doing exactly this work.
 
 ---
 
-# Skills for later
+# What changed, and why
 
-Deliberately left out of this course. Don't touch any of them until your preprint is posted.
+If you saw an earlier version of this file, it was ~380 hours. This one is ~250. Here's where 130 hours went:
 
-| Skill | When it's worth learning |
-|---|---|
-| **Docking** (predicting how a molecule sits in a target) | When you have a protein with a good structure and a specific question. For RNA, know it only works about half the time. |
-| **Structure prediction** (AI that predicts 3D shapes) | Genuinely fun and free now. Not for this project. |
-| **Molecular dynamics** (simulating movement) | When you need to know how a target flexes over time. |
-| **Deep learning** | When you have 5,000+ molecules. |
-| **PBPK and pharmacokinetic modeling** | Directly relevant to your pharm-sci degree, and the free software is genuinely underexplored. **This is probably your best second project.** |
-| **Structure visualization** (ChimeraX) | Anytime — it's free and 3 hours gets you publication-quality images. |
+| Cut | Hours saved | Why |
+|---|---|---|
+| Writing Python fluently | ~27 | You need to read it, not write it |
+| Memorizing RDKit and pandas commands | ~15 | Lookup, not knowledge |
+| Database API mechanics | ~6 | Boilerplate |
+| scikit-learn implementation exercises | ~18 | The judgment matters, the code doesn't |
+| Fingerprint and similarity mechanics | ~10 | Understand what they represent, not how to compute them |
+| Plotting mechanics | ~8 | Design choices stay; code goes |
+| Publishing logistics | ~8 | Mostly forms |
+| Assorted tutorial time | ~38 | Replaced by working on real data sooner |
+
+**Nothing was cut from:** data quality judgment, statistical interpretation, matched control design, recognizing leakage, RNA chemistry, or knowing when to stop.
+
+Those hours didn't shrink. Several grew.
