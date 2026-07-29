@@ -36,11 +36,28 @@ In 1997 a chemist named Christopher Lipinski looked at drugs that work when swal
 
 This became **Lipinski's Rule of Five**, and it's one of the most cited ideas in all of drug discovery. It's not a law of nature — it's a rough filter that helps chemists avoid wasting time on molecules that will never make it into a pill.
 
-### Why it might not transfer to RNA
+### ⚠️ The most important thing to get straight
 
-Here's the key fact: **Lipinski built the rule entirely from drugs that bind proteins.** Nobody was thinking about RNA.
+**Lipinski's rule predicts absorption, not binding.**
 
-And RNA is chemically very different from protein:
+It answers one question: *if I swallow this, will it get into my bloodstream?* That's about crossing membranes and surviving the gut. Lipinski said explicitly that his rule tells you **nothing** about whether a molecule binds anything. A compound can pass all four criteria and be completely inert.
+
+The rules people are now proposing for RNA — the STaR rules in the next section — answer a **completely different question**: *will this molecule stick to RNA?*
+
+| The question | The rule | What it's really about |
+|---|---|---|
+| Will it get into the body? | Lipinski's Rule of Five | Absorption |
+| Will it bind my target? | STaR / "RNA rules" | Target engagement |
+
+These are not competing rules and one does not replace the other. **An oral RNA drug needs both.** Risdiplam binds RNA *and* gets absorbed well enough to be a pill.
+
+What the RNA field borrowed from Lipinski was the **format** — a handful of simple numeric cutoffs you can count on your fingers — not the purpose. The name "a Rule of Five for RNA" is partly a branding move. Keep the two apart and a lot of this literature reads more clearly.
+
+*(This project's repo is named `RNA-Rule-Of-5` because that's how the field talks about the idea. Strictly, you're testing a Lipinski-**style** rule for RNA binding, not Lipinski's rule itself.)*
+
+### Why a separate rule might be needed
+
+Here's the reasoning: **Lipinski built his rule entirely from drugs that bind proteins.** Nobody was thinking about RNA. And RNA is chemically very different from protein:
 
 | | Protein target | RNA target |
 |---|---|---|
@@ -58,6 +75,26 @@ So it's completely reasonable to expect that molecules binding RNA would look ch
 - *Predictive:* "if you make molecules that look like this, you'll find new RNA binders"
 
 The field has been treating a descriptive observation as if it were predictive. That's the crack this project pries open.
+
+### What exactly you're testing — be precise about this
+
+This distinction is subtle and it's the difference between a careful paper and one that overclaims. The reasoning in the literature runs:
+
+1. RNA is chemically different from protein, so RNA binders might be different too — *a plausible motivation. **You are not testing this.***
+2. We measured it: RNA binders differ from FDA-approved drugs in these properties — ***the evidence. This is what you're testing.***
+3. Therefore RNA binders occupy their own chemical space, so design your libraries this way — *the conclusion built on top of it.*
+
+**You are attacking the measurement in step 2**, because the comparison group was chosen badly. Step 1 is fine and you're leaving it alone.
+
+Why this matters for how you write your conclusion: even if every difference collapses under fair controls, you will **not** be able to claim "RNA binders aren't chemically distinct." The honest claim is **"we don't currently have good evidence that they are."**
+
+Those are different statements. A reviewer will catch you if you blur them.
+
+### The one-sentence version
+
+For when someone asks what you're working on:
+
+> *"People claim RNA-binding molecules occupy their own region of chemical space, based on comparing them to approved drugs. That comparison has serious confounds. I'm rebuilding it with fair controls to find out how much of the difference is real."*
 
 ---
 

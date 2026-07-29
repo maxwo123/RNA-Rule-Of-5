@@ -42,11 +42,15 @@ Every term used in this project, in plain language. Come back here whenever a wo
 
 **Hydrogen bond donors / acceptors (HBD / HBA)** — How many groups can donate or accept a hydrogen bond. Straight from organic chemistry.
 
-**Lipinski's Rule of Five** — A famous 1997 rule of thumb for whether a molecule is likely to work as an oral drug. A molecule probably absorbs poorly if it has more than 5 H-bond donors, more than 10 acceptors, molecular weight over 500, or logP over 5. It's a rough filter, not a law. **It was built entirely from drugs that target proteins** — which is the whole reason this project exists.
+**Lipinski's Rule of Five** — A famous 1997 rule of thumb for whether a molecule will be **absorbed** if you swallow it. A molecule probably absorbs poorly if it has more than 5 H-bond donors, more than 10 acceptors, molecular weight over 500, or logP over 5.
+
+⚠️ **It predicts absorption, not binding.** Lipinski said explicitly that his rule tells you nothing about whether a molecule sticks to anything. A compound can pass all four criteria and be completely inert. This is the single most common misunderstanding about it.
 
 **Drug-likeness** — A fuzzy idea meaning "looks like the kind of molecule that becomes a drug." Rules like Lipinski's are attempts to make it concrete.
 
-**STaR rules** — A proposed Lipinski-style rule set specifically for RNA-binding molecules, published in 2024. A molecule "passes" if it meets at least 2 of 4 conditions. Your project tests whether these rules actually work.
+**STaR rules** — A proposed rule set for RNA-binding molecules, published in 2024. A molecule "passes" if it meets at least 2 of 4 conditions. Your project tests whether these rules actually work.
+
+⚠️ **These answer a different question than Lipinski's rule.** Lipinski asks "will it get into the body?" The STaR rules ask "will it bind RNA?" They are not competitors — an oral RNA drug needs to satisfy both. What the RNA field borrowed from Lipinski was the *format* (a few simple numeric cutoffs), not the purpose.
 
 **R-BIND** — A hand-curated list of small molecules known to act on RNA targets. About 153 molecules. Small, but it's the field's reference collection.
 
