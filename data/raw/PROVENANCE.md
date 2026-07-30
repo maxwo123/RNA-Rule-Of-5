@@ -10,9 +10,28 @@ To get a file's checksum (a fingerprint proving it hasn't changed since you down
 shasum -a 256 filename.csv
 ```
 
-| File | Where it came from | Downloaded | Checksum | License | Paper to cite |
+| File | Where it came from | Downloaded | Checksum (SHA-256) | License | Paper to cite |
 |---|---|---|---|---|---|
-| *(example — delete this row once you have real data)* `robin_hits.csv` | https://github.com/ky66/ROBIN | 2026-08-?? | `…` | CC BY 4.0 | Yazdani et al., *Angew Chem Int Ed* 2023 |
+| `robin/SMM_Target_Hits.csv` | [ROBIN GitHub](https://github.com/ky66/ROBIN/tree/main/SMM_full_results) | 2026-07-30 | `3c5d76c1d522c5e5bbc7b4111e9683b62a5cc4b6456f2e44d6b05d0bf354092c` | CC BY 4.0 | Yazdani et al., *Angew Chem Int Ed* 2023, 62, e202211358 |
+| `robin/SMM_Sequence_Table_hit_rates.csv` | same | 2026-07-30 | `811dabb9508e6d254bc2247e91a68ccf7b753e97ea6eb280f0e1290d0cf216ae` | CC BY 4.0 | same |
+| `robin/SMM_Biomolecule_Hits.csv` | same | 2026-07-30 | `bf921059ee79b6a5c05311309af0d3b26251a2fcbcde5da4f197c9c2d4c57a82` | CC BY 4.0 | same |
+
+**What each ROBIN file holds**
+
+- `SMM_Target_Hits.csv` — 24,572 molecules × 36 targets. Columns: `Name`, `Smile`, then one `<target>_hit` column per target holding 0 or 1. **This is the main file.**
+- `SMM_Sequence_Table_hit_rates.csv` — one row per target, with `Biomolecule Type` (RNA or DNA), `Structure Type` (hairpin, G-quadruplex, …), the sequence, and hit rates. **This is how you tell RNA targets from DNA ones.**
+- `SMM_Biomolecule_Hits.csv` — hits aggregated by biomolecule.
+
+To re-download and verify:
+
+```bash
+cd data/raw/robin
+B="https://raw.githubusercontent.com/ky66/ROBIN/main/SMM_full_results"
+for f in SMM_Target_Hits.csv SMM_Sequence_Table_hit_rates.csv SMM_Biomolecule_Hits.csv; do
+  curl -sSL -o "$f" "$B/$f"
+done
+shasum -a 256 *.csv   # compare against the table above
+```
 
 ---
 
