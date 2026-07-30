@@ -26,7 +26,8 @@ Recently, two independent research groups showed that computer models trained on
 
 1. **[`docs/00-research-brief.md`](docs/00-research-brief.md)** — the background. What RNA drugs are, what the rules claim, and why the question is still open.
 2. **[`docs/01-project-plan.md`](docs/01-project-plan.md)** — the plan. What you'll actually do, in ten steps.
-3. **[`docs/02-curriculum.md`](docs/02-curriculum.md)** — the course. Eleven modules that teach you the skills while completing the project. It's built around a filter: what's genuinely yours to learn versus what you can hand off to AI. Every module marks which is which.
+3. **[`docs/05-scouting-report.md`](docs/05-scouting-report.md)** — an exploratory hour-long analysis checking whether the project is viable. **It is not a result** — read the warnings at the top.
+4. **[`docs/02-curriculum.md`](docs/02-curriculum.md)** — the course. Eleven modules that teach you the skills while completing the project. It's built around a filter: what's genuinely yours to learn versus what you can hand off to AI. Every module marks which is which.
 
 **Keep open while reading:** [`docs/04-glossary.md`](docs/04-glossary.md) — every technical term, explained plainly.
 
@@ -36,9 +37,10 @@ Recently, two independent research groups showed that computer models trained on
 
 | Folder or file | What it holds |
 |---|---|
-| `docs/` | Background, plan, course, glossary, and how to track progress |
+| `docs/` | Background, plan, course, glossary, scouting report, and how to track progress |
 | [`SKILLS.md`](SKILLS.md) | Your skills checklist — 41 skills, each ticked off only with proof |
 | `notion/` | Spreadsheets you can import into Notion |
+| `scouting/` | Throwaway exploratory code behind the scouting report. **Not the project pipeline.** |
 | `data/raw/` | Downloaded data. **Never edited by hand.** |
 | `data/processed/` | Cleaned data, produced only by code |
 | `src/` | Reusable scripts |
