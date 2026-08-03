@@ -57,7 +57,22 @@ Anything surprising encountered during acquisition or curation is recorded here.
 
 **The two R-BIND files store structures in different chemical forms.** Info_A uses charged/protonated forms (37 of 158 neutral, charges −2 to +6); Info_B uses neutral forms (134 of 159 neutral). Joining them on structure without neutralising matches only **32%** of compounds. After neutralising: **94%**. After canonical tautomers: **97%**. Four still fail and need manual inspection. **Never join these files without standardising both sides identically.**
 
-**One SMILES in Info_A does not parse.** One compound (0149) carries six different SMILES strings across its own rows.
+**Compound 0149 (BRX1555) is corrupted by what appears to be spreadsheet autofill.** Verified 2026-08-03 with `notebooks/03_rbind_loose_ends.ipynb`. It carries six SMILES strings across seven rows, identical except for the final ring-closure digit, which increments 2, 3, 4, 5, 6, 7. **Only `=N2` is chemically valid; the other five fail to parse** ("unclosed ring"). Dragging a cell downward in Excel increments trailing digits, which is the most plausible mechanism.
+
+The valid structure is a 7,8-dimethyl-10-(3-phenylpropyl)isoalloxazine — a flavin analogue, C21H19N4O2−, MW 359.4. This is chemically consistent with its recorded target, the FMN riboswitch, whose natural ligand is flavin mononucleotide. It shares 23 atoms and 25 bonds with riboflavin. Source paper: [10.1021/acschembio.8b00533](https://doi.org/10.1021/acschembio.8b00533).
+
+**Pipeline decision required:** correct to the `=N2` form with a citation once confirmed against the source paper, or drop the compound and record it. Do not select the first SMILES encountered — five times out of six that is a broken string.
+
+**Four compounds disagree between Info_A and Info_B even after full standardisation.** Three distinct kinds of disagreement, read from the InChIKey blocks:
+
+| Compound | Disagreement | Evidence |
+|---|---|---|
+| **0023** | **Genuinely different molecules** | First InChIKey block differs (`TZRXNW…` vs `UTNLBW…`). Info_A is a bis-amidine with an indole; Info_B is an N-methylpyridinium with an amide linker. **This is an error in the published dataset, not a formatting difference.** |
+| **0107** | Different protonation state | Only the final InChIKey character differs (`-N` vs `-O`). Info_A writes `C([O-])=O` and `[NH2+]`; Info_B writes the neutral forms. |
+| **0142** | Different stereochemistry | Middle InChIKey block differs (`UHFFFAOYSA` vs `CXUHLZMHSA`). Info_B specifies the alkene as E via `/C=C/`; Info_A omits geometry entirely. |
+| **0149** | Unparseable in Info_A | The autofill defect above. |
+
+**Why these specific defects matter to this project.** The descriptors they corrupt — formal charge, hydrogen bond donors, TPSA (0107), and stereocenter count (0142) — are the same descriptors the literature reports as distinguishing RNA binders. A pipeline handling charge or stereochemistry inconsistently between binders and controls could reproduce the published finding with no RNA involved. Every cleaning step must therefore be applied identically to every compound set.
 
 **ChEMBL's RNA data is misleading.** It looks like there are ~66,000 measurements against RNA targets. About 64,700 of those are against a single target. Everything else combined is around 1,461.
 
