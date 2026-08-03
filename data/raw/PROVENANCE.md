@@ -53,7 +53,11 @@ Full details, including the traps in each dataset, are in section 6 of [`../../d
 
 Write down anything surprising you find here as you go. Starting with what's already known:
 
-**The R-BIND count is unclear.** The paper says 153 molecules, the spreadsheet has 164 rows, and another source claims 175. **Figure out the real answer and write it here** — this goes into your methods section.
+**The R-BIND count is RESOLVED: 153 compounds.** Verified 2026-08-02 with `notebooks/02_rbind_count.py`. The competing numbers count different things: **1,494** = rows, one per measurement; **159** = unique IDs, because six compounds (0022, 0027, 0033, 0046, 0055, 0132) are entered twice with A/B suffixes for separate assay contexts — confirmed identical structures by InChIKey; **153** = distinct compounds, IDs 0001–0153 with no gaps. Use 153.
+
+**The two R-BIND files store structures in different chemical forms.** Info_A uses charged/protonated forms (37 of 158 neutral, charges −2 to +6); Info_B uses neutral forms (134 of 159 neutral). Joining them on structure without neutralising matches only **32%** of compounds. After neutralising: **94%**. After canonical tautomers: **97%**. Four still fail and need manual inspection. **Never join these files without standardising both sides identically.**
+
+**One SMILES in Info_A does not parse.** One compound (0149) carries six different SMILES strings across its own rows.
 
 **ChEMBL's RNA data is misleading.** It looks like there are ~66,000 measurements against RNA targets. About 64,700 of those are against a single target. Everything else combined is around 1,461.
 
