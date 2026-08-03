@@ -1,308 +1,303 @@
 # Background: What This Project Is About
 
-*Read this first. It explains the science, the open question, and why nobody has answered it yet.*
+*This document explains the field, the open question, and why it remains open. It should be read before the project plan.*
 
-*Any term you don't recognize is defined in [`04-glossary.md`](04-glossary.md).*
-
----
-
-## 1. Why people want to make drugs that target RNA
-
-Almost every drug you've heard of works by binding to a **protein**. That's the standard picture from your biology courses: a drug fits into a pocket on an enzyme or receptor and changes what it does.
-
-But here's the thing. Only about 1.5% of your genome codes for protein. Around 70–80% of it gets copied into RNA. So if you could make drugs that bind **RNA** instead, you'd suddenly have access to a huge number of new targets — including many diseases that are currently untreatable because the protein involved has no pocket a drug can grab onto.
-
-For a long time this was considered impossible. Then in 2020 the FDA approved **risdiplam**, a pill that treats spinal muscular atrophy by binding an RNA molecule and changing how it gets spliced. It works. It's a normal small molecule, taken orally.
-
-So the field is real. But it's young, and two things should keep you skeptical:
-
-- A very similar drug called **branaplam** was discontinued in clinical trials because it caused nerve damage. The reason appears to be selectivity: risdiplam recognizes basically one RNA sequence pattern, while branaplam recognizes two and therefore stuck to far more RNAs than intended.
-- Risdiplam doesn't quite work the way most computational research assumes. It doesn't sit in a deep pocket in the RNA. It works more like glue, stabilizing a spot where RNA and a protein meet.
-
-**The takeaway:** RNA is druggable, selectivity is the hard part, and the field's one big success doesn't cleanly validate the approach everyone is building computer models around.
+*Unfamiliar terms are defined in [`04-glossary.md`](04-glossary.md).*
 
 ---
 
-## 2. The Rule of Five, and why it might not apply here
+## 1. Why RNA is worth targeting
+
+Almost every drug in clinical use works by binding a **protein** — the standard picture from introductory biology, in which a drug fits into a pocket on an enzyme or receptor and changes what it does.
+
+The limitation is arithmetic. Only about 1.5% of the human genome codes for protein. Around 70–80% of it is transcribed into RNA. Drugs that bind **RNA** would therefore open access to a far larger set of targets, including many diseases currently untreatable because the protein involved offers no pocket a small molecule can occupy.
+
+This was long considered impossible. Then in 2020 the FDA approved **risdiplam**, an oral small molecule that treats spinal muscular atrophy by binding an RNA and changing how it is spliced. It works, and it is an ordinary small molecule taken as a pill.
+
+The field is therefore real, but young, and two facts should temper enthusiasm:
+
+- A closely related drug, **branaplam**, was discontinued in clinical trials after causing nerve damage. The explanation appears to be selectivity: risdiplam recognises essentially one RNA sequence pattern, while branaplam recognises two and consequently bound far more RNAs than intended.
+- Risdiplam does not work the way most computational research assumes. It does not occupy a deep pocket in the RNA. It acts more like a glue, stabilising a point where RNA and a protein meet.
+
+**The summary: RNA is druggable, selectivity is the hard part, and the field's one clear success does not cleanly validate the approach most computational work is built around.**
+
+---
+
+## 2. The Rule of Five, and why it may not apply
 
 ### What the rule is
 
-In 1997 a chemist named Christopher Lipinski looked at drugs that work when swallowed as a pill and noticed a pattern. Molecules tended to absorb poorly if they had:
+In 1997 Christopher Lipinski examined drugs that work when swallowed and observed a pattern. Absorption tended to be poor when a molecule had:
 
 - more than 5 hydrogen bond donors
 - more than 10 hydrogen bond acceptors
 - molecular weight above 500
 - logP above 5
 
-This became **Lipinski's Rule of Five**, and it's one of the most cited ideas in all of drug discovery. It's not a law of nature — it's a rough filter that helps chemists avoid wasting time on molecules that will never make it into a pill.
+This became **Lipinski's Rule of Five**, among the most cited ideas in drug discovery. It is not a law of nature but a rough filter that spares chemists from pursuing molecules that will never become pills.
 
-### ⚠️ The most important thing to get straight
+### ⚠️ The most important distinction in this document
 
 **Lipinski's rule predicts absorption, not binding.**
 
-It answers one question: *if I swallow this, will it get into my bloodstream?* That's about crossing membranes and surviving the gut. Lipinski said explicitly that his rule tells you **nothing** about whether a molecule binds anything. A compound can pass all four criteria and be completely inert.
+It answers one question: *if this is swallowed, will it reach the bloodstream?* That concerns crossing membranes and surviving the gut. Lipinski stated explicitly that the rule says **nothing** about whether a molecule binds anything. A compound can satisfy all four criteria and be entirely inert.
 
-The rules people are now proposing for RNA — the STaR rules in the next section — answer a **completely different question**: *will this molecule stick to RNA?*
+The rules now proposed for RNA — the STaR rules in the next section — answer a **different question**: *will this molecule bind RNA?*
 
-| The question | The rule | What it's really about |
+| The question | The rule | What it concerns |
 |---|---|---|
-| Will it get into the body? | Lipinski's Rule of Five | Absorption |
-| Will it bind my target? | STaR / "RNA rules" | Target engagement |
+| Will it reach the bloodstream? | Lipinski's Rule of Five | Absorption |
+| Will it bind the target? | STaR / "RNA rules" | Target engagement |
 
-These are not competing rules and one does not replace the other. **An oral RNA drug needs both.** Risdiplam binds RNA *and* gets absorbed well enough to be a pill.
+These are not competing rules, and neither replaces the other. **An oral RNA drug must satisfy both.** Risdiplam binds RNA *and* is absorbed well enough to be a pill.
 
-What the RNA field borrowed from Lipinski was the **format** — a handful of simple numeric cutoffs you can count on your fingers — not the purpose. The name "a Rule of Five for RNA" is partly a branding move. Keep the two apart and a lot of this literature reads more clearly.
+What the RNA field borrowed from Lipinski was the **format** — a handful of numeric cutoffs — not the purpose. The name "a Rule of Five for RNA" is partly a branding decision. Keeping the two apart makes much of this literature clearer.
 
-*(This project's repo is named `RNA-Rule-Of-5` because that's how the field talks about the idea. Strictly, you're testing a Lipinski-**style** rule for RNA binding, not Lipinski's rule itself.)*
+*(This repository is named `RNA-Rule-Of-5` because that is how the field refers to the idea. Strictly, what is under test is a Lipinski-**style** rule for RNA binding, not Lipinski's rule itself.)*
 
 ### Why a separate rule might be needed
 
-Here's the reasoning: **Lipinski built his rule entirely from drugs that bind proteins.** Nobody was thinking about RNA. And RNA is chemically very different from protein:
+Lipinski built his rule entirely from drugs that bind proteins. RNA differs from protein in almost every relevant respect:
 
 | | Protein target | RNA target |
 |---|---|---|
-| **Charge** | Mixed — positive and negative patches | The backbone is negatively charged everywhere |
-| **Building blocks** | 20 amino acids with very different side chains | 4 bases that are chemically similar to each other |
-| **Pocket shape** | Often deep and enclosed | Often shallow and open, more like a groove |
-| **Main way it binds things** | H-bonds, shape fit, burying greasy parts | Stacking (like base pairs stack), plus electrostatics |
-| **How much it moves** | Fairly rigid | Very flexible, flips between shapes |
+| **Charge** | Mixed, locally variable | Uniformly negative backbone |
+| **Building blocks** | 20 amino acids, diverse side chains | 4 chemically similar bases |
+| **Pocket shape** | Often deep and enclosed | Often shallow and open, groove-like |
+| **Dominant interaction** | H-bonds, shape fit, hydrophobic burial | Stacking, plus electrostatics |
+| **Flexibility** | Relatively rigid | Highly dynamic, interconverting states |
 
-So it's completely reasonable to expect that molecules binding RNA would look chemically different from molecules binding proteins.
+It is therefore entirely reasonable to expect molecules binding RNA to look chemically different from those binding proteins.
 
-**The real question is whether that difference is useful.** There's a big gap between:
+**The real question is whether that difference is useful.** There is a substantial gap between:
 
-- *Descriptive:* "the RNA binders we happen to know about look like this"
-- *Predictive:* "if you make molecules that look like this, you'll find new RNA binders"
+- *Descriptive:* "the RNA binders currently known look like this"
+- *Predictive:* "molecules built to look like this will bind RNA"
 
-The field has been treating a descriptive observation as if it were predictive. That's the crack this project pries open.
+The field has treated a descriptive observation as predictive. That is the gap this project addresses.
 
-### What exactly you're testing — be precise about this
+### What exactly is under test
 
-This distinction is subtle and it's the difference between a careful paper and one that overclaims. The reasoning in the literature runs:
+This distinction is subtle and separates a careful conclusion from an overstated one. The reasoning in the literature runs:
 
-1. RNA is chemically different from protein, so RNA binders might be different too — *a plausible motivation. **You are not testing this.***
-2. We measured it: RNA binders differ from FDA-approved drugs in these properties — ***the evidence. This is what you're testing.***
-3. Therefore RNA binders occupy their own chemical space, so design your libraries this way — *the conclusion built on top of it.*
+1. RNA is chemically unlike protein, so RNA binders may be different too — *a plausible motivation, and **not** what this project tests.*
+2. This was measured: RNA binders differ from FDA-approved drugs in these properties — ***the evidence, and what this project tests.***
+3. Therefore RNA binders occupy distinct chemical space, so screening libraries should be designed accordingly — *the conclusion built on top.*
 
-**You are attacking the measurement in step 2**, because the comparison group was chosen badly. Step 1 is fine and you're leaving it alone.
+**The project attacks the measurement in step 2**, on the grounds that the comparison group was chosen badly. Step 1 is sound and is left alone.
 
-Why this matters for how you write your conclusion: even if every difference collapses under fair controls, you will **not** be able to claim "RNA binders aren't chemically distinct." The honest claim is **"we don't currently have good evidence that they are."**
+This governs how the conclusion must be written. Even if every difference collapses under fair controls, the supportable claim is **not** "RNA binders are chemically unremarkable." It is **"good evidence that they are distinct does not currently exist."**
 
-Those are different statements. A reviewer will catch you if you blur them.
+Those are different statements, and a reviewer will notice if they are blurred.
 
 ### The one-sentence version
 
-For when someone asks what you're working on:
-
-> *"People claim RNA-binding molecules occupy their own region of chemical space, based on comparing them to approved drugs. That comparison has serious confounds. I'm rebuilding it with fair controls to find out how much of the difference is real."*
+> *The claim is that RNA-binding molecules occupy their own region of chemical space, based on comparing them against approved drugs. That comparison carries serious confounds. This project rebuilds it with fair controls to determine how much of the difference is real.*
 
 ---
 
-## 3. What people have found so far
+## 3. What has been published so far
 
-Two groups have tried to answer this. Neither answer is settled.
+Two groups have addressed this. Neither answer is settled.
 
-### Answer A: R-BIND (the Hargrove lab)
+### Answer A: R-BIND (Hargrove lab)
 
-This group built **R-BIND**, a hand-curated list of small molecules known to work through an RNA target. Then they compared those molecules' properties to FDA-approved drugs.
+This group assembled **R-BIND**, a hand-curated set of small molecules with demonstrated activity through an RNA target, and compared its physicochemical properties against FDA-approved drugs.
 
-What they reported: compared to approved drugs, RNA binders are **flatter, more aromatic, greasier, and more positively charged**, with fewer stereocenters.
+The reported result: relative to approved drugs, RNA binders are **flatter, more aromatic, greasier, and more positively charged**, with fewer stereocenters.
 
-> ⚠️ **A correction worth memorizing**, because a lot of secondary sources get this backwards: RNA binders came out **greasier** (higher logP), not more polar. And molecular weight, TPSA, and rotatable bonds were **not** significantly different in the original study. If you ever catch yourself writing "RNA binders are more polar," come back and reread this.
+> ⚠️ **A correction worth memorising**, since secondary sources routinely reverse it: RNA binders came out **greasier** (higher logP), not more polar. Molecular weight, TPSA and rotatable bonds were **not** significantly different in the original study. Any sentence beginning "RNA binders are more polar" is wrong.
 
-**Limitations you need to know about:**
+**Limitations that matter:**
 
-- The whole database is **153 small molecules**. That is tiny for any claim about chemical space.
-- The literature cutoff is **December 2019**. The data is over six years old.
-- Molecules were included or excluded by human judgment, case by case.
-- It only includes molecules with proven biological activity, so molecules that bind RNA in a test tube but were never tested in cells are missing entirely.
-- The database website is **dead** (`rbind.chem.duke.edu` no longer resolves). The data survives only in the supporting information files attached to the published papers.
+- The database contains **153 small molecules** — very small for any claim about chemical space.
+- The literature cutoff is **December 2019**, so the data is over six years old.
+- Inclusion and exclusion were decided by human judgment, compound by compound.
+- Only molecules with demonstrated biological activity are included, so compounds that bind RNA in vitro but were never tested in cells are systematically absent.
+- The database website is **dead** (`rbind.chem.duke.edu` no longer resolves). The data survives only in supporting information files attached to the published papers.
 
-> ⚠️ **Your first real task involves this:** the published paper says 153 molecules, the spreadsheet has 164 rows, and one other source claims 175. **Nobody has resolved this publicly.** Figuring out the real number is a genuine contribution to your own methods section, not busywork.
+> ✅ **Resolved by this project.** The published text reports 153 molecules, the supporting spreadsheet contains 1,494 rows, and 159 unique IDs appear. These count different things: rows are individual measurements; six compounds are entered twice with A/B suffixes for separate assay contexts, confirmed identical by structure. **The correct figure is 153.** See `notebooks/02_rbind_count.py`.
 
 ### Answer B: The STaR rules (Serna Bio)
 
-This is the only thing anyone has published that's actually shaped like Lipinski's rule — real numbers, pass or fail.
+This is the only published rule shaped like Lipinski's — explicit numbers, pass or fail.
 
-A molecule passes if it meets **at least 2 of these 4**:
+A molecule passes if it meets **at least 2 of 4**:
 
 | Property | Threshold |
 |---|---|
-| logP (greasiness) | at least 1.5 |
-| Molar refractivity (roughly, bulk) | at least 130 |
+| logP | at least 1.5 |
+| Molar refractivity | at least 130 |
 | Aromatic rings | at least 4 |
 | Relative polar surface area | at most 0.30 |
 
-Notice these all point the same direction as R-BIND: greasier, bulkier, flatter, more aromatic.
+All four point the same direction as R-BIND: greasier, bulkier, flatter, more aromatic.
 
-**Now look at how well it actually works:**
+**Reported performance:**
 
-| Tested on | Binders that pass | Non-binders that pass |
+| Tested against | Binders passing | Non-binders passing |
 |---|---|---|
-| Their own private data | over 50% | 29% |
-| **ROBIN (public data)** | **34%** | **26%** |
+| Proprietary internal data | over 50% | 29% |
+| **ROBIN (public)** | **34%** | **26%** |
 | A generic FDA drug library | ~33% | — |
 
-Read that middle row slowly. On the only public dataset with a fair comparison group, the rule separates binders from non-binders **34% versus 26%**. And about a third of ordinary approved drugs pass it too.
+The middle row deserves attention. On the only public dataset with a fair comparison group, the rule separates binders from non-binders 34% to 26%. Roughly a third of ordinary approved drugs also pass.
 
-**Also worth knowing:** this paper has been sitting as an unreviewed preprint for about two and a half years. It has very few citations. Neither of the two big 2025 reviews of the field mentions it at all.
+**Status:** this remains an **unreviewed preprint after roughly two and a half years**, with very few citations. Neither of the field's two most thorough 2025 reviews mentions it.
 
-### The machine learning version: ROBIN
+### The machine learning result: ROBIN
 
-A third group ran an enormous experiment. They tested **24,572 molecules against 36 targets** — over 1.6 million individual measurements — and found **2,003 molecules that bind at least one RNA**.
+A third group ran a far larger experiment, testing **24,572 molecules against 36 targets** — over 1.6 million measurements — and identifying **2,003 molecules that bind at least one RNA**.
 
-Then they trained a computer model to tell RNA binders apart from approved drugs. It scored **AUROC 0.87**, which sounds excellent.
+A model trained to separate RNA binders from approved drugs scored **AUROC 0.87**, which appears excellent.
 
-The authors themselves flagged three warnings: their method requires molecules to have a chemical handle to attach them to a glass slide, so molecules without one were never tested; **36% of the hits stuck to multiple unrelated RNAs**; and their model didn't work on real molecules from the published literature.
+The authors themselves flagged three concerns: their method requires a chemical handle for attachment to a glass slide, so molecules lacking one were never tested; **36% of hits bound multiple unrelated RNAs**; and their model failed on validated compounds from the published literature.
 
-**This is your main dataset.** It's public, free, and one CSV file.
+**This is the primary dataset for this project.** It is public, free, and distributed as a single CSV.
 
 ---
 
 ## 4. The problem: an unfair comparison
 
-This section is the heart of the project. Read it twice.
+This section is the substance of the project.
 
-### The logic being used
-
-The published reasoning goes like this:
+### The reasoning being used
 
 1. RNA binders differ from approved drugs in properties X, Y, Z
 2. *therefore* binding RNA requires molecules with X, Y, Z
-3. *therefore* build your screening libraries around X, Y, Z
+3. *therefore* screening libraries should be built around X, Y, Z
 
-**Step 1 is a solid measurement.** RNA binders really are flatter, greasier, and more aromatic than approved drugs. Nobody disputes this and your project won't overturn it.
+**Step 1 is a sound measurement.** RNA binders genuinely are flatter, greasier and more aromatic than approved drugs. This is not disputed, and this project does not overturn it.
 
-**The problem is step 1 → 2.** That's a jump from "these two groups are different" to "they're different *because of RNA*."
+**The failure is between steps 1 and 2** — the inference from "these two groups differ" to "they differ *because of RNA*."
 
-### Why that jump doesn't hold
+### Why that inference fails
 
-Think about it as a control problem, the way you would in lab. If you ran an experiment where the treated samples were prepared fresh this week and the control samples came from a batch someone else made last month, any difference you measured would be uninterpretable. Too many things differ at once.
+The situation is a control problem of the ordinary experimental kind. In a laboratory experiment where treated samples were prepared fresh and controls came from a batch made a month earlier by someone else, any measured difference would be uninterpretable. Too many things differ simultaneously.
 
-That's the situation here. RNA binders and FDA-approved drugs differ for at least four reasons that have nothing to do with RNA:
+RNA binders and FDA-approved drugs differ for at least four reasons unrelated to RNA:
 
-**Approved drugs are a heavily filtered group.** They were selected over decades for oral absorption, safety, and stability — and, since 1997, actively screened against Lipinski's rule itself. Approved drugs have been *pruned to look a certain way*. Any unpruned collection of molecules will look different from them.
+**Approved drugs are a heavily filtered set.** They were selected over decades for oral absorption, safety and metabolic stability — and, since 1997, actively screened against Lipinski's rule itself. Approved drugs have been *pruned to look a particular way*. Any unpruned collection will differ from them.
 
-**The RNA binders come from a commercial screening library.** These collections are assembled by combinatorial chemistry to cover chemical space cheaply. They aren't designed to be drugs. Screening library molecules differ from approved drugs no matter what they bind.
+**RNA binders here come from a commercial screening library.** Such collections are assembled by combinatorial chemistry to cover chemical space cheaply, not to resemble drugs. Screening-library compounds differ from approved drugs regardless of what they bind.
 
-**The experiment limits which molecules can even be tested.** ROBIN attaches molecules to a glass slide through specific chemical handles. A molecule without one of those handles was never in the experiment. So "RNA binder" here partly means "molecule that works with this particular technique."
+**The assay constrains what can be tested.** ROBIN attaches compounds to a glass slide through specific chemical handles. A molecule without one was never in the experiment. "RNA binder" therefore partly means "compound compatible with this assay format."
 
-**Sticky molecules are sticky at everything.** Flat, greasy, aromatic molecules bind lots of things nonspecifically. Remember that one molecule binding 21 of 27 targets. If your binder group is enriched in sticky molecules, it'll look flat and greasy whether or not RNA has anything to do with it.
+**Promiscuous molecules bind indiscriminately.** Flat, greasy, aromatic compounds adhere to many things non-specifically. If the binder set is enriched in such compounds, it will appear flat and aromatic whether or not RNA is involved.
 
-Each of these is a **confounder** — something that differs between your groups alongside the thing you actually care about.
+Each of these is a **confounder** — something differing between the groups alongside the variable of interest.
 
-### What the newest papers showed
+### What the recent literature showed
 
-In late 2025 and 2026, two independent research groups published evidence that computer models trained on these comparisons are exploiting exactly this problem.
+In late 2025 and 2026, two independent groups published evidence that models trained on these comparisons exploit exactly this problem.
 
-One group demonstrated that the **same model** scores 0.899 or 0.784 depending purely on which non-binder group you compare against. That's a huge swing from a choice that should be irrelevant.
+One demonstrated that the **same model** scores AUROC 0.899 or 0.784 depending solely on which non-binder set it is evaluated against — a swing of 0.115 produced by a choice that should be irrelevant.
 
-The same group ran a devastating test: they randomly shuffled which RNA went with which molecule, so the model's information about the target was pure nonsense. **The model's performance changed by 0.2%.** It had never been using the RNA at all. It was just looking at the molecules.
+The same work included a decisive control: the RNA targets were randomly permuted, so the model's information about which RNA it was looking at became meaningless. **Performance changed by 0.2%.** The model had never used the RNA. It was reading the molecules alone.
 
-This is called **shortcut learning** — getting the right answer using an irrelevant clue instead of real understanding.
+This is **shortcut learning** — reaching the right answer through an irrelevant cue rather than genuine understanding.
 
-### Why this leaves your question open
+Supporting information from the second group quantifies the consequence. A model trained on naive negatives scored AUROC 0.598 on an external benchmark; trained on property-matched decoys, 0.899. On a second benchmark the naive model scored 0.433 — worse than random. **A mismatched negative set does not merely inflate a score; it prevents the model from learning anything transferable.**
 
-Here's the logical core:
+### Why the question remains open
 
-> **A property rule and a property shortcut are the same thing viewed from two angles.**
+The logical core:
 
-If a rule can separate RNA binders from approved drugs using only molecular properties, that's *either* real chemistry *or* a description of how the two groups were assembled differently.
+> **A property rule and a property shortcut are the same object viewed from different angles.**
 
-The published work proved that **models** suffer from this. **Nobody has gone back and asked whether the property rules themselves survive the same test.**
+If a rule separates RNA binders from approved drugs using only physicochemical descriptors, that is *either* real chemistry *or* a description of how the two groups were assembled differently.
 
-That's your project.
+The published work establishes that **models** suffer from this. **Nobody has asked whether the property rules themselves survive the same control.**
 
-And notice the shape of it: **both possible answers are worth publishing.** If the rules mostly collapse under a fair comparison, that's an important warning the field needs. If they hold up, that's the first independent confirmation using public data anyone can check.
+Both outcomes are worth publishing. If the rules largely collapse under fair controls, that is a warning the field needs. If they survive, it is the first independent confirmation on public, auditable data.
 
-### The honest counter-argument
+### The counter-argument, which must be engaged
 
-Don't go in assuming the rules are fake. One of those same 2025 papers independently confirmed that **some** differences are real and have solid physical explanations. RNA's backbone is negatively charged everywhere, so an RNA binder essentially cannot carry a net negative charge. That's basic electrostatics, not an artifact. Stacking against bases plausibly explains some of the extra aromatic rings too.
+It would be wrong to conclude the differences are fabricated. One of the 2025 papers independently reproduces genuine distributional differences with sound physical explanations. RNA's backbone is negatively charged throughout, so an RNA binder essentially cannot carry a net negative charge — basic electrostatics, not artifact. Stacking against nucleobases plausibly accounts for some of the additional aromatic rings.
 
-**The defensible position is: the differences are real but smaller than advertised, and they've been mistaken for predictive power nobody has demonstrated.** Your job is to measure how much survives — not to tear anything down.
+**The defensible position: the differences are real but smaller than advertised, and have been mistaken for predictive power that has never been demonstrated.** The task is to measure how much survives, not to demolish.
 
 ---
 
 ## 5. Other unsolved problems in this field
 
-You're not working on these. They're here so you know the neighborhood and don't accidentally wander into one.
+Context only. None of these are within scope.
 
-| Problem | How sure are we it's unsolved? |
+| Problem | Confidence it is unsolved |
 |---|---|
-| **There's barely any structural data.** Fewer than 50 high-quality structures of RNA with a small molecule bound exist. For proteins there are hundreds of thousands. | Certain. Hasn't improved since 2022. |
-| **No RNA drug was ever found using these rules.** Risdiplam and every other clinical candidate came from screening experiments, not property filters. | Certain. |
-| **Different lab techniques give different answers.** One study tested the same 804 molecules against the same RNA two different ways: 15 hits one way, 27 the other, only 9 overlapping. | Certain, and documented by the field itself. |
-| **Molecules stick to RNA nonspecifically.** Ordinary drug-like molecules bind common RNA shapes just through charge and H-bonding. No property rule addresses selectivity at all. | Certain. |
-| **Do rules differ between RNA shapes?** Nobody knows — there aren't enough known molecules per shape to check. | Open, barely studied. |
-| **Computer docking doesn't work well on RNA.** The best programs predict the correct binding pose about half the time. One well-known AI model scored no better than random on this exact dataset. | Certain, with hard numbers. |
-| **There's no standard benchmark.** Protein drug discovery has agreed-upon test sets. RNA has nothing equivalent. | Certain. |
+| **Structural data is scarce.** Fewer than 50 high-quality structures of RNA with a small molecule bound exist, against hundreds of thousands for proteins. | Certain; unchanged since 2022. |
+| **No RNA drug was found using these rules.** Risdiplam and every other clinical candidate emerged from screening, not property filters. | Certain. |
+| **Assay format changes the answer.** The same 804 molecules tested against the same RNA two ways gave 15 hits and 27 hits, with only 9 in common. | Certain, documented within the field. |
+| **Molecules bind RNA non-specifically.** Ordinary drug-like compounds bind common RNA motifs through charge and hydrogen bonding alone. No property rule addresses selectivity. | Certain. |
+| **Whether rules differ between RNA motifs is unknown** — too few known molecules per motif to test. | Open, barely studied. |
+| **Docking performs poorly on RNA.** The best programs recover the correct pose about half the time; one prominent model scored at chance on this dataset. | Certain, with published numbers. |
+| **No standard benchmark exists.** Protein drug discovery has agreed test sets; RNA has no equivalent. | Certain. |
 
 ---
 
-## 6. What data you can actually download
+## 6. Available data
 
-### The ones you need
+### Primary sources
 
-| Dataset | What it is | Size | Free? |
+| Dataset | Description | Size | Access |
 |---|---|---|---|
-| **ROBIN** | Your main dataset. 24,572 molecules × 36 targets, with 2,003 RNA binders. On GitHub. | 3.5 MB CSV | Yes, CC BY 4.0 |
-| **R-BIND 2.0** | The 153 curated molecules. Only exists as spreadsheets attached to the paper. | Small | Yes |
-| **HARIBOSS** | Structures of RNA with molecules bound. | 531 compounds | Yes, CC0 |
-| **ChEMBL** | Huge database of molecules and their activity against protein targets. Your comparison set. | Large | Yes |
-| **PubChem** | For checking whether a molecule is generally sticky across many experiments. | Huge | Yes, public domain |
+| **ROBIN** | The primary dataset. 24,572 molecules × 36 targets, 2,003 RNA binders. On GitHub. | 3.5 MB CSV | CC BY 4.0 |
+| **R-BIND 2.0** | 153 curated compounds. Exists only as spreadsheets attached to the paper. | Small | Open |
+| **HARIBOSS** | Structures of RNA with bound ligands. | 531 compounds | CC0 |
+| **ChEMBL** | Molecules and activities against protein targets. The comparison set. | Large | CC BY-SA 3.0 |
+| **PubChem** | Cross-assay activity, for assessing general promiscuity. | Very large | Public domain |
 
-### Traps in this data — read before you download
+### Documented traps
 
-**The ChEMBL RNA trap.** ChEMBL looks like it has ~66,000 activity measurements against RNA. But about **64,700 of those are against one single target** (a microRNA called miR-21). Everything else combined is about 1,461 measurements. Never describe ChEMBL as having lots of diverse RNA data.
+**The ChEMBL RNA trap.** ChEMBL appears to hold ~66,000 activity measurements against RNA. About **64,700 are against a single target** (the microRNA miR-21). Everything else combined is roughly 1,461.
 
-**The structure database trap.** If you ask the protein structure database how many RNA structures have "a molecule" bound, it counts magnesium ions, sodium ions, and antifreeze left over from the experiment. It overcounts real drug-like molecules by roughly 3.5×.
+**The structure database trap.** Queries for RNA structures with "a molecule" bound return counts including magnesium ions, sodium ions and cryoprotectants, overstating real drug-like ligands by roughly 3.5×.
 
-**The units trap.** ROBIN's hit rate table lists values like `0.53` with no units label. That's **0.53 percent**, not 53%. If you read it as a fraction you'd conclude half the library binds that target, which is absurd for a screen. This kind of thing is why data cleaning matters.
+**The units trap.** ROBIN's hit-rate table lists values such as `0.53` with no units label. That is **0.53 percent**, not 53%. Misreading it implies half the library binds that target, which is impossible for a screen.
 
-### Things that look useful but aren't available
+**The R-BIND charge trap.** The two R-BIND supporting files store the same compounds in different chemical forms — Info_A charged, Info_B neutral. Joining them on structure without neutralising matches only 32% of compounds; after neutralising, 94%. Confirmed in `notebooks/02_rbind_count.py`.
 
-Don't build any plan that depends on these: **Inforna** (not public, owned by a company), **RNAdecoyDB** (announced in a 2026 paper, no download exists), **NALDB** and **RNALID** (websites dead), **PDBbind+** (login required).
+### Unavailable
+
+Not to be relied on in any plan: **Inforna** (not public, commercially held), **RNAdecoyDB** (announced 2026, no download exists), **NALDB** and **RNALID** (sites dead), **PDBbind+** (login required).
 
 ---
 
-## 7. What NOT to do
+## 7. Approaches to avoid
 
-Every item here is either already published or known not to work. This list will save you more time than anything else in this document.
+Every entry is either already published or known not to work.
 
-| Tempting idea | Why not |
+| Approach | Why not |
 |---|---|
-| "Compare R-BIND properties to FDA drugs" | Done in 2017, redone in 2022, redone again in 2023. Nothing left to find. |
-| "Train a model to tell RNA binders from protein binders" | Done in 2023 — and then shown in 2026 to be mostly a shortcut. You'd be recreating a known artifact. |
-| "Invent my own rule from R-BIND" | A company already tried with a private dataset over 1,000× larger and still couldn't get it through peer review in 2.5 years. You won't beat that with 153 molecules. |
-| "Dock molecules against RNA and report hits" | The software gets the right answer about half the time and the best AI model scores at random on this data. Unpublishable without lab work. |
-| Anything needing new software, simulations, or wet lab | Multi-year work for a funded lab. Not a part-time undergraduate project. |
+| "Compare R-BIND properties to FDA drugs" | Done in 2017, repeated in 2022 and 2023. No remaining novelty. |
+| "Train a model to separate RNA binders from protein binders" | Done in 2023 — and shown in 2026 to be largely a shortcut. Repeating it recreates a known artifact. |
+| "Derive a new rule from R-BIND" | A company attempted this with a private dataset over 1,000× larger and has not cleared peer review in two and a half years. 153 molecules will not improve on it. |
+| "Dock molecules against RNA and report hits" | Pose recovery is around 50%; the leading model scores at chance on this data. Unpublishable without wet-lab follow-up. |
+| Anything requiring new software, simulation, or laboratory work | Multi-year work for a funded group. |
 
-**The single biggest risk is not that this is too hard.** It's drifting into building a predictive model — which would put you in direct competition with well-funded companies using private data you can't access. Stay on the side of checking and auditing, where the data is public and the gap is real.
-
----
-
-## 8. What to read, in order
-
-You don't need to understand all of these right away. Read #1 early even if most of it goes over your head, then come back to it in two months — you'll be surprised how much more makes sense.
-
-1. **Karroucha et al. 2025**, [arXiv:2512.15645](https://arxiv.org/abs/2512.15645) — free, open access. The best introduction to the whole field *and* to the shortcut problem. **Start here.**
-2. **Morgan et al. 2017** ([PMC5752130](https://pmc.ncbi.nlm.nih.gov/articles/PMC5752130/)) — the original property comparison you're re-examining.
-3. **Donlic et al. 2022** ([PMC9343015](https://pmc.ncbi.nlm.nih.gov/articles/PMC9343015/)) — R-BIND 2.0. Download the supporting information files.
-4. **Yazdani et al. 2023** ([PMC9992102](https://pmc.ncbi.nlm.nih.gov/articles/PMC9992102/)) — the ROBIN paper. This is where your dataset comes from.
-5. **Allen et al. 2024** ([bioRxiv](https://www.biorxiv.org/content/10.1101/2024.01.31.578268v1)) — the STaR rules you'll test.
-6. **Mysinger et al. 2012**, *J Med Chem* 55, 6582 — not about RNA at all. This is where the matched-control technique you'll use was invented. Read it as a how-to.
-7. **Wen et al. 2026**, *J Chem Inf Model* 66, 6403 — the shortcut learning paper. Behind a paywall; get it through the UCI library.
-8. **Kelly et al. 2021**, *RNA* 27, 12 — on molecules sticking to RNA nonspecifically. A good reality check.
-
-**One blog post is worth as much as any of these:** Pat Walters, ["Some Thoughts on Splitting Chemical Datasets"](http://practicalcheminformatics.blogspot.com/2024/11/some-thoughts-on-splitting-chemical.html). It explains the most common way computational chemists accidentally fool themselves.
+**The principal risk is not difficulty. It is drift into building a predictive model**, which would mean competing directly with funded companies holding private data. The defensible ground is auditing and evaluation, where the data is public and the gap is real.
 
 ---
 
-## 9. Things I couldn't verify
+## 8. Reading list, in order
 
-Being honest about the limits of this document. Check these yourself before relying on them:
+1. **Karroucha et al. 2025**, [arXiv:2512.15645](https://arxiv.org/abs/2512.15645) — free, open access. The best introduction to the field and to the shortcut problem. **Start here.**
+2. **Morgan et al. 2017** ([PMC5752130](https://pmc.ncbi.nlm.nih.gov/articles/PMC5752130/)) — the original property comparison under re-examination.
+3. **Donlic et al. 2022** ([PMC9343015](https://pmc.ncbi.nlm.nih.gov/articles/PMC9343015/)) — R-BIND 2.0, plus the supporting information files.
+4. **Yazdani et al. 2023** ([PMC9992102](https://pmc.ncbi.nlm.nih.gov/articles/PMC9992102/)) — the ROBIN paper, source of the primary dataset.
+5. **Allen et al. 2024** ([bioRxiv](https://www.biorxiv.org/content/10.1101/2024.01.31.578268v1)) — the STaR rules under test.
+6. **Mysinger et al. 2012**, *J Med Chem* 55, 6582 — not about RNA. The origin of the matched-decoy technique this project implements. Read as a methods paper.
+7. **Wen et al. 2026**, *J Chem Inf Model* 66, 6403 — the shortcut learning paper. Main text paywalled; the supporting information is available and contains the key table.
+8. **Kelly et al. 2021**, *RNA* 27, 12 — non-specific binding to RNA. A useful corrective.
 
-- The exact performance numbers in the Wen 2026 paper (paywalled). **Get this through UCI early** — it matters for how you frame your work.
-- The claim that 97% of RNA binders pass Lipinski's rule comes from a **company blog post**, not the actual paper.
-- The R-BIND molecule count conflict (153 vs 164 vs 175).
-- Several publisher websites block automated access, so some details above come from abstracts and databases rather than full papers.
+One blog post carries comparable weight: Pat Walters, ["Some Thoughts on Splitting Chemical Datasets"](http://practicalcheminformatics.blogspot.com/2024/11/some-thoughts-on-splitting-chemical.html), on the most common way computational chemists mislead themselves.
+
+---
+
+## 9. Unverified claims in this document
+
+Stated for honesty about its limits:
+
+- The figure that 97% of RNA binders satisfy Lipinski's rule originates from a **company blog post**, not the published preprint.
+- Several publisher sites block automated access, so some details here derive from abstracts and indexed metadata rather than full text.
+- The STaR relative polar surface area definition is not stated precisely enough in the source to reproduce; the approximation used here (TPSA ÷ Labute surface area) yields a 28.4% pass rate against the 34% published.

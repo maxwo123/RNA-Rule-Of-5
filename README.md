@@ -8,38 +8,40 @@ A computational pharmaceutical sciences project by Max Wo, UC Irvine.
 
 ## What this is about
 
-Almost every drug you know binds to a **protein**. But only about 1.5% of your genome codes for protein, while most of it gets copied into **RNA**. If you could make drugs that target RNA, you'd unlock a huge number of new treatments. In 2020 the FDA approved the first one, so the idea works.
+Almost every drug in clinical use binds a **protein**. But only about 1.5% of the human genome codes for protein, while most of it is transcribed into **RNA**. Drugs that target RNA would unlock a large number of new treatments, and in 2020 the FDA approved the first one, so the approach works.
 
-There's a famous guideline called **Lipinski's Rule of Five** that tells chemists roughly what a molecule needs to look like to work as a pill. It was built entirely from drugs that bind proteins. Since RNA is chemically very different, people have been trying to figure out the equivalent rule for RNA.
+A well-known guideline called **Lipinski's Rule of Five** tells chemists roughly what a molecule needs to look like to work as an oral drug. It was built entirely from drugs that bind proteins. Since RNA is chemically very different, the field has spent a decade trying to establish the equivalent rule for RNA.
 
-Two groups have published answers. Here's the problem: to show that RNA-binding molecules are "different," they compared them against **FDA-approved drugs** — a group that differs from RNA binders for all sorts of reasons that have nothing to do with RNA. It's like running an experiment where your control samples came from a different batch, prepared a different way, by a different person.
+Two groups have published answers. Both have the same problem: to show that RNA-binding molecules are "different," they compared them against **FDA-approved drugs** — a group that differs from RNA binders for many reasons unrelated to RNA. It is the equivalent of running an experiment where the control samples came from a different batch, prepared a different way, by a different person.
 
-Recently, two independent research groups showed that computer models trained on this comparison were picking up on those irrelevant differences rather than anything about RNA. **But nobody has gone back and checked whether the property rules themselves survive a fair comparison.**
+Recently, two independent research groups showed that computer models trained on this comparison were exploiting those irrelevant differences rather than learning anything about RNA. **Nobody has gone back to check whether the property rules themselves survive a fair comparison.**
 
-**That's this project.** And the good news is that it works out either way: if the rules mostly fall apart, that's an important warning the field needs. If they hold up, it's the first independent confirmation using data anyone can check.
+**That is what this project does.** It works out either way: if the rules largely fall apart, that is a warning the field needs. If they hold up, it is the first independent confirmation using data anyone can check.
 
 ---
 
 ## Where to start
 
-**Read these in order:**
+Read these in order:
 
 1. **[`docs/00-research-brief.md`](docs/00-research-brief.md)** — the background. What RNA drugs are, what the rules claim, and why the question is still open.
-2. **[`docs/01-project-plan.md`](docs/01-project-plan.md)** — the plan. What you'll actually do, in ten steps.
-3. **[`docs/05-scouting-report.md`](docs/05-scouting-report.md)** — an exploratory hour-long analysis checking whether the project is viable. **It is not a result** — read the warnings at the top.
-4. **[`docs/02-curriculum.md`](docs/02-curriculum.md)** — the course. Eleven modules that teach you the skills while completing the project. It's built around a filter: what's genuinely yours to learn versus what you can hand off to AI. Every module marks which is which.
+2. **[`docs/01-project-plan.md`](docs/01-project-plan.md)** — the plan, in ten steps.
+3. **[`docs/05-scouting-report.md`](docs/05-scouting-report.md)** — a rapid feasibility analysis checking whether the project is viable. **It is not a result** — the warnings at the top explain why.
+4. **[`docs/06-progress-report.md`](docs/06-progress-report.md)** — current status and findings so far, in narrative form.
 
-**Keep open while reading:** [`docs/04-glossary.md`](docs/04-glossary.md) — every technical term, explained plainly.
+[`docs/04-glossary.md`](docs/04-glossary.md) defines every technical term used across these documents.
+
+[`docs/02-curriculum.md`](docs/02-curriculum.md) is the accompanying self-study plan — eleven modules covering the skills the project requires, built around a distinction between what has to be learned first-hand and what can reasonably be delegated.
 
 ---
 
 ## What's in here
 
-| Folder or file | What it holds |
+| Folder or file | Contents |
 |---|---|
-| `docs/` | Background, plan, course, glossary, scouting report, and how to track progress |
-| [`SKILLS.md`](SKILLS.md) | Your skills checklist — 41 skills, each ticked off only with proof |
-| `notion/` | Spreadsheets you can import into Notion |
+| `docs/` | Background, plan, curriculum, glossary, scouting report, progress report |
+| [`SKILLS.md`](SKILLS.md) | Skills checklist — 41 entries, each requiring evidence before it is marked complete |
+| `notion/` | Spreadsheets for import into Notion |
 | `scouting/` | Throwaway exploratory code behind the scouting report. **Not the project pipeline.** |
 | `data/raw/` | Downloaded data. **Never edited by hand.** |
 | `data/processed/` | Cleaned data, produced only by code |
@@ -49,17 +51,17 @@ Recently, two independent research groups showed that computer models trained on
 
 ---
 
-## Where things stand
+## Status
 
-🟡 **Just getting started.** Currently in Module 1.
+🟡 **Early stage.** Data acquisition complete; curation pipeline not yet built.
 
-Your first task is described at the end of [`docs/02-curriculum.md`](docs/02-curriculum.md) Module 1: install Python, then reproduce the number **2,003** — the count of molecules in the main dataset that bind at least one RNA. It sounds trivial. It isn't, and getting a known answer before attempting an unknown one is the core discipline of this whole project.
+Completed so far: the published count of 2,003 RNA-binding compounds in the ROBIN dataset has been independently reproduced, and the long-standing ambiguity in the R-BIND compound count has been resolved at 153. Details in [`docs/06-progress-report.md`](docs/06-progress-report.md).
 
 ---
 
 ## Running this project
 
-Once Python is set up:
+Once Python is available:
 
 ```bash
 git clone https://github.com/maxwo123/RNA-Rule-Of-5.git
@@ -68,10 +70,10 @@ uv sync
 uv run jupyter lab
 ```
 
-The goal is that a complete stranger could do exactly this and reproduce every figure. If a figure can't be regenerated by running the notebooks fresh, that's a bug.
+The standard this repository holds itself to is that a stranger could run exactly this and reproduce every figure. A figure that cannot be regenerated from a fresh kernel is a bug.
 
 ---
 
 ## License
 
-Code is MIT licensed. Documentation and data are CC BY 4.0. Datasets from other people keep their original licenses — see section 6 of the research brief for where each one came from.
+Code is MIT licensed. Documentation and data are CC BY 4.0. Third-party datasets retain their original licenses — see section 6 of the research brief for the provenance of each.

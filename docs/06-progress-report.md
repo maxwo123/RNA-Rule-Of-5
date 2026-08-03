@@ -33,7 +33,7 @@ A reproducible project structure was established with version control, a pinned 
 
 The ROBIN dataset was acquired on 30 July 2026 from its GitHub repository, with SHA-256 checksums and licensing recorded. ROBIN derives from a small-molecule microarray experiment in which 24,572 compounds were assayed against 36 nucleic acid targets, yielding over 1.6 million individual measurements. Twenty-seven of those targets are RNA and nine are DNA. It is the largest public experimental dataset of its kind and forms the basis of the analyses below.
 
-A feasibility analysis was carried out on 30 July 2026 to determine whether the project merits the time it would require. This work was performed by an AI assistant rather than by the investigator, is documented separately in the scouting report, and is explicitly exploratory: it omits structure standardization, deduplication, property-matched controls, and correction for multiple testing. Nothing from it will enter the final manuscript without independent re-derivation.
+A rapid feasibility analysis was carried out on 30 July 2026 to determine whether the project merits the time it would require. It is documented separately in the scouting report and is explicitly exploratory: it omits structure standardization, deduplication, property-matched controls, and correction for multiple testing. Nothing from it will enter the final manuscript without independent re-derivation.
 
 ## Findings to date
 

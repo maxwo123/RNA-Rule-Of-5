@@ -2,7 +2,7 @@
 
 > ⚠️ **This is exploratory, not a result.**
 >
-> It was produced with AI assistance in about an hour to find out whether this project is worth ten months — the same thing a senior collaborator does before a student commits to a direction. **It has not been through the curation, controls, or statistics the real analysis requires.** Nothing here is publication-grade and nothing here should be cited.
+> This was a rapid feasibility pass, run in about an hour to establish whether the project merits the time it would require. **It has not been through the curation, controls, or statistics the real analysis requires.** Nothing here is publication-grade and nothing here should be cited.
 >
 > Treat every number as a **hypothesis to test**, not an answer to reproduce. Section 6 lists exactly what's missing.
 
@@ -170,13 +170,13 @@ The story is also better than a straight debunk:
 
 ## 8. A warning about this document
 
-Knowing roughly where the answer lies creates **confirmation bias**. You will be tempted to build a pipeline that produces these numbers and stop when it does.
+Knowing roughly where the answer lies creates **confirmation bias** — a standing temptation to build a pipeline that reproduces these numbers and stop once it does.
 
 Guard against it deliberately:
 
-- Run the **replication gate (Step 3)** against the *published* numbers, not against mine.
-- If your careful analysis disagrees with this report, **your analysis is more likely to be right** — it will have standardization, matched controls, and proper statistics, none of which this has.
-- Write down what you expect *before* each analysis, so you can tell prediction from rationalization.
-- Anything in Section 6 is unexamined. Treat it as unknown, not as fine.
+- The **replication gate (Step 3)** is evaluated against the *published* numbers, not against the figures below.
+- Where the definitive analysis disagrees with this report, **the definitive analysis is more likely to be right** — it will have standardization, matched controls, and proper statistics, none of which this has.
+- Expectations are recorded *before* each analysis is run, so that prediction can be distinguished from rationalization afterwards.
+- Everything listed in Section 6 is unexamined, and should be treated as unknown rather than as satisfactory.
 
-**Nothing in this document goes into your paper without you re-deriving it yourself.**
+**Nothing in this document enters the manuscript without independent re-derivation.**

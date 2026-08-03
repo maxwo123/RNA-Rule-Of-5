@@ -1,10 +1,10 @@
 # Where the Data Came From
 
-Every file in this folder needs a row in the table below **before** you use it for anything.
+Every file in this folder requires a row in the table below **before** it is used for anything.
 
 **Rule:** this folder is read-only. Never edit these files by hand. Every change happens in code, in `src/`.
 
-To get a file's checksum (a fingerprint proving it hasn't changed since you downloaded it):
+To generate a file's checksum — a fingerprint proving it has not changed since download:
 
 ```bash
 shasum -a 256 filename.csv
@@ -19,7 +19,7 @@ shasum -a 256 filename.csv
 **What each ROBIN file holds**
 
 - `SMM_Target_Hits.csv` — 24,572 molecules × 36 targets. Columns: `Name`, `Smile`, then one `<target>_hit` column per target holding 0 or 1. **This is the main file.**
-- `SMM_Sequence_Table_hit_rates.csv` — one row per target, with `Biomolecule Type` (RNA or DNA), `Structure Type` (hairpin, G-quadruplex, …), the sequence, and hit rates. **This is how you tell RNA targets from DNA ones.**
+- `SMM_Sequence_Table_hit_rates.csv` — one row per target, with `Biomolecule Type` (RNA or DNA), `Structure Type` (hairpin, G-quadruplex, …), the sequence, and hit rates. **This is the only reliable way to separate RNA targets from DNA ones.**
 - `SMM_Biomolecule_Hits.csv` — hits aggregated by biomolecule.
 
 To re-download and verify:
@@ -35,13 +35,13 @@ shasum -a 256 *.csv   # compare against the table above
 
 ---
 
-## What you'll be downloading
+## Datasets used
 
 Full details, including the traps in each dataset, are in section 6 of [`../../docs/00-research-brief.md`](../../docs/00-research-brief.md).
 
 **The essential ones:**
 
-- **ROBIN** — your main dataset. 24,572 molecules tested against 36 targets. [github.com/ky66/ROBIN](https://github.com/ky66/ROBIN)
+- **ROBIN** — the primary dataset. 24,572 molecules tested against 36 targets. [github.com/ky66/ROBIN](https://github.com/ky66/ROBIN)
 - **R-BIND 2.0** — the ~153 curated RNA-binding molecules. Only exists as spreadsheets attached to the published paper.
 - **HARIBOSS** — structures of RNA with molecules bound. [hariboss.pasteur.cloud](https://hariboss.pasteur.cloud/)
 - **ChEMBL** — protein-binding molecules, for comparison.
@@ -51,7 +51,7 @@ Full details, including the traps in each dataset, are in section 6 of [`../../d
 
 ## Things to watch out for
 
-Write down anything surprising you find here as you go. Starting with what's already known:
+Anything surprising encountered during acquisition or curation is recorded here. Known issues so far:
 
 **The R-BIND count is RESOLVED: 153 compounds.** Verified 2026-08-02 with `notebooks/02_rbind_count.py`. The competing numbers count different things: **1,494** = rows, one per measurement; **159** = unique IDs, because six compounds (0022, 0027, 0033, 0046, 0055, 0132) are entered twice with A/B suffixes for separate assay contexts — confirmed identical structures by InChIKey; **153** = distinct compounds, IDs 0001–0153 with no gaps. Use 153.
 
@@ -61,10 +61,10 @@ Write down anything surprising you find here as you go. Starting with what's alr
 
 **ChEMBL's RNA data is misleading.** It looks like there are ~66,000 measurements against RNA targets. About 64,700 of those are against a single target. Everything else combined is around 1,461.
 
-**Structure databases overcount.** If you ask how many RNA structures have "a molecule" bound, the answer includes magnesium ions and antifreeze left over from the experiment. It overcounts real drug-like molecules by roughly 3.5×.
+**Structure databases overcount.** A query for RNA structures with "a molecule" bound returns counts that include magnesium ions and cryoprotectants left over from the experiment, overstating real drug-like ligands by roughly 3.5×.
 
-**ROBIN's hit rates have no units label.** A value of `0.53` means **0.53 percent**, not 53%. Reading it wrong would tell you half the library binds that target, which is impossible for a screen.
+**ROBIN's hit rates have no units label.** A value of `0.53` means **0.53 percent**, not 53%. Misreading it as a fraction implies half the library binds that target, which is impossible for a screen.
 
 **The R-BIND website is dead.** `rbind.chem.duke.edu` no longer exists. The supporting information files attached to the paper are the only source.
 
-**RNA structure files often come stripped.** Some databases remove everything that isn't RNA — including the bound molecule you actually wanted. You may need to get it from the original entry.
+**RNA structure files often come stripped.** Some databases remove everything that is not RNA, including the bound ligand itself, which must then be recovered from the parent entry.
