@@ -2,7 +2,7 @@
 
 > ⚠️ **This is exploratory, not a result.**
 >
-> It was produced by Claude in about an hour to find out whether this project is worth ten months — the same thing a senior collaborator does before a student commits to a direction. **It has not been through the curation, controls, or statistics the real analysis requires.** Nothing here is publication-grade and nothing here should be cited.
+> It was produced with AI assistance in about an hour to find out whether this project is worth ten months — the same thing a senior collaborator does before a student commits to a direction. **It has not been through the curation, controls, or statistics the real analysis requires.** Nothing here is publication-grade and nothing here should be cited.
 >
 > Treat every number as a **hypothesis to test**, not an answer to reproduce. Section 6 lists exactly what's missing.
 

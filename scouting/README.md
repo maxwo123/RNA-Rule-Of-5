@@ -2,7 +2,7 @@
 
 > ⚠️ **This is not your analysis pipeline. Do not build on it.**
 
-This folder holds the throwaway code behind [`../docs/05-scouting-report.md`](../docs/05-scouting-report.md), written by Claude in about an hour to check whether the project is worth ten months.
+This folder holds the throwaway code behind [`../docs/05-scouting-report.md`](../docs/05-scouting-report.md), written with AI assistance in about an hour to check whether the project is worth ten months.
 
 It's here for one reason: **the report makes claims, and you should be able to see where they came from.** Hiding it would be worse than including it.
 

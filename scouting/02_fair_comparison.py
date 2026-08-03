@@ -2,7 +2,7 @@ import pandas as pd, numpy as np, warnings
 from scipy.stats import mannwhitneyu
 from rdkit.Chem import rdMolDescriptors
 warnings.filterwarnings('ignore')
-SP='/private/tmp/claude-501/-Users-max-Desktop-RNA-Rule-Of-5/22cbe80b-ef9e-42d8-8b8d-ae41eadfcebd/scratchpad/'
+SP='../data/processed/'
 ok=pd.read_pickle(SP+'robin_desc.pkl')
 ok['LabuteASA']=[rdMolDescriptors.CalcLabuteASA(m) for m in ok.mol]
 ok['relPSA']=ok.TPSA/ok.LabuteASA

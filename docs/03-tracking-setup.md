@@ -19,7 +19,7 @@ How to stay organized over 10 months without the organizing itself becoming the 
 
 ## Setting up Notion
 
-You already have Notion connected to Claude Code, but it didn't load in the session where these files were written. Run `/mcp` to check its status and reconnect it. Once it's working, just ask Claude to build the databases directly — you won't need the CSV files below.
+Notion is already connected as an integration, so the databases can be built directly and you won't need the CSV files below. If it ever stops responding, run `/mcp` to check its status and reconnect.
 
 ### If you'd rather do it by hand
 

@@ -48,7 +48,7 @@ print('\ncomputing descriptors ...')
 dd=pd.DataFrame([desc(m) for m in ok.mol], index=ok.index)
 ok=pd.concat([ok,dd],axis=1)
 ok['relPSA']=ok.TPSA/(ok.TPSA+ok.MolMR*10+1e-9)   # rough proxy; STaR uses TPSA/total SA
-ok.to_pickle('/private/tmp/claude-501/-Users-max-Desktop-RNA-Rule-Of-5/22cbe80b-ef9e-42d8-8b8d-ae41eadfcebd/scratchpad/robin_desc.pkl')
+ok.to_pickle('../data/processed/robin_desc.pkl')
 
 binders=ok[ok.n_rna>=1]; nonb=ok[(ok.n_rna==0)&(ok.n_dna==0)]
 print(f'\nbinders (>=1 RNA)                     : {len(binders):,}')
