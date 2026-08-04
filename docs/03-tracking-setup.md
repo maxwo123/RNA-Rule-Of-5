@@ -19,13 +19,11 @@ How to stay organized over 10 months without the organizing itself becoming the 
 
 ## Setting up Notion
 
-Notion is already connected as an integration, so the databases can be built directly and you won't need the CSV files below. If it ever stops responding, run `/mcp` to check its status and reconnect.
-
-### If you'd rather do it by hand
+The databases can be built by importing the prepared CSV files below.
 
 Two files are ready in [`../notion/`](../notion/):
 
-- **`skills-tracker.csv`** — 50 skills with module, phase, hours, and why each one matters
+- **`skills-tracker.csv`** — 41 skills with module, phase, hours, and why each one matters
 - **`project-tasks.csv`** — 44 tasks with target dates
 
 **To import:**

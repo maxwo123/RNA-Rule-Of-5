@@ -45,7 +45,7 @@ Read these in order:
 | `scouting/` | Throwaway exploratory code behind the scouting report. **Not the project pipeline.** |
 | `data/raw/` | Downloaded data. **Never edited by hand.** |
 | `data/processed/` | Cleaned data, produced only by code |
-| `src/` | Reusable scripts |
+| `src/` | Reusable pipeline code. **Empty so far** — the curation pipeline is the next step |
 | `notebooks/` | Analyses, written as documents mixing code and explanation |
 | `figures/` | Generated graphs. Never edited by hand. |
 
@@ -67,10 +67,15 @@ Once Python is available:
 git clone https://github.com/maxwo123/RNA-Rule-Of-5.git
 cd RNA-Rule-Of-5
 uv sync
+```
+
+**Then fetch the data.** No dataset is stored in this repository — raw data is excluded from version control, and the publisher files cannot be redistributed. [`data/raw/PROVENANCE.md`](data/raw/PROVENANCE.md) lists every input file with its source, a download command where one exists, and a SHA-256 checksum to verify against. The ROBIN files download in one command; the four supporting-information files must be fetched from their DOIs.
+
+```bash
 uv run jupyter lab
 ```
 
-The standard this repository holds itself to is that a stranger could run exactly this and reproduce every figure. A figure that cannot be regenerated from a fresh kernel is a bug.
+The standard this repository holds itself to is that a stranger could follow exactly these steps and reproduce every figure. A figure that cannot be regenerated from a fresh kernel is a bug.
 
 ---
 

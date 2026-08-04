@@ -5,11 +5,12 @@ information files can be joined.
 Run from the project root:
     uv run python notebooks/02_rbind_count.py
 
-This answers the open question in data/raw/PROVENANCE.md: does R-BIND 2.0
-contain 153, 164, or 175 small molecules?
+This settles the count: the spreadsheet's 1,494 rows are measurements, not
+molecules, and its 159 identifiers include six duplicate A/B entries, leaving
+153 distinct compounds.
 
 It also demonstrates, on real data, why standardisation has to happen before
-you compare or join anything.
+anything is compared or joined.
 """
 
 import warnings

@@ -158,9 +158,9 @@ Not from a tutorial. **Open the files and look at them.** Read the papers that p
 File formats 3 · reading the source papers 6 · downloading and documenting 5. **≈ 14 hours**
 
 ### How you'll know you learned it
-> Figure out how many molecules are really in R-BIND. The paper says 153, the spreadsheet has 164 rows, another source says 175.
+> Figure out how many molecules are really in R-BIND. The paper says 153; the supporting spreadsheet has 1,494 rows and 159 unique identifiers.
 >
-> **This is a genuinely unanswered question**, and no AI can resolve it for you — it requires opening the file, understanding why rows might duplicate, and making a judgment call you can defend.
+> **This one was genuinely unanswered** until it was worked out here — it required opening the file, understanding why rows duplicate, and making a judgment call that could be defended. Resolved at 153; see `data/raw/PROVENANCE.md` for the reasoning.
 
 ---
 

@@ -55,9 +55,13 @@ Two working hypotheses were revised in light of these results. The proposition t
 
 ## Current position and immediate work
 
-The computational environment is functional and the first analytical notebook is partially complete. Sections establishing the dataset's structure have been executed; the section identifying RNA targets and reproducing the binder count independently is under way.
+The computational environment is functional and data acquisition is complete. The published count of 2,003 RNA-binding compounds in ROBIN has been reproduced independently, by identifying RNA targets from the sequence table and counting compounds registering a hit against at least one of them.
 
-Immediate priorities are to complete that reproduction; to obtain the R-BIND supporting information and resolve the discrepancy between the 153 compounds reported in the published text, the 164 rows present in the supplementary spreadsheet, and the 175 claimed by at least one secondary source; and to obtain institutional access to the 2026 shortcut-learning paper, whose quantitative results bear directly on how this work should be framed.
+The R-BIND compound count has been resolved at 153. The competing figures in circulation count different things: the supporting spreadsheet holds 1,494 rows, one per reported measurement, across 159 unique identifiers, of which six are duplicate entries carrying A and B suffixes for separate assay contexts. Those six were confirmed structurally identical by InChIKey, leaving 153 distinct compounds numbered without gaps.
+
+Three defects in the R-BIND supporting information were characterised in the course of that work: one compound carrying six variant structure strings of which only one parses, four compounds whose two published records disagree even after full standardisation, and a systematic difference in charge state between the two supporting files that causes a naive join to match only a third of the data. These are recorded in `data/raw/PROVENANCE.md`.
+
+Immediate priorities are to decide how the corrupted compound is handled in the pipeline, and to obtain institutional access to the main text of the 2026 shortcut-learning paper, whose quantitative results bear directly on how this work should be framed. Its supporting information has been obtained and read.
 
 The subsequent stage is construction of a curation pipeline performing structure normalization, salt removal, charge neutralization, tautomer canonicalization, and InChIKey-based deduplication, applied identically to every compound set. Inconsistent standardization between comparison groups would manufacture precisely the kind of artifact this project exists to characterize, and the pipeline will therefore be audited rather than merely executed.
 

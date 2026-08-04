@@ -15,6 +15,10 @@ It is included for one reason: **the report makes claims, and the code behind th
 | `degradation.csv` | Effect sizes under both control groups |
 | `fair_effects.csv` | Effect sizes and confidence intervals for the fair comparison |
 
+⚠️ **Neither CSV can be regenerated from the two scripts as committed.** `02_fair_comparison.py` writes `fair_effects.csv` to `data/processed/`, and the copy here was moved by hand. `degradation.csv` came from an intermediate step against the approved-drug control that was never saved to a file. Both numbers are reported in the scouting report, and neither has a reproducible path from this folder.
+
+This is recorded rather than quietly fixed because it is the exact failure the main pipeline is designed to prevent: a result on disk with no code that produces it. The definitive analysis regenerates both from source.
+
 ## Why it should not be reused
 
 It deliberately skips almost everything the real pipeline requires:

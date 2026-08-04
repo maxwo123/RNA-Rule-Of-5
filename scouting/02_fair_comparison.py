@@ -1,8 +1,11 @@
 import pandas as pd, numpy as np, warnings
+from pathlib import Path
 from scipy.stats import mannwhitneyu
 from rdkit.Chem import rdMolDescriptors
 warnings.filterwarnings('ignore')
-SP='../data/processed/'
+
+# Paths resolve from this file's location, so the script runs from any directory.
+SP=str(Path(__file__).resolve().parent.parent/'data'/'processed')+'/'
 ok=pd.read_pickle(SP+'robin_desc.pkl')
 ok['LabuteASA']=[rdMolDescriptors.CalcLabuteASA(m) for m in ok.mol]
 ok['relPSA']=ok.TPSA/ok.LabuteASA

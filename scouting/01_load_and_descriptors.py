@@ -1,9 +1,13 @@
 import pandas as pd, numpy as np, warnings
+from pathlib import Path
 from rdkit import Chem, RDLogger
 from rdkit.Chem import Descriptors, Crippen, rdMolDescriptors
 RDLogger.DisableLog('rdApp.*'); warnings.filterwarnings('ignore')
 
-RAW='data/raw/robin/'
+# Paths resolve from this file's location, so the script runs from any directory.
+ROOT=Path(__file__).resolve().parent.parent
+RAW=str(ROOT/'data'/'raw'/'robin')+'/'
+PROC=ROOT/'data'/'processed'; PROC.mkdir(parents=True, exist_ok=True)
 hits=pd.read_csv(RAW+'SMM_Target_Hits.csv')
 rates=pd.read_csv(RAW+'SMM_Sequence_Table_hit_rates.csv')
 
@@ -48,7 +52,7 @@ print('\ncomputing descriptors ...')
 dd=pd.DataFrame([desc(m) for m in ok.mol], index=ok.index)
 ok=pd.concat([ok,dd],axis=1)
 ok['relPSA']=ok.TPSA/(ok.TPSA+ok.MolMR*10+1e-9)   # rough proxy; STaR uses TPSA/total SA
-ok.to_pickle('../data/processed/robin_desc.pkl')
+ok.to_pickle(PROC/'robin_desc.pkl')
 
 binders=ok[ok.n_rna>=1]; nonb=ok[(ok.n_rna==0)&(ok.n_dna==0)]
 print(f'\nbinders (>=1 RNA)                     : {len(binders):,}')

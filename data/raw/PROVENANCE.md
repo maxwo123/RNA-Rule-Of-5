@@ -59,7 +59,9 @@ pd.read_excel(path, sheet_name="SM", header=1)
 
 - `ci6c00360_si_001.pdf` — three pages of supporting information. Table S1 carries the AUROC values for matched versus mismatched negative sets, the result that motivates this project's control-group design.
 
-**On the publisher files.** The four ACS files are not redistributed. They are excluded by `.gitignore`, and only their DOIs and checksums appear here. Anyone reproducing this work downloads their own copies from the DOIs above and verifies them against these checksums.
+**On the publisher files.** The four ACS files are excluded from version control by `.gitignore`; only their DOIs and checksums appear here. Anyone reproducing this work downloads their own copies from the DOIs above and verifies them against these checksums.
+
+> **Known exception.** `SI_Figures_Methods.pdf` was committed in error early in the project and removed on 2026-08-03. Removing a file from the working tree does not remove it from git history, so the PDF remains retrievable from commits before that date until the history is rewritten.
 
 ---
 
@@ -83,7 +85,7 @@ Anything surprising encountered during acquisition or curation is recorded here.
 
 **The R-BIND count is RESOLVED: 153 compounds.** Verified 2026-08-02 with `notebooks/02_rbind_count.py`. The competing numbers count different things: **1,494** = rows, one per measurement; **159** = unique IDs, because six compounds (0022, 0027, 0033, 0046, 0055, 0132) are entered twice with A/B suffixes for separate assay contexts — confirmed identical structures by InChIKey; **153** = distinct compounds, IDs 0001–0153 with no gaps. Use 153.
 
-**The two R-BIND files store structures in different chemical forms.** Info_A uses charged/protonated forms (37 of 158 neutral, charges −2 to +6); Info_B uses neutral forms (134 of 159 neutral). Joining them on structure without neutralising matches only **32%** of compounds. After neutralising: **94%**. After canonical tautomers: **97%**. Four still fail and need manual inspection. **Never join these files without standardising both sides identically.**
+**The two R-BIND files store structures in different chemical forms.** Both files carry the same 159 unique identifiers. Info_A uses charged/protonated forms: of its 158 parseable structures — one, compound 0149, does not parse at all — only 37 are neutral, with charges spanning −2 to +6. Info_B uses neutral forms: all 159 parse, and 134 are neutral. Joining them on structure without neutralising matches only **32%** of compounds. After neutralising: **94%**. After canonical tautomers: **97%**. Four still fail and need manual inspection. **Never join these files without standardising both sides identically.**
 
 **Compound 0149 (BRX1555) is corrupted by what appears to be spreadsheet autofill.** Verified 2026-08-03 with `notebooks/03_rbind_loose_ends.ipynb`. It carries six SMILES strings across seven rows, identical except for the final ring-closure digit, which increments 2, 3, 4, 5, 6, 7. **Only `=N2` is chemically valid; the other five fail to parse** ("unclosed ring"). Dragging a cell downward in Excel increments trailing digits, which is the most plausible mechanism.
 
