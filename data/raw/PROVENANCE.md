@@ -15,7 +15,7 @@ shasum -a 256 filename.csv
 | `robin/SMM_Target_Hits.csv` | [ROBIN GitHub](https://github.com/ky66/ROBIN/tree/main/SMM_full_results) | 2026-07-30 | `3c5d76c1d522c5e5bbc7b4111e9683b62a5cc4b6456f2e44d6b05d0bf354092c` | CC BY 4.0 | Yazdani et al., *Angew Chem Int Ed* 2023, 62, e202211358 |
 | `robin/SMM_Sequence_Table_hit_rates.csv` | same | 2026-07-30 | `811dabb9508e6d254bc2247e91a68ccf7b753e97ea6eb280f0e1290d0cf216ae` | CC BY 4.0 | same |
 | `robin/SMM_Biomolecule_Hits.csv` | same | 2026-07-30 | `bf921059ee79b6a5c05311309af0d3b26251a2fcbcde5da4f197c9c2d4c57a82` | CC BY 4.0 | same |
-| `rbind/NIHMS1824842-supplement-RBIND_Info_A.xlsx` | Supporting information to [10.1021/acschembio.2c00224](https://doi.org/10.1021/acschembio.2c00224), via [PMC9339032](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9339032/) | 2026-08-02 | `cf287b9dca0d57bde4bda9aa8b52d455c55dddae41b5787d16abc96137600177` | © ACS — not redistributed | Donlic et al., *ACS Chem Biol* 2022, 17, 1556–1566 |
+| `rbind/NIHMS1824842-supplement-RBIND_Info_A.xlsx` | Supporting information to [10.1021/acschembio.2c00224](https://doi.org/10.1021/acschembio.2c00224), via [PMC9343015](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9343015/) | 2026-08-02 | `cf287b9dca0d57bde4bda9aa8b52d455c55dddae41b5787d16abc96137600177` | © ACS — not redistributed | Donlic et al., *ACS Chem Biol* 2022, 17, 1556–1566 |
 | `rbind/NIHMS1824842-supplement-RBIND_Info_B.xlsx` | same | 2026-08-02 | `adb6bd799f7e2dbae3b6af6351090d5066d4ed54c05ada2ef68790b27f39248a` | © ACS — not redistributed | same |
 | `rbind/NIHMS1824842-supplement-SI_Figures_Methods.pdf` | same | 2026-08-02 | `451ab1fcb2af90e01f1dded21ff5f58b8558c8ff79cb8a4e2aafe2cf2ff491e0` | © ACS — not redistributed | same |
 | `wen2026/ci6c00360_si_001.pdf` | Supporting information to [10.1021/acs.jcim.6c00360](https://doi.org/10.1021/acs.jcim.6c00360) | 2026-08-02 | `69ad1230fba4cde3ce72a833bdef177761e9826ba088e5ecfb025887de0d33d3` | © ACS — not redistributed | Wen, Han & Wang, *J Chem Inf Model* 2026, 66, 6403–6417 |
@@ -39,11 +39,21 @@ shasum -a 256 *.csv   # compare against the table above
 
 **What each R-BIND file holds**
 
-- `Info_A.xlsx` — 1,494 rows, one per reported measurement, with structures written in **charged/protonated** form.
-- `Info_B.xlsx` — one row per compound, with structures written in **neutral** form.
+Both spreadsheets carry two sheets: **`SM`** (small molecules — the sheet this project uses) and **`LM`** (large molecules: oligonucleotides, peptides and other non-drug-like binders, excluded here).
+
+- `Info_A.xlsx`, sheet `SM` — 1,494 data rows, one per reported measurement, structures in **charged/protonated** form.
+- `Info_B.xlsx`, sheet `SM` — 159 data rows, one per compound ID, structures in **neutral** form.
 - `SI_Figures_Methods.pdf` — the curation criteria and the published property analysis. The reference against which the replication gate (step 3) is judged.
 
 The two spreadsheets store the same compounds in different chemical forms. See the warning below before joining them.
+
+⚠️ **Both sheets have a two-row header.** Row 1 is a merged banner (`LIGAND INFORMATION`, `IN VITRO ASSAYS`, …) and row 2 holds the real column names (`#`, `SMILES`, `Name`, …). Reading with pandas defaults takes the banner as column names and turns the real header into a data row — giving 1,495 and 160 rows, and a first "compound" whose SMILES is the literal string `SMILES`. Always pass `header=1`:
+
+```python
+pd.read_excel(path, sheet_name="SM", header=1)
+```
+
+⚠️ **The two files name their identifier column differently.** Info_A uses `#`; Info_B uses `Database ID`. Both hold values of the form `R-BIND (SM) 0001`. Any join must rename one side first — there is no shared column name to merge on.
 
 **What the Wen 2026 file holds**
 
