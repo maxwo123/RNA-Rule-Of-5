@@ -24,11 +24,14 @@ venv/
 # macOS
 .DS_Store
 
-# Large / downloaded artifacts
+# Large / downloaded artifacts.
+# Publisher PDFs and saved article pages are never redistributed here — the
+# provenance table records the DOI so anyone can obtain their own copy.
 *.zip
 *.sdf
 *.gz
 *.html
+*.pdf
 
 # Editor
 .vscode/

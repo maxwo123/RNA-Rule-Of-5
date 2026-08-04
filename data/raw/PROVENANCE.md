@@ -15,6 +15,10 @@ shasum -a 256 filename.csv
 | `robin/SMM_Target_Hits.csv` | [ROBIN GitHub](https://github.com/ky66/ROBIN/tree/main/SMM_full_results) | 2026-07-30 | `3c5d76c1d522c5e5bbc7b4111e9683b62a5cc4b6456f2e44d6b05d0bf354092c` | CC BY 4.0 | Yazdani et al., *Angew Chem Int Ed* 2023, 62, e202211358 |
 | `robin/SMM_Sequence_Table_hit_rates.csv` | same | 2026-07-30 | `811dabb9508e6d254bc2247e91a68ccf7b753e97ea6eb280f0e1290d0cf216ae` | CC BY 4.0 | same |
 | `robin/SMM_Biomolecule_Hits.csv` | same | 2026-07-30 | `bf921059ee79b6a5c05311309af0d3b26251a2fcbcde5da4f197c9c2d4c57a82` | CC BY 4.0 | same |
+| `rbind/NIHMS1824842-supplement-RBIND_Info_A.xlsx` | Supporting information to [10.1021/acschembio.2c00224](https://doi.org/10.1021/acschembio.2c00224), via [PMC9339032](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9339032/) | 2026-08-02 | `cf287b9dca0d57bde4bda9aa8b52d455c55dddae41b5787d16abc96137600177` | © ACS — not redistributed | Donlic et al., *ACS Chem Biol* 2022, 17, 1556–1566 |
+| `rbind/NIHMS1824842-supplement-RBIND_Info_B.xlsx` | same | 2026-08-02 | `adb6bd799f7e2dbae3b6af6351090d5066d4ed54c05ada2ef68790b27f39248a` | © ACS — not redistributed | same |
+| `rbind/NIHMS1824842-supplement-SI_Figures_Methods.pdf` | same | 2026-08-02 | `451ab1fcb2af90e01f1dded21ff5f58b8558c8ff79cb8a4e2aafe2cf2ff491e0` | © ACS — not redistributed | same |
+| `wen2026/ci6c00360_si_001.pdf` | Supporting information to [10.1021/acs.jcim.6c00360](https://doi.org/10.1021/acs.jcim.6c00360) | 2026-08-02 | `69ad1230fba4cde3ce72a833bdef177761e9826ba088e5ecfb025887de0d33d3` | © ACS — not redistributed | Wen, Han & Wang, *J Chem Inf Model* 2026, 66, 6403–6417 |
 
 **What each ROBIN file holds**
 
@@ -33,6 +37,20 @@ done
 shasum -a 256 *.csv   # compare against the table above
 ```
 
+**What each R-BIND file holds**
+
+- `Info_A.xlsx` — 1,494 rows, one per reported measurement, with structures written in **charged/protonated** form.
+- `Info_B.xlsx` — one row per compound, with structures written in **neutral** form.
+- `SI_Figures_Methods.pdf` — the curation criteria and the published property analysis. The reference against which the replication gate (step 3) is judged.
+
+The two spreadsheets store the same compounds in different chemical forms. See the warning below before joining them.
+
+**What the Wen 2026 file holds**
+
+- `ci6c00360_si_001.pdf` — three pages of supporting information. Table S1 carries the AUROC values for matched versus mismatched negative sets, the result that motivates this project's control-group design.
+
+**On the publisher files.** The four ACS files are not redistributed. They are excluded by `.gitignore`, and only their DOIs and checksums appear here. Anyone reproducing this work downloads their own copies from the DOIs above and verifies them against these checksums.
+
 ---
 
 ## Datasets used
@@ -42,7 +60,7 @@ Full details, including the traps in each dataset, are in section 6 of [`../../d
 **The essential ones:**
 
 - **ROBIN** — the primary dataset. 24,572 molecules tested against 36 targets. [github.com/ky66/ROBIN](https://github.com/ky66/ROBIN)
-- **R-BIND 2.0** — the ~153 curated RNA-binding molecules. Only exists as spreadsheets attached to the published paper.
+- **R-BIND 2.0** — 153 curated RNA-binding molecules. Exists only as spreadsheets attached to the published paper ([10.1021/acschembio.2c00224](https://doi.org/10.1021/acschembio.2c00224)).
 - **HARIBOSS** — structures of RNA with molecules bound. [hariboss.pasteur.cloud](https://hariboss.pasteur.cloud/)
 - **ChEMBL** — protein-binding molecules, for comparison.
 - **A set of FDA-approved drugs** — needed to reproduce the original published analysis.
