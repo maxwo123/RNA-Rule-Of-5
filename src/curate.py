@@ -277,12 +277,32 @@ def curate(records: pd.DataFrame, dataset: str, id_col: str,
 
     # Deduplicate last, so the count reflects genuinely distinct structures
     # rather than distinct spellings of the same structure.
+    #
+    # Sorting by id before dropping duplicates matters more than it looks. With
+    # the natural file order, WHICH of two identical structures survives
+    # depends on which happened to be listed first, and 46 ROBIN compounds
+    # change identity if the input rows are shuffled. Sorting makes the choice
+    # reproducible.
+    #
+    # Reproducible is still not the same as safe. 17 of ROBIN's duplicate
+    # groups disagree about whether the compound binds RNA — the same molecule
+    # is recorded twice under different names with different results. Silently
+    # keeping one would let row order decide a binder label. So every merged id
+    # is carried forward in `merged_ids`, and the caller is expected to check
+    # them for conflicting labels before treating the set as ground truth.
     if not clean.empty:
         before = len(clean)
+        clean = clean.sort_values("id", kind="stable").reset_index(drop=True)
+        grouped = clean.groupby("inchikey", sort=False)["id"].apply(list)
         clean = clean.drop_duplicates("inchikey", keep="first").reset_index(drop=True)
+        clean["merged_ids"] = clean["inchikey"].map(
+            lambda key: ";".join(grouped[key]))
+        clean["n_merged"] = clean["merged_ids"].str.count(";") + 1
         n_dup = before - len(clean)
         for _ in range(n_dup):
             log.drop("duplicate structure (same InChIKey)")
+        for _ in range(int((clean.n_merged > 1).sum())):
+            log.change("absorbed a duplicate entry — see merged_ids")
 
     return clean, log
 
@@ -293,15 +313,30 @@ def curate(records: pd.DataFrame, dataset: str, id_col: str,
 
 
 def _apply_corrections(df: pd.DataFrame, source: str) -> pd.DataFrame:
-    """Substitute any declared correction for this source, flagging the rows."""
+    """
+    Substitute any declared correction for this source, flagging the rows.
+
+    Raises if a declared correction matches no row. A correction that silently
+    does nothing is worse than no correction at all: the log would report the
+    data as cleaned while the original defect passed straight through. This
+    fires if an id is mistyped, or if a publisher reissues a file with
+    different identifiers.
+    """
     df = df.copy()
     df["corrected"] = False
     for (src, identifier), fix in CORRECTIONS.items():
         if src != source:
             continue
         hit = df["id"].astype(str).str.strip() == identifier
+        if not hit.any():
+            raise ValueError(
+                f"Declared correction for {identifier!r} in source {src!r} "
+                f"matched no row. Either the identifier is wrong or the source "
+                f"file has changed; both need looking at before the output can "
+                f"be trusted."
+            )
         df.loc[hit, "smiles"] = fix["smiles"]
-        df.loc[hit, "corrected"] = hit[hit].index.size > 0
+        df.loc[hit, "corrected"] = True
     return df
 
 

@@ -114,3 +114,74 @@ def test_every_declared_correction_is_valid_and_evidenced():
         assert fix.get("why") and fix.get("evidence"), \
             f"{identifier}: a correction without stated evidence is a silent edit"
         assert source, f"{identifier}: correction must name the file it applies to"
+
+
+# --------------------------------------------------------------------------
+# Regression tests for defects found by adversarial testing on 2026-08-03
+# --------------------------------------------------------------------------
+
+import pandas as pd  # noqa: E402
+
+from curate import _apply_corrections, curate  # noqa: E402
+
+
+def _toy() -> pd.DataFrame:
+    """Three rows where the first and last are the same substance."""
+    return pd.DataFrame({
+        "id": ["B_second", "A_other", "C_first"],
+        "smiles": ["CCO", "CCC", "OCC"],
+        "corrected": [False, False, False],
+    })
+
+
+def test_deduplication_does_not_depend_on_row_order():
+    """
+    Which of two identical structures survives must not depend on file order.
+
+    Before this was fixed, shuffling ROBIN's rows changed the surviving
+    identifier for 46 compounds.
+    """
+    df = _toy()
+    a, _ = curate(df, "a", "id", "smiles")
+    b, _ = curate(df.iloc[::-1].reset_index(drop=True), "b", "id", "smiles")
+    assert set(a["id"]) == set(b["id"])
+    assert a.sort_values("inchikey")["merged_ids"].tolist() == \
+           b.sort_values("inchikey")["merged_ids"].tolist()
+
+
+def test_merged_duplicates_are_recorded_not_discarded():
+    """
+    Every identifier absorbed by deduplication must remain visible.
+
+    17 of ROBIN's duplicate groups disagree about whether the compound binds
+    RNA. Dropping the losing row silently would let row order decide a binder
+    label, so the caller must be able to see what was merged.
+    """
+    clean, _ = curate(_toy(), "t", "id", "smiles")
+    merged = clean.set_index("id")["merged_ids"]
+    row = next(v for v in merged if ";" in v)
+    assert set(row.split(";")) == {"B_second", "C_first"}
+    assert clean["n_merged"].max() == 2
+
+
+def test_correction_matching_nothing_is_an_error_not_a_silent_no_op():
+    """A declared correction that matches no row must fail loudly."""
+    from curate import CORRECTIONS
+    CORRECTIONS[("toy_source", "NOT_PRESENT")] = {
+        "smiles": "CCO", "why": "test", "evidence": "test"}
+    try:
+        with pytest.raises(ValueError, match="matched no row"):
+            _apply_corrections(pd.DataFrame({"id": ["X"], "smiles": ["CCC"]}),
+                               "toy_source")
+    finally:
+        del CORRECTIONS[("toy_source", "NOT_PRESENT")]
+
+
+def test_isotopes_are_not_merged():
+    """Deuterated and ordinary ethanol are different compounds."""
+    assert key("CCO") != key("[2H]C([2H])([2H])CO")
+
+
+def test_mixture_result_does_not_depend_on_how_it_was_typed():
+    """A.B and B.A must give the same answer."""
+    assert key("CCO.CCC") == key("CCC.CCO")

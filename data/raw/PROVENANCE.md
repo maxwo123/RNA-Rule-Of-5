@@ -116,6 +116,12 @@ Do not select the first SMILES encountered — five times out of seven that is a
 
 **Structure databases overcount.** A query for RNA structures with "a molecule" bound returns counts that include magnesium ions and cryoprotectants left over from the experiment, overstating real drug-like ligands by roughly 3.5×.
 
+**ROBIN contains duplicate molecules whose binding results disagree.** Found 2026-08-03 by adversarial testing of `src/curate.py`. After standardisation, 97 ROBIN entries are duplicate structures — the same molecule listed twice under different names. **In 17 of those pairs, one copy is recorded as binding an RNA target and the other is not.**
+
+Example: `3672-0063` and `6449006` are the same structure (`AHGIYOMXVURRRU-UHFFFAOYSA-N`); the first registers hits against two RNA targets, the second against none.
+
+Deduplicating naively keeps whichever row appears first, so **row order alone would decide whether these 17 molecules count as binders**. The pipeline therefore sorts before deduplicating, and carries every absorbed identifier in a `merged_ids` column so the conflicts remain visible. Any analysis treating the binder label as ground truth must decide how to handle them — treat as binder, treat as non-binder, or exclude — and state which.
+
 **ROBIN's hit rates have no units label.** A value of `0.53` means **0.53 percent**, not 53%. Misreading it as a fraction implies half the library binds that target, which is impossible for a screen.
 
 **The R-BIND website is dead.** `rbind.chem.duke.edu` no longer exists. The supporting information files attached to the paper are the only source.
