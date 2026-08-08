@@ -172,7 +172,20 @@ class LossLog:
 _normalizer = rdMolStandardize.Normalizer()
 _fragment_chooser = rdMolStandardize.LargestFragmentChooser()
 _uncharger = rdMolStandardize.Uncharger()
-_tautomer = rdMolStandardize.TautomerEnumerator()
+# RDKit's tautomer canonicaliser discards sp3 stereochemistry by default, on
+# the reasoning that a stereocentre next to a tautomeric system may not be
+# configurationally stable. For this project that default is actively harmful:
+# it merges L- and D-alanine into one molecule, and it strips stereocentres
+# from 23% of ROBIN's stereo compounds but 47% of R-BIND's. Stereocentre count
+# is one of the descriptors the published analysis claims separates RNA
+# binders, so an uneven loss between the two sets would manufacture exactly the
+# artifact this project exists to detect.
+#
+# Turning it off keeps stereochemistry while still merging keto and enol forms,
+# which is the job the step is here to do.
+_taut_params = rdMolStandardize.CleanupParameters()
+_taut_params.tautomerRemoveSp3Stereo = False
+_tautomer = rdMolStandardize.TautomerEnumerator(_taut_params)
 _tautomer.SetMaxTautomers(200)
 
 
