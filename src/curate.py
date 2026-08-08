@@ -189,13 +189,24 @@ _tautomer = rdMolStandardize.TautomerEnumerator(_taut_params)
 _tautomer.SetMaxTautomers(200)
 
 
-def standardize(smiles: str, log: LossLog, identifier: str = "") -> str | None:
+def standardize_mol(smiles: str, log: LossLog, identifier: str = "",
+                    neutralize: bool = True):
     """
-    Run one SMILES up the ladder and return its InChIKey, or None if it fails.
+    Run one SMILES up the ladder and return the standardised molecule, or None.
 
-    Every failure and every modification is recorded in `log`. Returning None
-    rather than raising keeps a single bad structure from halting a run, which
-    matters because bad structures are the thing being counted.
+    `neutralize` exists for one specific reason and should not be treated as a
+    general tuning knob. Deduplication needs charge removed, so that a compound
+    deposited as a salt and the same compound deposited neutral collapse to one
+    entry. Descriptor comparison against the published R-BIND analysis needs
+    charge KEPT, because that analysis reports a mean total charge of 1.14 for
+    R-BIND and 0.136 for its FDA set — figures only obtainable from structures
+    that still carry their charges. Neutralising first would drive both to zero
+    and silently destroy the comparison.
+
+    The project's identical-treatment rule is preserved either way: whichever
+    setting is used, every compound set in a given comparison is given the same
+    one. That is enforced by `curate()` and by `replication_gate.py`, neither of
+    which exposes the flag per dataset.
     """
     if not smiles or str(smiles).strip().lower() in {"nan", "none", ""}:
         log.drop("no SMILES recorded", identifier)
@@ -218,7 +229,7 @@ def standardize(smiles: str, log: LossLog, identifier: str = "") -> str | None:
         log.change("salt or mixture — kept largest fragment")
         mol = _fragment_chooser.choose(mol)
 
-    if Chem.GetFormalCharge(mol) != 0:
+    if neutralize and Chem.GetFormalCharge(mol) != 0:
         neutral = _uncharger.uncharge(mol)
         if Chem.GetFormalCharge(neutral) != Chem.GetFormalCharge(mol):
             log.change("charge neutralised")
@@ -233,6 +244,21 @@ def standardize(smiles: str, log: LossLog, identifier: str = "") -> str | None:
         # A tautomer search that blows up is not a reason to discard a
         # perfectly good structure. Keep it, and say so.
         log.change("tautomer search failed — structure kept as-is")
+
+    return mol
+
+
+def standardize(smiles: str, log: LossLog, identifier: str = "") -> str | None:
+    """
+    Run one SMILES up the ladder and return its InChIKey, or None if it fails.
+
+    Every failure and every modification is recorded in `log`. Returning None
+    rather than raising keeps a single bad structure from halting a run, which
+    matters because bad structures are the thing being counted.
+    """
+    mol = standardize_mol(smiles, log, identifier, neutralize=True)
+    if mol is None:
+        return None
 
     try:
         key = Chem.MolToInchiKey(mol)
@@ -310,6 +336,32 @@ def curate(records: pd.DataFrame, dataset: str, id_col: str,
 # --------------------------------------------------------------------------
 # Loaders
 # --------------------------------------------------------------------------
+
+
+def load_rbind_charged() -> pd.DataFrame:
+    """
+    R-BIND's compounds from Info_A, which stores structures in charged form.
+
+    Info_B is the structure source of record for curation, because it is
+    neutral and one row per compound. But the published cheminformatics were
+    computed on charged structures — Table S6 reports a mean total charge of
+    1.14, unobtainable from neutral forms — so reproducing that analysis needs
+    Info_A.
+
+    Info_A is also the file carrying the compound 0149 autofill defect, which
+    is why CORRECTIONS is keyed to it. Six compounds appear twice with A and B
+    suffixes; the suffix is stripped so both carry the canonical number.
+    """
+    path = RAW / "rbind" / "NIHMS1824842-supplement-RBIND_Info_A.xlsx"
+    df = pd.read_excel(path, sheet_name="SM", header=1)
+    smiles_col = next(c for c in df.columns if "smile" in str(c).lower())
+    id_col = df.columns[0]
+    df = df.rename(columns={id_col: "id", smiles_col: "smiles"})[["id", "smiles"]]
+    df["id"] = df["id"].astype(str).str.strip().str.replace(
+        r"^(R-BIND \(SM\) \d{4})[AB]$", r"\1", regex=True)
+    # Info_A holds one row per measurement; collapse to one row per compound.
+    df = df[df["id"].str.startswith("R-BIND")].drop_duplicates("id")
+    return _apply_corrections(df, "rbind_info_a")
 
 
 def _apply_corrections(df: pd.DataFrame, source: str) -> pd.DataFrame:

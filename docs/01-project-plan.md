@@ -98,7 +98,9 @@ A single script taking raw files to a clean dataset with no manual intervention:
 
 **Before anything novel, an already-published result must be reproduced.**
 
-The original R-BIND versus FDA-drugs property comparison is recomputed and checked against the published findings: fraction sp3 lower, aromatic rings higher, logP higher, stereocenters lower — and molecular weight and TPSA *not* significantly different.
+The original R-BIND versus FDA-drugs property comparison is recomputed and checked against **Table S6** of the R-BIND 2.0 supporting information — v2.0 against the FDA 2020 library filtered to the R-BIND molecular-weight range 140–706 Da, n = 1,834, compared by Mann-Whitney U.
+
+Published means to reproduce: fraction sp³ 0.277 vs 0.453, aromatic rings 3.23 vs 1.53, stereocentres 0.409 vs 2.123, logP **1.66 vs 2.06** (RNA binders *less* lipophilic), TPSA 102 vs 79.7, MW 405 vs 349 — all P < 0.02. The only two parameters **not** significantly different are rotatable bonds (P = 0.329) and relative polar surface area (P = 0.100).
 
 **Rationale:** an inability to reproduce a known answer means no new answer can be interpreted, since a genuine finding could not be distinguished from a defect in the code.
 

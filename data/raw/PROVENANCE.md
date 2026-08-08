@@ -135,3 +135,7 @@ Deduplicating naively keeps whichever row appears first, so **row order alone wo
 **The R-BIND website is dead.** `rbind.chem.duke.edu` no longer exists. The supporting information files attached to the paper are the only source.
 
 **RNA structure files often come stripped.** Some databases remove everything that is not RNA, including the bound ligand itself, which must then be recovered from the parent entry.
+
+**The published R-BIND cheminformatics were computed on charged structures.** Table S6 reports a mean total charge of 1.14 for R-BIND and 0.136 for its FDA reference set. Those figures are only obtainable from Info_A, which stores protonated forms; Info_B is neutral and yields a mean charge near 0.2. Reproducing the published comparison therefore requires Info_A, while deduplication requires Info_B's neutral forms. `src/curate.py` exposes both through `load_rbind` and `load_rbind_charged`, and `standardize_mol(neutralize=...)` controls which ladder is applied. Whichever is chosen, it is applied identically to every compound set in a comparison.
+
+Using the wrong file is not a subtle error: with Info_B the recomputed logP difference points the wrong way against the published result, and total charge misses by a factor of five.

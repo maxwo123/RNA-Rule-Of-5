@@ -104,9 +104,22 @@ Two groups have addressed this. Neither answer is settled.
 
 This group assembled **R-BIND**, a hand-curated set of small molecules with demonstrated activity through an RNA target, and compared its physicochemical properties against FDA-approved drugs.
 
-The reported result: relative to approved drugs, RNA binders are **flatter, more aromatic, greasier, and more positively charged**, with fewer stereocenters.
+The reported result: relative to approved drugs, RNA binders are **flatter, more aromatic, more polar, heavier and more positively charged**, with fewer stereocenters.
 
-> ⚠️ **A correction worth memorising**, since secondary sources routinely reverse it: RNA binders came out **greasier** (higher logP), not more polar. Molecular weight, TPSA and rotatable bonds were **not** significantly different in the original study. Any sentence beginning "RNA binders are more polar" is wrong.
+> ⚠️ **Take these directions from the published table, not from summaries.** Read directly from Table S6 of the R-BIND 2.0 supporting information (v2.0 versus the MW-filtered FDA 2020 library, n = 1,834):
+>
+> | | FDA | R-BIND | P |
+> |---|---|---|---|
+> | logP | 2.06 | **1.66** | 0.018 |
+> | tPSA | 79.7 | **102** | < 0.001 |
+> | MW | 349 | **405** | < 0.001 |
+> | Fsp³ | 0.453 | **0.277** | < 0.001 |
+> | aromatic rings | 1.53 | **3.23** | < 0.001 |
+> | stereocentres | 2.123 | **0.409** | < 0.001 |
+> | rotatable bonds | 5.24 | 5.79 | 0.329 |
+> | relative PSA | 0.169 | 0.186 | 0.100 |
+>
+> RNA binders are **less** lipophilic and **more** polar than approved drugs, and molecular weight and TPSA **are** significantly different. Only rotatable bonds and relative polar surface area are not. Table S7 gives the same directions for v1.2, so this is not a version artifact.
 
 **Limitations that matter:**
 
