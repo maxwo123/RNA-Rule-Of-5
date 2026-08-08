@@ -91,7 +91,15 @@ Anything surprising encountered during acquisition or curation is recorded here.
 
 The valid structure is a 7,8-dimethyl-10-(3-phenylpropyl)isoalloxazine — a flavin analogue, C21H19N4O2−, MW 359.4. This is chemically consistent with its recorded target, the FMN riboswitch, whose natural ligand is flavin mononucleotide. It shares 23 atoms and 25 bonds with riboflavin. Source paper: [10.1021/acschembio.8b00533](https://doi.org/10.1021/acschembio.8b00533).
 
-**Pipeline decision required:** correct to the `=N2` form with a citation once confirmed against the source paper, or drop the compound and record it. Do not select the first SMILES encountered — five times out of six that is a broken string.
+**RESOLVED 2026-08-03: corrected, not dropped.** Three independent sources agree on the structure, so the source paper was not needed:
+
+1. Two of the seven Info_A rows do parse, and both give `=N2`.
+2. **Info_B's record for the same compound is intact** and yields the identical neutral InChIKey.
+3. **PubChem CID 53492509** registers exactly this structure: 7,8-dimethyl-10-(3-phenylpropyl)benzo[g]pteridine-2,4-dione, C21H20N4O2, MW 360.4.
+
+All three give neutral InChIKey `LVUMBLZQGDFTPC-UHFFFAOYSA-N`. The correction is declared in `src/curate.py` under `CORRECTIONS`, keyed by **file and compound**, not compound alone — the defect belongs to Info_A, and Info_B must not be "corrected" against a structure it already has right.
+
+Do not select the first SMILES encountered — five times out of seven that is a broken string.
 
 **Four compounds disagree between Info_A and Info_B even after full standardisation.** Three distinct kinds of disagreement, read from the InChIKey blocks:
 

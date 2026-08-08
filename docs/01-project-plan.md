@@ -81,7 +81,7 @@ ROBIN, the R-BIND supporting spreadsheets, structural data, and a protein-binder
 ---
 
 ### Step 2 — Curation pipeline
-**~3 weeks · the most consequential step**
+**~3 weeks · the most consequential step · first working version built, review outstanding**
 
 A single script taking raw files to a clean dataset with no manual intervention: structure parsing, normalisation, salt removal, charge neutralisation, tautomer canonicalisation, and deduplication by InChIKey — **counting and recording every compound lost at each stage**.
 
