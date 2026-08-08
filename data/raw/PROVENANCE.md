@@ -122,7 +122,13 @@ Do not select the first SMILES encountered — five times out of seven that is a
 
 Example: `3672-0063` and `6449006` are the same structure (`AHGIYOMXVURRRU-UHFFFAOYSA-N`); the first registers hits against two RNA targets, the second against none.
 
-Deduplicating naively keeps whichever row appears first, so **row order alone would decide whether these 17 molecules count as binders**. The pipeline therefore sorts before deduplicating, and carries every absorbed identifier in a `merged_ids` column so the conflicts remain visible. Any analysis treating the binder label as ground truth must decide how to handle them — treat as binder, treat as non-binder, or exclude — and state which.
+Deduplicating naively keeps whichever row appears first, so **row order alone would decide whether these 17 molecules count as binders**. The pipeline therefore sorts before deduplicating, and carries every absorbed identifier in a `merged_ids` column so the conflicts remain visible.
+
+**What the duplicate pairs are.** The paired names are different vendor catalogue numbers, so these are two physical samples of the same molecule screened independently, not a clerical error. In 14 of the 17 the two copies were screened against different numbers of RNA targets (usually 27 versus 26), and in none were both copies screened against all 27. In 11 of the 17 the positive copy hit exactly one target, close to the noise floor of a screen whose overall binder rate is 8.1%.
+
+**Handling: excluded**, with sensitivity to that choice reported. Treating them as binders would place 17 unreplicated single-hit compounds in the positive set; treating them as non-binders would place demonstrably active compounds in the control set. Exclusion costs 0.07% of the dataset and contaminates neither group. **This rule was fixed before any comparison was run on the affected compounds.**
+
+⚠️ **Do not claim that ROBIN's hits fail to replicate.** Across all 97 duplicate pairs, 80 are negative in both copies, 17 disagree, and none are positive in both. Zero replications sounds decisive but is not: at an 8.1% binder rate, pure independence predicts only 1.4 replications among 17, and the probability of observing zero is 0.24. The duplicate set is too small to estimate reproducibility in either direction. The defensible statement is that the dataset contains no confirmed replicate hits, so it offers no internal evidence of reproducibility — a limitation, not a result.
 
 **ROBIN's hit rates have no units label.** A value of `0.53` means **0.53 percent**, not 53%. Misreading it as a fraction implies half the library binds that target, which is impossible for a screen.
 
