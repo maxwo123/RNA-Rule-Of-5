@@ -61,7 +61,9 @@ pd.read_excel(path, sheet_name="SM", header=1)
 
 **On the publisher files.** The four ACS files are excluded from version control by `.gitignore`; only their DOIs and checksums appear here. Anyone reproducing this work downloads their own copies from the DOIs above and verifies them against these checksums.
 
-> **Known exception.** `SI_Figures_Methods.pdf` was committed in error early in the project and removed on 2026-08-03. Removing a file from the working tree does not remove it from git history, so the PDF remains retrievable from commits before that date until the history is rewritten.
+> **Known exception.** `SI_Figures_Methods.pdf` was committed in error early in the project. It was removed from the working tree on 2026-08-03 and purged from the branch history on 2026-08-08. A clone of this repository does not contain it at any commit.
+>
+> GitHub retains unreachable objects after a force-push and continues serving them to anyone who knows the original commit hash, until it garbage-collects on its own schedule. Removal from that cache has been requested from GitHub Support.
 
 ---
 
