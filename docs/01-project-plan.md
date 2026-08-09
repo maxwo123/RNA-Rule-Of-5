@@ -135,6 +135,20 @@ Three comparison groups make this a controlled experiment rather than a single m
 
 The substantive decision is *which* properties to match on. Matching too few leaves confounders intact; matching too many removes the effect being measured. This judgment, and its written justification, is the intellectual centre of the work.
 
+> **Decision record, fixed 2026-08-09, before any Step 4 result was computed.**
+>
+> **Matched on:** molecular weight, logP, hydrogen bond acceptors, hydrogen bond donors, rotatable bonds, net charge — the DUD-E convention (Mysinger et al., *J Med Chem* 2012, 55, 6582).
+>
+> **Left free to vary:** fraction sp³, aromatic ring count, stereocentre count, TPSA.
+>
+> **The question this makes answerable:** once size, lipophilicity, hydrogen-bonding capacity and charge are controlled, are RNA binders still flatter and more aromatic than other molecules? That is the field's central structural claim, and leaving those descriptors unmatched is what keeps it testable.
+>
+> **Why the field convention rather than a bespoke set.** Any scheme chosen by this project could be argued to have been picked because it produced a congenial answer. An established convention, fixed in advance and cited, cannot.
+>
+> **The strongest objection, stated rather than avoided.** Matching on net charge may remove real signal instead of a confounder. Positive charge is a plausible *mechanism* for binding polyanionic RNA, not merely a nuisance correlate — R-BIND's mean charge is 1.11 against 0.136 for approved drugs. Controlling for it risks subtracting the very thing that makes these molecules bind.
+>
+> **Mitigation:** the identical analysis is repeated with charge left free and reported alongside. If the two disagree, that disagreement is a result about mechanism and is reported as one, not resolved by preferring whichever is tidier.
+
 ---
 
 ### Step 5 — Core comparison 🎯
