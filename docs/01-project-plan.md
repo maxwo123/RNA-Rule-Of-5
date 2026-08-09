@@ -94,7 +94,17 @@ A single script taking raw files to a clean dataset with no manual intervention:
 ---
 
 ### Step 3 — Replication gate 🚩
-**~2 weeks · go / no-go**
+**~2 weeks · PASSED 2026-08-09**
+
+> **Decision record.** Evaluated against Table S6 with `src/replication_gate.py`. **15 of 16** reproducible descriptors match the published direction and significance verdict.
+>
+> The deciding evidence is which side deviates. A curation defect would appear on the R-BIND side, standardised from the authors' own files; a different reference library appears only on the reference side. The R-BIND side reproduces the published means to a **median of 0.9%**, all 14 comparable descriptors within 10% — MW 404 vs 405, tPSA 103 vs 102, N 5.12 vs 5.13, total charge 1.11 vs 1.14. The reference side sits at 4.4% with four outside 10%.
+>
+> The single failure, HBA, deviates 0.5% on the R-BIND side against 17% on the reference side. No curation defect produces that asymmetry; a substituted reference set does.
+>
+> **Stated limitations of this verdict.** The paper's FDA 2020 library is not distributed, so ChEMBL_37 approved drugs were substituted — the largest deviation from the published method, and the strongest available objection to calling this a replication. ASA and relative PSA deviate ~73% on *both* sides, a surface-area definition difference that could not be resolved; direction is preserved but these two are not independently verified. Four of the paper's 20 parameters (LogD, SysRings, SysRR, VWSA) are not reproducible from their published definitions and were omitted rather than guessed.
+>
+> Recorded before any Step 4 analysis was run.
 
 **Before anything novel, an already-published result must be reproduced.**
 
@@ -185,7 +195,7 @@ Candidate venues: *J Cheminform*, *JCIM*, *RNA*, or *Scientific Data* for the da
 | Aug 2026 | Setup and data acquisition | ✅ Complete |
 | Aug 2026 | R-BIND count resolved | ✅ 153, verified |
 | Sep 2026 | Curation pipeline operational | Script plus loss log |
-| Sep 2026 | 🚩 **Replication gate passed** | Comparison against published values |
+| Aug 2026 | 🚩 **Replication gate passed** | ✅ 15/16 descriptors; R-BIND side within 0.9% |
 | Nov 2026 | Matched controls constructed | Four-group distribution figure |
 | Dec 2026 | 🎯 **Core result** | Effect-size degradation table |
 | Feb 2027 | Robustness checks complete | Promiscuity and stratified analyses |
