@@ -1,0 +1,9 @@
+comparison,rule,n_selected,EF,ci_lo,ci_hi
+vs approved drugs (naive),STaR (2D relPSA),1236,0.983,0.935,1.032
+vs approved drugs (naive),STaR (3D relPSA),3148,1.101,1.084,1.119
+vs approved drugs (naive),Lipinski (>=3 of 4),3978,1.031,1.025,1.038
+vs approved drugs (naive),random baseline,2088,0.998,0.967,1.029
+vs matched decoys,STaR (2D relPSA),3027,1.152,1.08,1.224
+vs matched decoys,STaR (3D relPSA),9931,1.002,0.984,1.02
+vs matched decoys,Lipinski (>=3 of 4),11813,0.997,0.993,1.001
+vs matched decoys,random baseline,5952,0.993,0.953,1.034

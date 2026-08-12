@@ -1,0 +1,15 @@
+dataset,kind,detail,count,example
+ROBIN screening library,input,rows read,24572,
+ROBIN screening library,dropped,duplicate structure (same InChIKey),97,
+ROBIN screening library,dropped,SMILES will not parse,2,NCGC00090808-03
+ROBIN screening library,modified,shifted to canonical tautomer,3066,
+ROBIN screening library,modified,salt or mixture — kept largest fragment,400,
+ROBIN screening library,modified,absorbed a duplicate entry — see merged_ids,97,
+ROBIN screening library,modified,charge neutralised,48,
+ROBIN screening library,output,unique compounds kept,24473,
+R-BIND curated binders,input,rows read,159,
+R-BIND curated binders,dropped,duplicate structure (same InChIKey),6,
+R-BIND curated binders,modified,shifted to canonical tautomer,25,
+R-BIND curated binders,modified,absorbed a duplicate entry — see merged_ids,6,
+R-BIND curated binders,modified,charge neutralised,4,
+R-BIND curated binders,output,unique compounds kept,153,

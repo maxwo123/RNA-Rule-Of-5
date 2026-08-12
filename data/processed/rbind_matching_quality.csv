@@ -1,0 +1,21 @@
+group,descriptor,matched_on,binders,control,std_diff
+naive: approved drugs,MW,True,404.461,359.376,0.37
+naive: approved drugs,LogP,True,1.599,2.463,-0.33
+naive: approved drugs,HBA,True,4.586,4.694,-0.041
+naive: approved drugs,HBD,True,3.007,1.768,0.585
+naive: approved drugs,RotB,True,5.75,5.112,0.164
+naive: approved drugs,TC,True,1.112,-0.074,1.195
+naive: approved drugs,Fsp3,False,0.281,0.438,-0.716
+naive: approved drugs,ArRings,False,3.171,1.615,1.285
+naive: approved drugs,nStereo,False,0.428,1.895,-0.744
+naive: approved drugs,tPSA,False,102.887,82.01,0.364
+matched: decoys,MW,True,404.461,366.23,0.3
+matched: decoys,LogP,True,1.599,2.878,-0.509
+matched: decoys,HBA,True,4.586,3.666,0.349
+matched: decoys,HBD,True,3.007,1.175,0.947
+matched: decoys,RotB,True,5.75,4.724,0.24
+matched: decoys,TC,True,1.112,0.901,0.179
+matched: decoys,Fsp3,False,0.281,0.328,-0.196
+matched: decoys,ArRings,False,3.171,2.024,0.88
+matched: decoys,nStereo,False,0.428,1.603,-0.514
+matched: decoys,tPSA,False,102.887,67.556,0.654

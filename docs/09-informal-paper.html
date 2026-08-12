@@ -1,0 +1,729 @@
+<title>Do the rules for RNA-binding drugs survive a fair comparison?</title>
+<style>
+:root{
+  color-scheme: light;
+  --paper:#f4f6f5; --card:#ffffff; --ink:#101614; --ink2:#4a5652; --ink3:#7c8884;
+  --rule:#dbe1de; --rule-soft:#e9edeb; --accent:#0b5f57; --accent-soft:#e4efec;
+  --flag:#a8402c; --flag-soft:#f6e8e4;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a;
+  --grid:#e4e9e6; --axis:#c7cfcb; --seq:#256abf;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --paper:#0e1211; --card:#161b19; --ink:#eef2f0; --ink2:#a6b3ae; --ink3:#7c8884;
+    --rule:#262d2b; --rule-soft:#1c2220; --accent:#4fbfa8; --accent-soft:#142a26;
+    --flag:#e08a72; --flag-soft:#2a1a15;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+    --grid:#272e2b; --axis:#3a4340; --seq:#3987e5;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --paper:#0e1211; --card:#161b19; --ink:#eef2f0; --ink2:#a6b3ae; --ink3:#7c8884;
+  --rule:#262d2b; --rule-soft:#1c2220; --accent:#4fbfa8; --accent-soft:#142a26;
+  --flag:#e08a72; --flag-soft:#2a1a15;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+  --grid:#272e2b; --axis:#3a4340; --seq:#3987e5;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--serif); font-size:17.5px; line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px; margin:0 auto; padding:0 32px 96px}
+
+/* ---- masthead ---- */
+header.mast{
+  display:grid; grid-template-columns:186px minmax(0,1fr); gap:40px;
+  padding:72px 0 34px; border-bottom:2px solid var(--ink);
+}
+.mast .rail{grid-column:1}
+.mast .body{grid-column:2; max-width:44rem}
+.eyebrow{
+  font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--accent); margin:0 0 14px;
+}
+h1{
+  font-size:clamp(2.1rem,4.4vw,3.05rem); line-height:1.08; margin:0 0 18px;
+  font-weight:600; letter-spacing:-.015em; text-wrap:balance;
+}
+.standfirst{font-size:1.24rem; line-height:1.5; color:var(--ink2); margin:0 0 26px; text-wrap:pretty}
+.byline{font-family:var(--mono); font-size:12px; line-height:1.9; color:var(--ink3); letter-spacing:.02em}
+.byline b{color:var(--ink); font-weight:500}
+.stamp{
+  display:inline-block; font-family:var(--mono); font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; padding:5px 9px; border:1px solid var(--rule);
+  border-radius:3px; color:var(--ink3); background:var(--card);
+}
+
+/* ---- body grid ---- */
+article{display:grid; grid-template-columns:186px minmax(0,1fr); gap:0 40px}
+article > *{grid-column:2; max-width:44rem}
+article > .full{grid-column:1 / -1; max-width:none}
+.rail{grid-column:1; max-width:none}
+
+section{padding-top:52px}
+h2{
+  font-size:1.62rem; font-weight:600; line-height:1.2; letter-spacing:-.01em;
+  margin:0 0 6px; text-wrap:balance; break-after:avoid;
+}
+h3{
+  font-size:1.16rem; font-weight:600; margin:36px 0 4px; line-height:1.3;
+  text-wrap:balance; break-after:avoid;
+}
+h2 + p, h3 + p{margin-top:10px}
+p{margin:0 0 17px; text-wrap:pretty}
+a{color:var(--accent); text-underline-offset:2.5px; text-decoration-thickness:1px}
+b,strong{font-weight:600}
+em{font-style:italic}
+
+.secno{
+  grid-column:1; font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink3); padding-top:56px; text-align:right;
+  padding-right:2px; max-width:none;
+}
+.secno span{display:block; color:var(--accent); font-size:22px; letter-spacing:0; line-height:1}
+
+/* ---- rail notes ---- */
+.railnote{
+  grid-column:1; font-family:var(--mono); font-size:11.5px; line-height:1.65;
+  color:var(--ink3); text-align:right; padding:6px 2px 22px; max-width:none;
+  border-right:1px solid var(--rule); padding-right:14px; margin-right:-2px;
+}
+.railnote b{display:block; color:var(--ink2); font-weight:500; letter-spacing:.02em}
+
+/* ---- abstract ---- */
+.abstract{
+  background:var(--card); border:1px solid var(--rule); border-radius:6px;
+  padding:26px 30px; margin-top:36px;
+}
+.abstract p:last-child{margin-bottom:0}
+.abstract .eyebrow{margin-bottom:10px}
+
+/* ---- callout ---- */
+.callout{
+  border-left:3px solid var(--flag); background:var(--flag-soft);
+  padding:18px 22px; border-radius:0 5px 5px 0; margin:26px 0;
+}
+.callout p:last-child{margin-bottom:0}
+.callout .eyebrow{color:var(--flag)}
+
+.keypoint{
+  border-left:3px solid var(--accent); background:var(--accent-soft);
+  padding:18px 22px; border-radius:0 5px 5px 0; margin:26px 0;
+}
+.keypoint p:last-child{margin-bottom:0}
+.keypoint .eyebrow{color:var(--accent)}
+
+/* ---- stats ---- */
+.stats{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(168px,1fr));
+  gap:1px; background:var(--rule); border:1px solid var(--rule);
+  border-radius:6px; overflow:hidden; margin:30px 0;
+}
+.stat{background:var(--card); padding:18px 20px}
+.stat .v{font-size:1.9rem; line-height:1.05; font-weight:600; letter-spacing:-.02em; display:block}
+.stat .k{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink3); display:block; margin-top:8px; line-height:1.55;
+}
+
+/* ---- figures ---- */
+figure{
+  margin:38px 0; background:var(--card); border:1px solid var(--rule);
+  border-radius:6px; padding:24px 26px 20px; break-inside:avoid;
+}
+figure .figlab{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:7px;
+}
+figure .figtitle{font-size:1.14rem; font-weight:600; line-height:1.3; margin:0 0 4px; text-wrap:balance}
+figure figcaption{font-size:.92rem; line-height:1.55; color:var(--ink2); margin-top:16px}
+.chart-scroll{overflow-x:auto; margin:20px -4px 0; padding:0 4px}
+.chart{display:block; width:100%; min-width:600px; height:auto; overflow:visible}
+
+.legend{display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:14px; align-items:center}
+.legend span{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--mono); font-size:11.5px; color:var(--ink2); letter-spacing:.01em;
+}
+.legend i{width:11px; height:11px; border-radius:50%; display:inline-block; flex:none}
+
+/* ---- svg classes ---- */
+.chart text{font-family:var(--mono); fill:var(--ink3)}
+.rowlab{font-family:var(--serif); font-size:14.5px; fill:var(--ink)}
+.rowlab.muted{fill:var(--ink3)}
+.tick{font-size:11px; fill:var(--ink3)}
+.axis-title{font-size:11px; fill:var(--ink3); letter-spacing:.05em}
+.note{font-size:10.5px; fill:var(--ink3); letter-spacing:.06em; text-transform:uppercase}
+.colhead{font-size:10px; fill:var(--ink3); letter-spacing:.13em; text-transform:uppercase}
+.valcol{font-size:12px; fill:var(--ink2)}
+.valcol.muted{fill:var(--ink3)}
+.rangecol{font-size:11px; fill:var(--ink3)}
+.barval{font-size:12px; fill:var(--ink2)}
+.grouphead{font-size:10.5px; fill:var(--ink2); letter-spacing:.1em; text-transform:uppercase}
+.seglab{font-family:var(--serif); font-size:14px; fill:var(--ink); font-weight:600}
+.segsub{font-family:var(--serif); font-size:13px; fill:var(--ink3)}
+.grid{stroke:var(--grid); stroke-width:1}
+.grid-dash{stroke:var(--grid); stroke-width:1; stroke-dasharray:2 4}
+.threshold{stroke:var(--axis); stroke-width:1.5}
+.connector{stroke:var(--grid); stroke-width:3; stroke-linecap:round}
+.dot{stroke:var(--card); stroke-width:2}
+.s1{fill:var(--s1)} .s2{fill:var(--s2)} .s3{fill:var(--s3)}
+.dot-accent{fill:var(--accent)} .dot-muted{fill:var(--ink3)}
+.ci{stroke:var(--accent); stroke-width:2; stroke-linecap:round}
+.ci-muted{stroke:var(--ink3)}
+.fill-s1{fill:var(--s1)} .fill-s2{fill:var(--s2)} .fill-s3{fill:var(--s3)}
+.fill-seq{fill:var(--seq)} .fill-flag{fill:var(--flag)}
+.fill-track{fill:var(--rule-soft)}
+.legend i.sq{border-radius:2px}
+.legend i.tri{
+  width:0; height:0; border-radius:0; background:none !important;
+  border-left:6px solid transparent; border-right:6px solid transparent;
+}
+
+/* diagram */
+.dg-box{fill:none; stroke:var(--rule); stroke-width:1.5}
+.dg-box-hi{stroke:var(--accent); stroke-dasharray:none}
+.dg-inner{fill:var(--paper); stroke:var(--rule); stroke-width:1}
+.dg-inner-bind{stroke:var(--ink); stroke-width:2}
+.dg-inner-decoy{stroke:var(--s3); stroke-width:1.5}
+.dg-h{font-family:var(--serif); font-size:15px; fill:var(--ink); font-weight:600}
+.dg-t{font-family:var(--serif); font-size:14.5px; fill:var(--ink); font-weight:600}
+.dg-s{font-family:var(--serif); font-size:12.5px; fill:var(--ink3)}
+.dg-lab{font-size:10.5px; letter-spacing:.12em}
+.s1-ink{fill:var(--s1)} .s2-ink{fill:var(--s2)} .s3-ink{fill:var(--s3)}
+.dg-arrow{stroke:var(--axis); stroke-width:1.5; fill:none}
+.dg-head{fill:var(--axis); stroke:none}
+
+/* ---- tables ---- */
+.tablewrap{overflow-x:auto; margin:22px 0}
+table{border-collapse:collapse; width:100%; font-size:.9rem; min-width:440px}
+th,td{
+  text-align:left; padding:8px 14px 8px 0; border-bottom:1px solid var(--rule-soft);
+  vertical-align:top;
+}
+th{
+  font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink3); border-bottom:1px solid var(--rule); font-weight:400; padding-bottom:9px;
+}
+td.n,th.n{text-align:right; font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:.84rem}
+tr.row-strong td{font-weight:600; border-top:1px solid var(--rule)}
+
+details{margin-top:16px; border-top:1px solid var(--rule-soft); padding-top:12px}
+summary{
+  font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--accent); cursor:pointer; list-style:none;
+}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ "; }
+details[open] summary::before{content:"\2212 ";}
+summary:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+
+code{
+  font-family:var(--mono); font-size:.84em; background:var(--rule-soft);
+  padding:1px 5px; border-radius:3px; overflow-wrap:anywhere;
+}
+td code{background:none; padding:0; font-size:.95em}
+
+ul{margin:0 0 18px; padding-left:1.15em}
+li{margin-bottom:9px}
+li::marker{color:var(--ink3)}
+
+.footer{
+  grid-column:1 / -1; max-width:none; margin-top:72px; padding-top:22px;
+  border-top:2px solid var(--ink); font-family:var(--mono); font-size:11.5px;
+  color:var(--ink3); line-height:1.8;
+}
+
+/* ---- responsive ---- */
+@media screen and (max-width:900px){
+  body{font-size:16.5px}
+  .wrap{padding:0 20px 64px}
+  header.mast, article{grid-template-columns:minmax(0,1fr)}
+  .mast .rail, .mast .body, article > *, article > .full, .rail{grid-column:1; max-width:none}
+  .mast .rail{margin-bottom:22px}
+  .secno{text-align:left; padding:44px 0 0}
+  .secno span{display:inline; font-size:inherit; letter-spacing:.14em; color:var(--accent)}
+  .railnote{
+    text-align:left; border-right:none; border-left:2px solid var(--rule);
+    padding:4px 0 4px 14px; margin:0 0 20px;
+  }
+  section{padding-top:8px}
+  figure{padding:18px 16px 14px}
+}
+
+/* ---- print ---- */
+@media print{
+  :root{
+    color-scheme:light;
+    --paper:#ffffff; --card:#ffffff; --ink:#000000; --ink2:#333333; --ink3:#666666;
+    --rule:#cccccc; --rule-soft:#e5e5e5; --grid:#dddddd; --axis:#999999;
+  }
+  @page{margin:15mm 15mm}
+  body{font-size:10.4pt; line-height:1.52; background:#fff}
+  .wrap{max-width:none; padding:0}
+  header.mast{display:block; padding:0 0 16px; break-after:avoid}
+  .mast .rail{margin-bottom:12px}
+  .mast .body{max-width:none}
+  article{display:block}
+  article > *, article > .full{max-width:none}
+  h1{font-size:25pt; margin-bottom:14px}
+  .standfirst{font-size:12.2pt; max-width:34em; margin-bottom:18px}
+  h2{font-size:15pt}
+  h3{font-size:11.6pt; margin-top:24px}
+  p, ul{max-width:37em}
+  .abstract{margin-top:22px; padding:18px 22px; break-inside:avoid}
+  .abstract p{max-width:none}
+  .callout, .keypoint{margin:18px 0; padding:14px 18px; break-inside:avoid}
+  .secno{
+    display:block; text-align:left; padding:26px 0 0; margin-bottom:-6px;
+    border-top:1px solid var(--rule); padding-top:10px;
+  }
+  .secno span{
+    display:inline; font-size:inherit; letter-spacing:.14em;
+    color:var(--accent); margin-right:10px;
+  }
+  .railnote{
+    text-align:left; border-right:none; border-left:2px solid var(--rule);
+    padding:3px 0 3px 12px; margin:0 0 14px; max-width:37em;
+  }
+  section{padding-top:10px; break-inside:auto}
+  figure{break-inside:auto; border:1px solid #ccc; padding:13px 15px 9px; margin:22px 0}
+  figure .figlab, figure .figtitle{break-after:avoid; break-inside:avoid}
+  figure .legend{break-after:avoid; break-inside:avoid}
+  figure figcaption{max-width:none; font-size:9pt; break-before:avoid}
+  .chart{min-width:0}
+  .chart-scroll{overflow:visible; margin-top:14px; break-inside:avoid}
+  thead{break-after:avoid}
+  tr{break-inside:avoid}
+  .tablewrap{overflow:visible}
+  table{min-width:0; font-size:8.4pt}
+  td.n,th.n{font-size:8pt}
+  th,td{padding:5px 10px 5px 0}
+  .stats{break-inside:avoid; margin:20px 0}
+  .stat .v{font-size:16pt}
+  details{border-top:1px solid #e5e5e5; margin-top:12px}
+  details > summary{display:none}
+  details::details-content{display:block; content-visibility:visible; block-size:auto}
+  .footer{break-inside:avoid; margin-top:34px}
+  a{color:#000; text-decoration:none}
+}
+</style>
+<div class="wrap">
+<header class="mast">
+  <div class="rail"><span class="stamp">Working draft &#183; Aug 2026</span></div>
+  <div class="body">
+    <p class="eyebrow">Computational pharmaceutical sciences &#183; methods audit</p>
+    <h1>Do the rules for RNA-binding drugs survive a fair comparison?</h1>
+    <p class="standfirst">Two published studies concluded that molecules binding RNA occupy
+    their own corner of chemical space. Both reached that conclusion by comparing them
+    against the wrong control group. Rebuilt with fair controls, almost the entire
+    difference disappears.</p>
+    <p class="byline"><b>Max Wo</b> &#183; University of California, Irvine<br>
+    An informal write-up of the <b>RNA-Rule-Of-5</b> project<br>
+    All figures generated from the analysis output files</p>
+  </div>
+</header>
+<article>
+<div class="railnote"><b>In one sentence</b>The control group was doing the work,
+    not the chemistry.</div>
+<div class="abstract">
+  <p class="eyebrow">Summary</p>
+  <p>Drugs that target RNA would open up a huge number of diseases that are currently
+  untreatable, and since the first one was approved in 2020 the field has been trying to
+  work out what an RNA-binding molecule needs to look like. Two research groups published
+  answers. Both of them measured how RNA binders differ from <em>FDA-approved drugs</em> &#8212;
+  a comparison group that differs from RNA binders for dozens of reasons that have nothing
+  to do with RNA.</p>
+  <p>This project redid the measurement three times: once against approved drugs (copying
+  the published approach), once against the thousands of molecules tested in the very same
+  experiment that found nothing, and once against a subset of those chosen to match the
+  binders on size, greasiness and charge. Fourteen molecular properties were compared each
+  time.</p>
+  <p><b>Against approved drugs, 7 of 14 properties showed a real difference. Against a fair
+  control group, none did</b> &#8212; and all 14 confidence intervals sit entirely below the
+  field's own threshold for a difference worth acting on, so this is a bound rather than
+  merely a failure to find something. About 69% of that collapse happens the moment you
+  switch control groups, before any statistical adjustment at all.</p>
+  <p>The published claims are not shown to be false. The evidence offered for them does not
+  hold up, which is a different and more modest finding.</p>
+</div>
+<div class="secno"><span>01</span>Introduction</div>
+<section>
+<h2>Why anyone is trying to write rules for RNA</h2>
+<p>Nearly every drug you have ever taken works by sticking to a <b>protein</b>. That
+is the picture from introductory biology: a molecule slots into a pocket on an enzyme and
+changes what it does. The problem with that picture is arithmetic. Only about 1.5% of the
+human genome codes for protein, while roughly 70&#8211;80% of it gets transcribed into
+<b>RNA</b>. If small molecules could reliably target RNA, the number of diseases you could
+go after would grow enormously.</p>
+<p>For a long time this was considered impossible. Then in 2020 the FDA approved
+<b>risdiplam</b>, an ordinary pill that treats spinal muscular atrophy by binding an RNA and
+changing how it is spliced. So it can be done. What nobody knows is what such a molecule has
+to look like.</p>
+<h3>The rule everyone is imitating</h3>
+<p>In 1997 Christopher Lipinski noticed that drugs tend to be poorly absorbed when
+they have more than 5 hydrogen bond donors, more than 10 acceptors, a molecular weight above
+500, or a logP above 5. This became <b>Lipinski's Rule of Five</b>, one of the most cited
+ideas in drug discovery.</p>
+<div class="callout">
+  <p class="eyebrow">The distinction that gets blurred</p>
+  <p>Lipinski's rule predicts <b>absorption</b>, not binding. It answers "if I swallow this,
+  will it reach my bloodstream?" It says nothing about whether the molecule sticks to
+  anything. The rules being proposed for RNA answer a completely different question &#8212;
+  "will this bind RNA?" &#8212; and only borrowed Lipinski's <em>format</em>: a handful of
+  numeric cutoffs. An oral RNA drug has to satisfy both kinds of rule.</p>
+</div>
+<h3>The two published answers</h3>
+<p><b>R-BIND</b> (Hargrove lab) is a hand-curated collection of 153 small molecules
+known to act through an RNA target. Compared against FDA-approved drugs, its compounds came
+out flatter, more aromatic, more polar, heavier and more positively charged, with fewer
+stereocentres.</p>
+<p><b>The STaR rules</b> (Serna Bio) are the only published rules shaped like
+Lipinski's &#8212; four numeric thresholds, pass if you meet at least two. They were derived
+the same way: by contrasting RNA binders with approved drugs.</p>
+<p>Recently two independent groups showed that machine-learning models trained on
+this same binders-versus-approved-drugs setup were not learning anything about RNA at all.
+They were exploiting the incidental differences between two unrelated collections of
+molecules. Nobody had gone back to check whether the property rules had the same problem.
+That is the gap this project fills.</p>
+</section>
+<div class="secno"><span>02</span>The problem</div>
+<section>
+<h2>Why approved drugs are the wrong control group</h2>
+<p>Imagine testing whether a fertiliser makes plants taller. You grow the treated
+plants in your greenhouse and then compare them against some plants a different lab grew,
+three years earlier, in different soil, under different lights, selected because they looked
+good in photographs. If your plants come out taller, you have learned nothing about the
+fertiliser.</p>
+<p>That is the structure of the published comparison. Approved drugs differ from
+RNA binders in ways that have nothing to do with RNA:</p>
+<ul>
+  <li>They survived twenty years of clinical development, so they are pre-filtered for
+  safety, patentability and manufacturability.</li>
+  <li>They were designed by medicinal chemists aiming at protein pockets, using the
+  synthetic routes those chemists happened to favour.</li>
+  <li>Many are natural products or derived from them, which is why they carry so many
+  stereocentres.</li>
+  <li>They span decades of changing chemical fashion.</li>
+</ul>
+<p>Any of these will produce a property difference. None of them tells you anything
+about RNA.</p>
+<h3>What a fair control looks like</h3>
+<p>The fix comes from a dataset called <b>ROBIN</b>: a single screening experiment
+in which 24,473 compounds were tested against the same nucleic acid targets, on the same
+day, by the same people, using the same assay. About 1,985 of them bound an RNA target. The
+other 22,287 bound nothing.</p>
+<p>Those 22,287 are the control group that should have been used. They came out of
+the same bottle, so to speak. Any difference that survives a comparison against them is a
+difference about RNA binding, not about who made the molecules or why.</p>
+<figure class="full"><p class="figlab">Figure 1 &#183; Study design</p><p class="figtitle">Three control groups, in increasing order of fairness</p><div class="chart-scroll"><svg viewBox="0 0 860 336" role="img" class="chart"
+  aria-label="Diagram of the three control groups: approved drugs, same-screen non-binders, and matched decoys">
+  <defs>
+    <marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6"
+            orient="auto-start-reverse">
+      <path d="M 0 0 L 8 4 L 0 8 z" class="dg-head"/>
+    </marker>
+  </defs>
+
+  <rect x="8" y="60" width="290" height="244" rx="8" class="dg-box"/>
+  <text x="26" y="88" class="dg-h">Somewhere else entirely</text>
+  <rect x="26" y="106" width="254" height="94" rx="6" class="dg-inner"/>
+  <text x="42" y="134" class="dg-t">Approved drugs</text>
+  <text x="42" y="156" class="dg-s">3,417 molecules, ChEMBL</text>
+  <text x="42" y="174" class="dg-s">Different chemists,</text>
+  <text x="42" y="190" class="dg-s">decades and purposes</text>
+  <text x="26" y="232" class="dg-lab s1-ink">CONTROL 1 &#183; NAIVE</text>
+  <text x="26" y="256" class="dg-s">What both published</text>
+  <text x="26" y="274" class="dg-s">studies used.</text>
+
+  <rect x="330" y="16" width="522" height="304" rx="8" class="dg-box dg-box-hi"/>
+  <text x="350" y="44" class="dg-h">One screening experiment &#8212; ROBIN</text>
+  <text x="350" y="64" class="dg-s">24,473 compounds, all tested the same day, the same way</text>
+
+  <rect x="350" y="82" width="212" height="74" rx="6" class="dg-inner dg-inner-bind"/>
+  <text x="366" y="110" class="dg-t">RNA binders</text>
+  <text x="366" y="133" class="dg-s">1,985 compounds</text>
+
+  <rect x="604" y="82" width="228" height="74" rx="6" class="dg-inner"/>
+  <text x="620" y="110" class="dg-t">Bound nothing</text>
+  <text x="620" y="133" class="dg-s">22,287 compounds</text>
+
+  <text x="604" y="192" class="dg-lab s2-ink">CONTROL 2 &#183; FAIR</text>
+  <text x="604" y="214" class="dg-s">Everyone else in the</text>
+  <text x="604" y="232" class="dg-s">same experiment.</text>
+
+  <rect x="604" y="248" width="228" height="58" rx="6" class="dg-inner dg-inner-decoy"/>
+  <text x="620" y="272" class="dg-lab s3-ink">CONTROL 3 &#183; MATCHED</text>
+  <text x="620" y="293" class="dg-s">Matched on size and charge</text>
+
+  <path d="M 350 119 L 300 119" class="dg-arrow" marker-end="url(#ah)"/>
+  <path d="M 562 119 L 598 119" class="dg-arrow" marker-end="url(#ah)"/>
+  <path d="M 718 156 L 718 176" class="dg-arrow" marker-end="url(#ah)"/>
+  <path d="M 718 240 L 718 244" class="dg-arrow" marker-end="url(#ah)"/>
+</svg></div><figcaption>The naive control is what both published studies used. The fair control is everyone else in the same experiment. The matched control narrows that pool further, picking five decoys per binder with similar weight, greasiness, hydrogen-bonding and charge &#8212; but deliberately <em>not</em> matched on the shape properties that carry the published claim, since matching on those would define the question out of existence.</figcaption></figure>
+</section>
+<div class="secno"><span>03</span>Methods</div>
+<section>
+<h2>How the comparison was rebuilt</h2>
+<div class="railnote"><b>Full detail</b>docs/07-methods.md in the repository. Every
+number below is written by a named script to a named file.</div>
+<h3>Everything goes through one cleaning pipeline</h3>
+<p>Chemical structures arrive from different sources written in inconsistent ways:
+salts attached, charges drawn differently, the same molecule sketched in two equivalent
+forms. Cleaning them up is called <b>standardisation</b>, and it is where this kind of study
+usually goes wrong &#8212; if you clean the binders differently from the controls, you
+manufacture a difference out of nothing.</p>
+<p>So every compound in this project, binder and control alike, passes through the
+same function with no per-dataset options. One setting mattered enormously: the default
+behaviour of the chemistry toolkit throws away three-dimensional stereochemistry when it
+standardises. Left on, it would have stripped stereocentres from 23% of ROBIN's compounds
+but 47% of R-BIND's &#8212; and stereocentre count is one of the properties under test. That
+single default would have invented a difference that no chemistry accounts for.</p>
+<div class="tablewrap"><table><thead><tr><th>Step</th><th class="n">ROBIN</th><th class="n">R-BIND</th></tr></thead><tbody><tr><td>rows read</td><td class="n">24,572</td><td class="n">159</td></tr><tr><td>salt or mixture reduced to parent</td><td class="n">400</td><td class="n">0</td></tr><tr><td>charge neutralised</td><td class="n">48</td><td class="n">4</td></tr><tr><td>redrawn to one standard form</td><td class="n">3,066</td><td class="n">25</td></tr><tr><td>dropped — unreadable structure</td><td class="n">2</td><td class="n">0</td></tr><tr><td>dropped — duplicate</td><td class="n">97</td><td class="n">6</td></tr><tr class="row-strong"><td>unique compounds kept</td><td class="n">24,473</td><td class="n">153</td></tr></tbody></table></div>
+<h3>Effect sizes, not p-values</h3>
+<p>With 22,287 compounds in the control group, virtually any difference becomes
+"statistically significant", so a p-value certifies almost nothing. The measure used here is
+<b>Cliff's delta</b>: pick one binder and one control at random, and it asks how much more
+often the binder has the higher value. It runs from &#8722;1 to +1, and by the standard
+convention anything under 0.147 is <b>negligible</b> &#8212; too small to act on. Confidence
+intervals come from bootstrap resampling, and p-values are corrected for the fact that
+dozens of tests are being run at once.</p>
+<h3>The rules were fixed before the answer was known</h3>
+<p>Which six properties to match on was written down in the project plan before any
+result was computed, and follows an existing published convention (DUD-E) rather than one
+invented here. A matching scheme chosen after seeing the results could always be accused of
+having been picked to produce a congenial answer.</p>
+<p>That makes the status of each result different, and they should not be read with
+equal confidence:</p>
+<ul>
+  <li><b>Confirmatory</b> &#8212; the replication gate and the main 14-property comparison
+  (&#167;4.1&#8211;4.3). The analysis plan, the matching scheme and the negligibility
+  threshold were all fixed in advance.</li>
+  <li><b>Pre-specified sensitivity check</b> &#8212; the promiscuity control (&#167;4.4) and
+  the repeat with charge left unmatched, both named as risks in the plan before results
+  existed.</li>
+  <li><b>Exploratory</b> &#8212; the stratified analysis by RNA shape (&#167;4.5). Sixty-eight
+  comparisons were scanned. Correction for multiple testing keeps that honest but does not
+  turn it into a confirmatory test; the oxygen finding is a hypothesis for someone else to
+  test on fresh data, not an established result.</li>
+  <li><b>Post hoc and inconclusive</b> &#8212; the R-BIND comparison (&#167;4.6), which was
+  planned but could not be validly executed, and the STaR rule evaluation (&#167;4.7),
+  where the rule itself proved ambiguous.</li>
+</ul>
+<h3>A replication gate came first</h3>
+<p>Before running anything new, the published R-BIND-versus-approved-drugs analysis
+was reproduced from scratch. If that had failed, no novel result would have been worth
+reporting, because the pipeline itself would be suspect.</p>
+</section>
+<div class="secno"><span>04</span>Results</div>
+<section>
+<h2>What happened</h2>
+<h3>4.1 The published analysis reproduces</h3>
+<p>Of the 16 properties that could be recomputed from the published table, <b>15
+match both the direction of the difference and the significance verdict</b>. The recomputed
+R-BIND averages land within a median of 0.9% of the published ones &#8212; molecular weight
+404 against 405, polar surface area 103 against 102, nitrogen count 5.12 against 5.13.</p>
+<p>The one failure, hydrogen bond acceptors, is off by 0.5% on the R-BIND side and
+17% on the reference side, which points at the substituted reference set rather than at the
+pipeline. (The original study used an FDA library that was never distributed; the nearest
+reproducible stand-in had to be used.)</p>
+<div class="stats"><div class="stat"><span class="v">15/16</span><span class="k">properties reproduce</span></div><div class="stat"><span class="v">0.9%</span><span class="k">median gap from published values</span></div><div class="stat"><span class="v">153</span><span class="k">R-BIND compounds, count resolved</span></div><div class="stat"><span class="v">24,473</span><span class="k">ROBIN compounds after cleaning</span></div></div>
+<details><summary>Show the replication table</summary><div class="tablewrap"><table><thead><tr><th>Property</th><th class="n">published R-BIND</th><th class="n">recomputed here</th><th class="n">difference</th><th>verdict</th></tr></thead><tbody><tr><td>molecular weight</td><td class="n">405</td><td class="n">404</td><td class="n">0.1%</td><td>matches</td></tr><tr><td>H-bond acceptors</td><td class="n">4.61</td><td class="n">4.59</td><td class="n">0.5%</td><td><b>does not match</b></td></tr><tr><td>H-bond donors</td><td class="n">3.21</td><td class="n">3.01</td><td class="n">6.3%</td><td>matches</td></tr><tr><td>logP</td><td class="n">1.66</td><td class="n">1.6</td><td class="n">3.7%</td><td>matches</td></tr><tr><td>rotatable bonds</td><td class="n">5.79</td><td class="n">5.75</td><td class="n">0.7%</td><td>matches</td></tr><tr><td>polar surface area</td><td class="n">102</td><td class="n">103</td><td class="n">0.9%</td><td>matches</td></tr><tr><td>nitrogen count</td><td class="n">5.13</td><td class="n">5.12</td><td class="n">0.1%</td><td>matches</td></tr><tr><td>oxygen count</td><td class="n">1.99</td><td class="n">2.01</td><td class="n">0.9%</td><td>matches</td></tr><tr><td>rings</td><td class="n">3.96</td><td class="n">3.95</td><td class="n">0.2%</td><td>matches</td></tr><tr><td>aromatic rings</td><td class="n">3.23</td><td class="n">3.17</td><td class="n">1.8%</td><td>matches</td></tr><tr><td>heterocyclic rings</td><td class="n">2.26</td><td class="n">2.26</td><td class="n">0.1%</td><td>matches</td></tr><tr><td>fraction sp³</td><td class="n">0.277</td><td class="n">0.281</td><td class="n">1.4%</td><td>matches</td></tr><tr><td>stereocentres</td><td class="n">0.409</td><td class="n">0.428</td><td class="n">4.6%</td><td>matches</td></tr><tr><td>ASA</td><td class="n">646</td><td class="n">172</td><td class="n">73.4%</td><td>matches</td></tr><tr><td>relPSA</td><td class="n">0.186</td><td class="n">0.619</td><td class="n">232.8%</td><td>matches</td></tr><tr><td>net charge</td><td class="n">1.14</td><td class="n">1.11</td><td class="n">2.5%</td><td>matches</td></tr></tbody></table></div><p style="font-size:.86rem;color:var(--ink3);margin-top:10px">Surface-area terms deviate by roughly 73% on <em>both</em> sides, which indicates the two studies define surface area differently rather than that either compound set is wrong.</p></details>
+<h3>4.2 Against a fair control, the differences collapse</h3>
+<p>This is the main result. Fourteen properties, three control groups, same
+binders each time.</p>
+<figure class="full"><p class="figlab">Figure 2 &#183; Main result</p><p class="figtitle">Every property difference shrinks toward zero once the control group is fair</p><div class="legend"><span><i style="background:var(--s1)"></i>circle &#183; vs approved drugs</span><span><i class="sq" style="background:var(--s2)"></i>square &#183; vs same-screen non-binders</span><span><i class="tri" style="border-bottom:11px solid var(--s3)"></i>triangle &#183; vs matched decoys</span></div><div class="chart-scroll"><svg viewBox="0 0 860 466" role="img" class="chart" aria-label="Effect size for 14 molecular properties under three control groups"><title>Effect sizes shrink toward zero as the control group is made fairer</title><line x1="178.0" y1="50.0" x2="178.0" y2="422.0" class="grid"/><text x="178.0" y="442.0" text-anchor="middle" class="tick">0.0</text><line x1="299.8" y1="50.0" x2="299.8" y2="422.0" class="grid"/><text x="299.8" y="442.0" text-anchor="middle" class="tick">0.1</text><line x1="421.6" y1="50.0" x2="421.6" y2="422.0" class="grid"/><text x="421.6" y="442.0" text-anchor="middle" class="tick">0.2</text><line x1="543.3" y1="50.0" x2="543.3" y2="422.0" class="grid"/><text x="543.3" y="442.0" text-anchor="middle" class="tick">0.3</text><line x1="665.1" y1="50.0" x2="665.1" y2="422.0" class="grid"/><text x="665.1" y="442.0" text-anchor="middle" class="tick">0.4</text><text x="452.0" y="460.0" text-anchor="middle" class="axis-title">effect size  |Cliff’s delta|</text><line x1="357.0" y1="36.0" x2="357.0" y2="422.0" class="threshold"/><text x="349.0" y="32.0" text-anchor="end" class="note">too small to matter</text><text x="365.0" y="32.0" text-anchor="start" class="note">big enough to matter</text><text x="852.0" y="32.0" text-anchor="end" class="colhead">shrinkage</text><text x="162.0" y="75.0" text-anchor="end" class="rowlab">oxygen count</text><line x1="312.8" y1="71.0" x2="706.0" y2="71.0" class="connector"/><circle cx="706.0" cy="71.0" r="5.4" class="dot s1"><title>oxygen count, vs approved drugs: 0.434</title></circle><rect x="382.8" y="66.3" width="9.4" height="9.4" rx="1.2" class="dot s2"><title>oxygen count, vs same-screen non-binders: 0.172</title></rect><polygon points="312.8,65.1 318.2,75.0 307.4,75.0" class="dot s3"><title>oxygen count, vs matched decoys: 0.111</title></polygon><text x="852.0" y="75.0" text-anchor="end" class="valcol">−74%</text><text x="162.0" y="101.0" text-anchor="end" class="rowlab">aromatic rings</text><line x1="205.6" y1="97.0" x2="652.8" y2="97.0" class="connector"/><circle cx="652.8" cy="97.0" r="5.4" class="dot s1"><title>aromatic rings, vs approved drugs: 0.390</title></circle><rect x="259.5" y="92.3" width="9.4" height="9.4" rx="1.2" class="dot s2"><title>aromatic rings, vs same-screen non-binders: 0.071</title></rect><polygon points="205.6,91.1 211.0,101.0 200.2,101.0" class="dot s3"><title>aromatic rings, vs matched decoys: 0.023</title></polygon><text x="852.0" y="101.0" text-anchor="end" class="valcol">−94%</text><text x="162.0" y="127.0" text-anchor="end" class="rowlab">stereocentres</text><line x1="287.5" y1="123.0" x2="585.2" y2="123.0" class="connector"/><circle cx="585.2" cy="123.0" r="5.4" class="dot s1"><title>stereocentres, vs approved drugs: 0.334</title></circle><rect x="329.4" y="118.3" width="9.4" height="9.4" rx="1.2" class="dot s2"><title>stereocentres, vs same-screen non-binders: 0.128</title></rect><polygon points="287.5,117.1 292.9,127.0 282.1,127.0" class="dot s3"><title>stereocentres, vs matched decoys: 0.090</title></polygon><text x="852.0" y="127.0" text-anchor="end" class="valcol">−73%</text><text x="162.0" y="153.0" text-anchor="end" class="rowlab">nitrogen count</text><line x1="208.6" y1="149.0" x2="563.5" y2="149.0" class="connector"/><circle cx="563.5" cy="149.0" r="5.4" class="dot s1"><title>nitrogen count, vs approved drugs: 0.317</title></circle><rect x="230.2" y="144.3" width="9.4" height="9.4" rx="1.2" class="dot s2"><title>nitrogen count, vs same-screen non-binders: 0.047</title></rect><polygon points="208.6,143.1 214.0,153.0 203.2,153.0" class="dot s3"><title>nitrogen count, vs matched decoys: 0.025</title></polygon><text x="852.0" y="153.0" text-anchor="end" class="valcol">−92%</text><text x="162.0" y="179.0" text-anchor="end" class="rowlab">fraction sp³</text><line x1="237.5" y1="175.0" x2="535.2" y2="175.0" class="connector"/><circle cx="535.2" cy="175.0" r="5.4" class="dot s1"><title>fraction sp³, vs approved drugs: 0.293</title></circle><rect x="307.6" y="170.3" width="9.4" height="9.4" rx="1.2" class="dot s2"><title>fraction sp³, vs same-screen non-binders: 0.110</title></rect><polygon points="237.5,169.1 242.9,179.0 232.1,179.0" class="dot s3"><title>fraction sp³, vs matched decoys: 0.049</title></polygon><text x="852.0" y="179.0" text-anchor="end" class="valcol">−83%</text><text x="162.0" y="205.0" text-anchor="end" class="rowlab">heterocyclic rings</text><line x1="212.8" y1="201.0" x2="450.5" y2="201.0" class="connector"/><circle cx="450.5" cy="201.0" r="5.4" class="dot s1"><title>heterocyclic rings, vs approved drugs: 0.224</title></circle><rect x="299.1" y="196.3" width="9.4" height="9.4" rx="1.2" class="dot s2"><title>heterocyclic rings, vs same-screen non-binders: 0.103</title></rect><polygon points="212.8,195.1 218.2,205.0 207.4,205.0" class="dot s3"><title>heterocyclic rings, vs matched decoys: 0.029</title></polygon><text x="852.0" y="205.0" text-anchor="end" class="valcol">−87%</text><text x="162.0" y="231.0" text-anchor="end" class="rowlab">polar surface area</text><line x1="238.0" y1="227.0" x2="386.2" y2="227.0" class="connector"/><circle cx="386.2" cy="227.0" r="5.4" class="dot s1"><title>polar surface area, vs approved drugs: 0.171</title></circle><rect x="350.5" y="222.3" width="9.4" height="9.4" rx="1.2" class="dot s2"><title>polar surface area, vs same-screen non-binders: 0.145</title></rect><polygon points="238.0,221.1 243.4,231.0 232.6,231.0" class="dot s3"><title>polar surface area, vs matched decoys: 0.049</title></polygon><text x="852.0" y="231.0" text-anchor="end" class="valcol">−71%</text><text x="162.0" y="257.0" text-anchor="end" class="rowlab">logP</text><line x1="187.6" y1="253.0" x2="341.5" y2="253.0" class="connector"/><circle cx="338.0" cy="253.0" r="5.4" class="dot s1"><title>logP, vs approved drugs: 0.131</title></circle><rect x="336.8" y="248.3" width="9.4" height="9.4" rx="1.2" class="dot s2"><title>logP, vs same-screen non-binders: 0.134</title></rect><polygon points="187.6,247.1 193.0,257.0 182.2,257.0" class="dot s3"><title>logP, vs matched decoys: 0.008</title></polygon><text x="852.0" y="257.0" text-anchor="end" class="valcol">−94%</text><text x="162.0" y="283.0" text-anchor="end" class="rowlab">rings</text><line x1="180.3" y1="279.0" x2="329.1" y2="279.0" class="connector"/><circle cx="329.1" cy="279.0" r="5.4" class="dot s1"><title>rings, vs approved drugs: 0.124</title></circle><rect x="192.9" y="274.3" width="9.4" height="9.4" rx="1.2" class="dot s2"><title>rings, vs same-screen non-binders: 0.016</title></rect><polygon points="180.3,273.1 185.7,283.0 174.9,283.0" class="dot s3"><title>rings, vs matched decoys: 0.002</title></polygon><text x="852.0" y="283.0" text-anchor="end" class="valcol">−98%</text><text x="162.0" y="309.0" text-anchor="end" class="rowlab">molecular weight</text><line x1="179.7" y1="305.0" x2="314.9" y2="305.0" class="connector"/><circle cx="314.9" cy="305.0" r="5.4" class="dot s1"><title>molecular weight, vs approved drugs: 0.112</title></circle><rect x="216.3" y="300.3" width="9.4" height="9.4" rx="1.2" class="dot s2"><title>molecular weight, vs same-screen non-binders: 0.035</title></rect><polygon points="179.7,299.1 185.1,309.0 174.3,309.0" class="dot s3"><title>molecular weight, vs matched decoys: 0.001</title></polygon><text x="852.0" y="309.0" text-anchor="end" class="valcol">−99%</text><text x="162.0" y="335.0" text-anchor="end" class="rowlab">net charge</text><line x1="178.0" y1="331.0" x2="253.9" y2="331.0" class="connector"/><circle cx="253.9" cy="331.0" r="5.4" class="dot s1"><title>net charge, vs approved drugs: 0.062</title></circle><rect x="178.7" y="326.3" width="9.4" height="9.4" rx="1.2" class="dot s2"><title>net charge, vs same-screen non-binders: 0.004</title></rect><polygon points="178.0,325.1 183.4,335.0 172.6,335.0" class="dot s3"><title>net charge, vs matched decoys: 0.000</title></polygon><text x="852.0" y="335.0" text-anchor="end" class="valcol">−100%</text><text x="162.0" y="361.0" text-anchor="end" class="rowlab">rotatable bonds</text><line x1="178.0" y1="357.0" x2="244.0" y2="357.0" class="connector"/><circle cx="244.0" cy="357.0" r="5.4" class="dot s1"><title>rotatable bonds, vs approved drugs: 0.054</title></circle><rect x="196.3" y="352.3" width="9.4" height="9.4" rx="1.2" class="dot s2"><title>rotatable bonds, vs same-screen non-binders: 0.019</title></rect><polygon points="178.0,351.1 183.4,361.0 172.6,361.0" class="dot s3"><title>rotatable bonds, vs matched decoys: 0.000</title></polygon><text x="852.0" y="361.0" text-anchor="end" class="valcol">−100%</text><text x="162.0" y="387.0" text-anchor="end" class="rowlab">H-bond donors</text><line x1="180.2" y1="383.0" x2="200.5" y2="383.0" class="connector"/><circle cx="200.5" cy="383.0" r="5.4" class="dot s1"><title>H-bond donors, vs approved drugs: 0.018</title></circle><rect x="187.4" y="378.3" width="9.4" height="9.4" rx="1.2" class="dot s2"><title>H-bond donors, vs same-screen non-binders: 0.012</title></rect><polygon points="180.2,377.1 185.6,387.0 174.8,387.0" class="dot s3"><title>H-bond donors, vs matched decoys: 0.002</title></polygon><text x="852.0" y="387.0" text-anchor="end" class="valcol">−90%</text><text x="162.0" y="413.0" text-anchor="end" class="rowlab">H-bond acceptors</text><line x1="179.9" y1="409.0" x2="302.3" y2="409.0" class="connector"/><circle cx="196.5" cy="409.0" r="5.4" class="dot s1"><title>H-bond acceptors, vs approved drugs: 0.015</title></circle><rect x="297.6" y="404.3" width="9.4" height="9.4" rx="1.2" class="dot s2"><title>H-bond acceptors, vs same-screen non-binders: 0.102</title></rect><polygon points="179.9,403.1 185.3,413.0 174.5,413.0" class="dot s3"><title>H-bond acceptors, vs matched decoys: 0.002</title></polygon><text x="852.0" y="413.0" text-anchor="end" class="valcol">−89%</text></svg></div><figcaption>1,985 RNA binders from ROBIN, compared against each control group in turn. Shape as well as colour distinguishes the groups. Marks left of the vertical line are differences too small to be worth acting on. Against approved drugs, 7 of 14 properties clear that line; against matched decoys <b>none do</b>, and 9 of the 14 have intervals that straddle zero, so even the direction is no longer established. &#167;4.3 turns this into a bound.</figcaption><details><summary>Show the numbers</summary><div class="tablewrap"><table><thead><tr><th>Property</th><th class="n">vs approved drugs</th><th class="n">vs same-screen non-binders</th><th class="n">vs matched decoys</th><th class="n">shrinkage</th></tr></thead><tbody><tr><td>oxygen count</td><td class="n">-0.434</td><td class="n">-0.172</td><td class="n">-0.111</td><td class="n">−74%</td></tr><tr><td>aromatic rings</td><td class="n">+0.390</td><td class="n">+0.071</td><td class="n">+0.023</td><td class="n">−94%</td></tr><tr><td>stereocentres</td><td class="n">-0.334</td><td class="n">-0.128</td><td class="n">-0.090</td><td class="n">−73%</td></tr><tr><td>nitrogen count</td><td class="n">+0.317</td><td class="n">-0.047</td><td class="n">+0.025</td><td class="n">−92%</td></tr><tr><td>fraction sp³</td><td class="n">-0.293</td><td class="n">-0.110</td><td class="n">-0.049</td><td class="n">−83%</td></tr><tr><td>heterocyclic rings</td><td class="n">+0.224</td><td class="n">-0.103</td><td class="n">-0.029</td><td class="n">−87%</td></tr><tr><td>polar surface area</td><td class="n">-0.171</td><td class="n">-0.145</td><td class="n">-0.049</td><td class="n">−71%</td></tr><tr><td>logP</td><td class="n">+0.131</td><td class="n">+0.134</td><td class="n">+0.008</td><td class="n">−94%</td></tr><tr><td>rings</td><td class="n">+0.124</td><td class="n">-0.016</td><td class="n">-0.002</td><td class="n">−98%</td></tr><tr><td>molecular weight</td><td class="n">-0.112</td><td class="n">-0.035</td><td class="n">-0.001</td><td class="n">−99%</td></tr><tr><td>net charge</td><td class="n">+0.062</td><td class="n">+0.004</td><td class="n">+0.000</td><td class="n">−100%</td></tr><tr><td>rotatable bonds</td><td class="n">-0.054</td><td class="n">+0.019</td><td class="n">+0.000</td><td class="n">−100%</td></tr><tr><td>H-bond donors</td><td class="n">-0.018</td><td class="n">-0.012</td><td class="n">-0.002</td><td class="n">−90%</td></tr><tr><td>H-bond acceptors</td><td class="n">-0.015</td><td class="n">-0.102</td><td class="n">-0.002</td><td class="n">−89%</td></tr></tbody></table></div></details></figure>
+<p>The decomposition is more interesting than the totals. If the story were "RNA
+binders really are different, you just have to adjust for size and greasiness", then most of
+the shrinkage would come from the matching step. It does not.</p>
+<figure class="full"><p class="figlab">Figure 3 &#183; Where the shrinkage comes from</p><p class="figtitle">Most of the effect vanishes before any statistical adjustment</p><div class="chart-scroll"><svg viewBox="0 0 860 132" role="img" class="chart" aria-label="69 percent of the shrinkage comes from the fair control, 31 percent from property matching"><rect x="8.0" y="44" width="580.4" height="34" rx="4" class="fill-s2"/><rect x="590.4" y="44" width="261.6" height="34" rx="4" class="fill-s3"/><text x="8.0" y="30.0" text-anchor="start" class="seglab">69%  —  using non-binders from the same screen</text><text x="852.0" y="30.0" text-anchor="end" class="seglab">31%  —  property matching</text><text x="8.0" y="102.0" text-anchor="start" class="segsub">Simply changing who the binders are compared against</text><text x="852.0" y="102.0" text-anchor="end" class="segsub">Fine-tuning that comparison</text></svg></div><figcaption>Of the total shrinkage across all 14 properties, roughly two thirds is removed simply by comparing binders against other compounds from the same experiment. Property matching accounts for the rest. In other words, most of the published difference is not a property effect that matching corrects &#8212; it is an artifact of comparing two unrelated libraries of molecules.</figcaption></figure>
+<h3>4.3 Bounding the null: how small is "no difference"?</h3>
+<p>"We found no significant difference" is a weak thing to say. A study can fail to
+find a difference simply by being too small or too noisy, and reporting that failure as
+though it established sameness is one of the most common errors in the literature. The
+stronger move is to ask a bounded question: <em>if a difference exists, how big could it
+still be?</em></p>
+<p>Because every comparison here carries a bootstrap confidence interval, that
+question has an answer. A property can be declared negligible when its <em>entire</em>
+interval sits inside the &#177;0.147 band, not merely when its point estimate does. That
+is a positive claim about smallness rather than an absence of evidence.</p>
+<figure class="full"><p class="figlab">Figure 4 &#183; Bounding the null</p><p class="figtitle">Against matched decoys, every interval sits below the threshold of practical relevance</p><div class="chart-scroll"><svg viewBox="0 0 860 236" role="img" class="chart" aria-label="Number of the 14 confidence intervals lying entirely inside the negligible band, for each control group"><line x1="300.0" y1="46.0" x2="300.0" y2="182.0" class="grid"/><text x="300.0" y="204.0" text-anchor="middle" class="tick">0</text><line x1="470.0" y1="46.0" x2="470.0" y2="182.0" class="grid"/><text x="470.0" y="204.0" text-anchor="middle" class="tick">7</text><line x1="640.0" y1="46.0" x2="640.0" y2="182.0" class="grid"/><text x="640.0" y="204.0" text-anchor="middle" class="tick">14</text><text x="470.0" y="224.0" text-anchor="middle" class="axis-title">properties out of 14 whose whole interval sits below the threshold</text><text x="280.0" y="76.0" text-anchor="end" class="rowlab">vs approved drugs</text><rect x="300.0" y="62.0" width="340.0" height="22" rx="4" class="fill-track"/><rect x="300.0" y="62.0" width="121.4" height="22" rx="4" class="fill-s1"><title>vs approved drugs: 5 of 14 intervals inside the negligible band</title></rect><text x="433.4" y="78.0" text-anchor="start" class="barval">5 of 14</text><text x="852.0" y="78.0" text-anchor="end" class="rangecol">widest bound 0.462</text><text x="280.0" y="122.0" text-anchor="end" class="rowlab">vs same-screen non-binders</text><rect x="300.0" y="108.0" width="340.0" height="22" rx="4" class="fill-track"/><rect x="300.0" y="108.0" width="242.9" height="22" rx="4" class="fill-s2"><title>vs same-screen non-binders: 10 of 14 intervals inside the negligible band</title></rect><text x="554.9" y="124.0" text-anchor="start" class="barval">10 of 14</text><text x="852.0" y="124.0" text-anchor="end" class="rangecol">widest bound 0.198</text><text x="280.0" y="168.0" text-anchor="end" class="rowlab">vs matched decoys</text><rect x="300.0" y="154.0" width="340.0" height="22" rx="4" class="fill-track"/><rect x="300.0" y="154.0" width="340.0" height="22" rx="4" class="fill-s3"><title>vs matched decoys: 14 of 14 intervals inside the negligible band</title></rect><text x="652.0" y="170.0" text-anchor="start" class="barval">14 of 14</text><text x="852.0" y="170.0" text-anchor="end" class="rangecol">widest bound 0.139</text></svg></div><figcaption>Number of the 14 properties whose whole 95% bootstrap interval lies inside |&#948;| &lt; 0.147, by control group (1,985 binders throughout). Against approved drugs only 5 of 14 qualify; against matched decoys <b>all 14 do</b>, the widest bound being 0.139. Reading equivalence off a 95% interval is stricter than the usual two-one-sided-tests convention, which uses a 90% interval.</figcaption></figure>
+<div class="keypoint"><p class="eyebrow">What this does and does not show</p><p>With that bound in hand the claim can be put more strongly than "nothing was found". Against a fair control, <b>any residual difference in these 14 properties is confidently smaller than the field&#8217;s own threshold for mattering</b>. What that does <em>not</em> license is "RNA binders are chemically unremarkable" &#8212; the bound covers these properties, this assay, and this compound library, and nothing beyond them.</p></div>
+<h3>4.4 It is not explained by promiscuous compounds</h3>
+<p>An obvious objection: maybe the "binders" are just sticky molecules that glue
+themselves to everything, and those are dragging the averages around. They are not. 80.6% of
+ROBIN binders hit only one or two RNA targets, and only 4.3% hit more than five. Restricting
+the analysis to selective binders alone moves no effect size by more than 0.05, and leaves
+0 of 14 properties non-negligible.</p>
+<p>The honest version of this finding is that promiscuity cannot explain the signal
+because, after fair controls, there is no signal left to explain. The broader worry &#8212;
+compounds that misbehave in unrelated assays elsewhere &#8212; cannot be answered from this
+dataset and remains open.</p>
+<h3>4.5 One property survives, faintly</h3>
+<p>RNA folds into distinct shapes &#8212; hairpins, G-quadruplexes, pseudoknots and
+so on &#8212; and it is plausible that different shapes want different molecules. Splitting the
+binders by structural class and rerunning everything gives 68 comparisons. After correcting
+for that many tests, exactly one thing survives: <b>RNA binders carry fewer oxygen
+atoms</b>, in three of the five classes.</p>
+<figure class="full"><p class="figlab">Figure 5 &#183; Stratified analysis</p><p class="figtitle">Oxygen count is the only survivor, and only in three RNA shapes</p><div class="chart-scroll"><svg viewBox="0 0 860 268" role="img" class="chart" aria-label="Oxygen-count effect size by RNA structural class, with confidence intervals"><line x1="264.2" y1="46.0" x2="264.2" y2="222.0" class="grid"/><text x="264.2" y="242.0" text-anchor="middle" class="tick">-0.3</text><line x1="385.3" y1="46.0" x2="385.3" y2="222.0" class="grid"/><text x="385.3" y="242.0" text-anchor="middle" class="tick">-0.2</text><line x1="506.3" y1="46.0" x2="506.3" y2="222.0" class="grid"/><text x="506.3" y="242.0" text-anchor="middle" class="tick">-0.1</text><line x1="627.4" y1="46.0" x2="627.4" y2="222.0" class="grid"/><text x="627.4" y="242.0" text-anchor="middle" class="tick">0</text><line x1="627.4" y1="32.0" x2="627.4" y2="222.0" class="threshold"/><text x="449.4" y="26.0" text-anchor="middle" class="note">← big enough to matter</text><line x1="449.4" y1="40.0" x2="449.4" y2="222.0" class="grid-dash"/><text x="470.0" y="260.0" text-anchor="middle" class="axis-title">effect size for oxygen count (Cliff’s delta)</text><text x="220.0" y="72.0" text-anchor="end" class="rowlab">Three-way junction</text><line x1="266.1" y1="68.0" x2="451.1" y2="68.0" class="ci"/><line x1="266.1" y1="63.0" x2="266.1" y2="73.0" class="ci"/><line x1="451.1" y1="63.0" x2="451.1" y2="73.0" class="ci"/><circle cx="356.3" cy="68.0" r="5.5" class="dot dot-accent"><title>Three-way junction: delta -0.224 (95% CI -0.298 to -0.146)</title></circle><text x="852.0" y="72.0" text-anchor="end" class="valcol muted">n = 226</text><text x="220.0" y="106.0" text-anchor="end" class="rowlab">G-quadruplex</text><line x1="358.8" y1="102.0" x2="465.8" y2="102.0" class="ci"/><line x1="358.8" y1="97.0" x2="358.8" y2="107.0" class="ci"/><line x1="465.8" y1="97.0" x2="465.8" y2="107.0" class="ci"/><circle cx="411.2" cy="102.0" r="5.5" class="dot dot-accent"><title>G-quadruplex: delta -0.179 (95% CI -0.222 to -0.134)</title></circle><text x="852.0" y="106.0" text-anchor="end" class="valcol muted">n = 743</text><text x="220.0" y="140.0" text-anchor="end" class="rowlab">Pseudoknot</text><line x1="348.9" y1="136.0" x2="484.9" y2="136.0" class="ci"/><line x1="348.9" y1="131.0" x2="348.9" y2="141.0" class="ci"/><line x1="484.9" y1="131.0" x2="484.9" y2="141.0" class="ci"/><circle cx="417.3" cy="136.0" r="5.5" class="dot dot-accent"><title>Pseudoknot: delta -0.173 (95% CI -0.230 to -0.118)</title></circle><text x="852.0" y="140.0" text-anchor="end" class="valcol muted">n = 440</text><text x="220.0" y="174.0" text-anchor="end" class="rowlab muted">Hairpin</text><line x1="484.3" y1="170.0" x2="573.7" y2="170.0" class="ci ci-muted"/><line x1="484.3" y1="165.0" x2="484.3" y2="175.0" class="ci ci-muted"/><line x1="573.7" y1="165.0" x2="573.7" y2="175.0" class="ci ci-muted"/><circle cx="528.0" cy="170.0" r="5.5" class="dot dot-muted"><title>Hairpin: delta -0.082 (95% CI -0.118 to -0.044)</title></circle><text x="852.0" y="174.0" text-anchor="end" class="valcol muted">n = 1,060</text><text x="220.0" y="208.0" text-anchor="end" class="rowlab muted">Triple helix</text><line x1="465.3" y1="204.0" x2="648.7" y2="204.0" class="ci ci-muted"/><line x1="465.3" y1="199.0" x2="465.3" y2="209.0" class="ci ci-muted"/><line x1="648.7" y1="199.0" x2="648.7" y2="209.0" class="ci ci-muted"/><circle cx="558.4" cy="204.0" r="5.5" class="dot dot-muted"><title>Triple helix: delta -0.057 (95% CI -0.134 to 0.018)</title></circle><text x="852.0" y="208.0" text-anchor="end" class="valcol muted">n = 274</text></svg></div><figcaption>Effect size for oxygen count against matched decoys, by RNA structural class. Grey rows did not survive correction for multiple testing. What argues against this being noise is its concentration: random scatter across 68 comparisons lands on different properties in different directions, whereas this recurs on one property, in one direction, in three independent classes. The effect is small and should be described that way.</figcaption><details><summary>Show the numbers</summary><div class="tablewrap"><table><thead><tr><th>RNA structural class</th><th class="n">binders</th><th class="n">effect size</th><th class="n">95% CI</th><th class="n">corrected p</th></tr></thead><tbody><tr><td>Three-way junction</td><td class="n">226</td><td class="n">-0.224</td><td class="n">-0.298 to -0.146</td><td class="n">1.1e-06</td></tr><tr><td>G-quadruplex</td><td class="n">743</td><td class="n">-0.179</td><td class="n">-0.222 to -0.134</td><td class="n">2e-13</td></tr><tr><td>Pseudoknot</td><td class="n">440</td><td class="n">-0.173</td><td class="n">-0.230 to -0.118</td><td class="n">1.2e-07</td></tr><tr><td>Hairpin</td><td class="n">1,060</td><td class="n">-0.082</td><td class="n">-0.118 to -0.044</td><td class="n">0.00017</td></tr><tr><td>Triple helix</td><td class="n">274</td><td class="n">-0.057</td><td class="n">-0.134 to +0.018</td><td class="n">0.36</td></tr></tbody></table></div></details></figure>
+<p>Worth noting: all five classes had enough compounds to analyse. The published
+R-BIND studies could not do this at all &#8212; several of their classes contained fewer than
+five molecules.</p>
+<h3>4.6 For R-BIND itself, the test cannot be run</h3>
+<p>Here is the uncomfortable part. The published claims are about R-BIND, not ROBIN.
+Applying the identical matched-control design to R-BIND's own 153 compounds appears to give
+the <em>opposite</em> answer: 12 of 14 properties differ from approved drugs, and 11 of 14
+still differ from matched decoys.</p>
+<p>That result is not interpretable, because the matching failed. Four of the six
+properties that were supposed to be matched still differ by more than a quarter of a standard
+deviation. Some properties end up <em>further</em> apart after matching than before. Only 249
+distinct decoys were available to serve 152 binders &#8212; the algorithm kept returning to
+the same handful of candidates.</p>
+<p>The reason is that the screening library simply does not contain molecules like
+R-BIND's.</p>
+<div class="stats"><div class="stat"><span class="v">0.08</span><span class="k">ROBIN binders &#183; distance to nearest match</span></div><div class="stat"><span class="v">1.70</span><span class="k">R-BIND &#183; distance to nearest match</span></div><div class="stat"><span class="v">94%</span><span class="k">ROBIN binders with a close match</span></div><div class="stat"><span class="v">20%</span><span class="k">R-BIND with a close match</span></div></div>
+<figure class="full"><p class="figlab">Figure 6 &#183; Coverage gap</p><p class="figtitle">A 22,287-compound library contains nothing resembling most R-BIND compounds</p><div class="chart-scroll"><svg viewBox="0 0 860 288" role="img" class="chart" aria-label="Share of R-BIND compounds falling outside the screening library range, by property"><line x1="178.0" y1="34.0" x2="178.0" y2="244.0" class="grid"/><text x="178.0" y="264.0" text-anchor="middle" class="tick">0%</text><line x1="308.5" y1="34.0" x2="308.5" y2="244.0" class="grid"/><text x="308.5" y="264.0" text-anchor="middle" class="tick">20%</text><line x1="439.0" y1="34.0" x2="439.0" y2="244.0" class="grid"/><text x="439.0" y="264.0" text-anchor="middle" class="tick">40%</text><line x1="569.5" y1="34.0" x2="569.5" y2="244.0" class="grid"/><text x="569.5" y="264.0" text-anchor="middle" class="tick">60%</text><line x1="700.0" y1="34.0" x2="700.0" y2="244.0" class="grid"/><text x="700.0" y="264.0" text-anchor="middle" class="tick">80%</text><text x="439.0" y="282.0" text-anchor="middle" class="axis-title">share of R-BIND compounds with no counterpart in the library</text><text x="852.0" y="28.0" text-anchor="end" class="colhead">library covers</text><text x="162.0" y="61.0" text-anchor="end" class="rowlab">net charge</text><rect x="178.0" y="48.0" width="498.0" height="20" rx="4" class="fill-flag"><title>net charge: 76% outside</title></rect><text x="686.0" y="62.0" text-anchor="start" class="barval">76%</text><text x="852.0" y="62.0" text-anchor="end" class="rangecol">0 to 0</text><text x="162.0" y="95.0" text-anchor="end" class="rowlab">logP</text><rect x="178.0" y="82.0" width="146.0" height="20" rx="4" class="fill-seq"><title>logP: 22% outside</title></rect><text x="334.0" y="96.0" text-anchor="start" class="barval">22%</text><text x="852.0" y="96.0" text-anchor="end" class="rangecol">-1.1 to 5.9</text><text x="162.0" y="129.0" text-anchor="end" class="rowlab">H-bond donors</text><rect x="178.0" y="116.0" width="115.9" height="20" rx="4" class="fill-seq"><title>H-bond donors: 18% outside</title></rect><text x="303.9" y="130.0" text-anchor="start" class="barval">18%</text><text x="852.0" y="130.0" text-anchor="end" class="rangecol">0 to 4</text><text x="162.0" y="163.0" text-anchor="end" class="rowlab">molecular weight</text><rect x="178.0" y="150.0" width="103.0" height="20" rx="4" class="fill-seq"><title>molecular weight: 16% outside</title></rect><text x="291.0" y="164.0" text-anchor="start" class="barval">16%</text><text x="852.0" y="164.0" text-anchor="end" class="rangecol">164.2 to 539.6</text><text x="162.0" y="197.0" text-anchor="end" class="rowlab">H-bond acceptors</text><rect x="178.0" y="184.0" width="103.0" height="20" rx="4" class="fill-seq"><title>H-bond acceptors: 16% outside</title></rect><text x="291.0" y="198.0" text-anchor="start" class="barval">16%</text><text x="852.0" y="198.0" text-anchor="end" class="rangecol">2 to 9</text><text x="162.0" y="231.0" text-anchor="end" class="rowlab">rotatable bonds</text><rect x="178.0" y="218.0" width="94.4" height="20" rx="4" class="fill-seq"><title>rotatable bonds: 14% outside</title></rect><text x="282.4" y="232.0" text-anchor="start" class="barval">14%</text><text x="852.0" y="232.0" text-anchor="end" class="rangecol">0 to 10</text></svg></div><figcaption>Share of R-BIND compounds falling outside the range the screening library actually covers, property by property. Charge is decisive: R-BIND spans &#8722;1 to +3.45, while the library is essentially all neutral. Three quarters of R-BIND sits outside the library’s charge range entirely.</figcaption><details><summary>Show the numbers</summary><div class="tablewrap"><table><thead><tr><th>Property</th><th class="n">R-BIND range (5–95%)</th><th class="n">library range (1–99%)</th><th class="n">R-BIND outside</th></tr></thead><tbody><tr><td>molecular weight</td><td class="n">204.4 to 638.9</td><td class="n">164.2 to 539.6</td><td class="n">16%</td></tr><tr><td>logP</td><td class="n">-3.6 to 5.6</td><td class="n">-1.1 to 5.9</td><td class="n">22%</td></tr><tr><td>H-bond acceptors</td><td class="n">1 to 10</td><td class="n">2 to 9</td><td class="n">16%</td></tr><tr><td>H-bond donors</td><td class="n">0 to 8.4</td><td class="n">0 to 4</td><td class="n">18%</td></tr><tr><td>rotatable bonds</td><td class="n">0.6 to 15</td><td class="n">0 to 10</td><td class="n">14%</td></tr><tr><td>net charge</td><td class="n">-1 to 3.5</td><td class="n">0 to 0</td><td class="n">76%</td></tr></tbody></table></div></details></figure>
+<p>So R-BIND's published differences are <b>neither confirmed nor refuted here</b>.
+They are untestable by this method with this data, which is itself a finding worth reporting.
+Two further consequences follow. R-BIND has no same-experiment control at all, because its
+compounds were collected from the published literature rather than screened together &#8212;
+so the library effect that dominated the ROBIN analysis cannot even be estimated for it. And
+the two datasets fundamentally disagree about what an RNA binder is: mean net charge is
+<b>+1.11</b> for R-BIND against <b>+0.007</b> for ROBIN's RNA binders.</p>
+<h3>4.7 The STaR rules cannot be reproduced as published</h3>
+<p>The fourth STaR criterion divides polar surface area by total surface area &#8212;
+but neither paper says which definition of "total surface area" to use, and the two obvious
+choices disagree completely. Under one, 14% of compounds pass that criterion; under the
+other, 93% do.</p>
+<p>Worse, <b>each convention reproduces one publication and contradicts the
+other</b>. The 3D convention recovers R-BIND's published numbers almost exactly. The 2D
+convention recovers the STaR paper's own reported pass rate. The two papers appear not to
+share a definition, and neither states one.</p>
+<figure class="full"><p class="figlab">Figure 7 &#183; Rule performance</p><p class="figtitle">Under its most favourable reading the rule beats chance by 15%; under the other, not at all</p><div class="chart-scroll"><svg viewBox="0 0 860 398" role="img" class="chart" aria-label="Enrichment factor with confidence intervals for the STaR rules and Lipinski baseline"><line x1="300.0" y1="48.0" x2="300.0" y2="344.0" class="grid"/><text x="300.0" y="362.0" text-anchor="middle" class="tick">0.9×</text><line x1="422.2" y1="48.0" x2="422.2" y2="344.0" class="grid"/><text x="422.2" y="362.0" text-anchor="middle" class="tick">1.0×</text><line x1="544.4" y1="48.0" x2="544.4" y2="344.0" class="grid"/><text x="544.4" y="362.0" text-anchor="middle" class="tick">1.1×</text><line x1="666.7" y1="48.0" x2="666.7" y2="344.0" class="grid"/><text x="666.7" y="362.0" text-anchor="middle" class="tick">1.2×</text><line x1="422.2" y1="32.0" x2="422.2" y2="344.0" class="threshold"/><text x="422.2" y="26.0" text-anchor="middle" class="note">no better than picking at random</text><text x="520.0" y="380.0" text-anchor="middle" class="axis-title">enrichment — how much more often the rule picks a real RNA binder</text><text x="8.0" y="74.0" text-anchor="start" class="grouphead">Against approved drugs — the published-style comparison</text><text x="280.0" y="102.0" text-anchor="end" class="rowlab">STaR (2D relPSA)</text><line x1="342.8" y1="98.0" x2="461.3" y2="98.0" class="ci"/><line x1="342.8" y1="93.0" x2="342.8" y2="103.0" class="ci"/><line x1="461.3" y1="93.0" x2="461.3" y2="103.0" class="ci"/><circle cx="401.4" cy="98.0" r="5.5" class="dot dot-accent"><title>STaR (2D relPSA): 0.983× (95% CI 0.935–1.032)</title></circle><text x="852.0" y="102.0" text-anchor="end" class="valcol">0.98×</text><text x="280.0" y="132.0" text-anchor="end" class="rowlab">STaR (3D relPSA)</text><line x1="524.9" y1="128.0" x2="567.7" y2="128.0" class="ci"/><line x1="524.9" y1="123.0" x2="524.9" y2="133.0" class="ci"/><line x1="567.7" y1="123.0" x2="567.7" y2="133.0" class="ci"/><circle cx="545.7" cy="128.0" r="5.5" class="dot dot-accent"><title>STaR (3D relPSA): 1.101× (95% CI 1.084–1.119)</title></circle><text x="852.0" y="132.0" text-anchor="end" class="valcol">1.10×</text><text x="280.0" y="162.0" text-anchor="end" class="rowlab">Lipinski (&gt;=3 of 4)</text><line x1="452.8" y1="158.0" x2="468.7" y2="158.0" class="ci"/><line x1="452.8" y1="153.0" x2="452.8" y2="163.0" class="ci"/><line x1="468.7" y1="153.0" x2="468.7" y2="163.0" class="ci"/><circle cx="460.1" cy="158.0" r="5.5" class="dot dot-accent"><title>Lipinski (&gt;=3 of 4): 1.031× (95% CI 1.025–1.038)</title></circle><text x="852.0" y="162.0" text-anchor="end" class="valcol">1.03×</text><text x="280.0" y="192.0" text-anchor="end" class="rowlab muted">random baseline</text><line x1="381.9" y1="188.0" x2="457.7" y2="188.0" class="ci ci-muted"/><line x1="381.9" y1="183.0" x2="381.9" y2="193.0" class="ci ci-muted"/><line x1="457.7" y1="183.0" x2="457.7" y2="193.0" class="ci ci-muted"/><circle cx="419.8" cy="188.0" r="5.5" class="dot dot-muted"><title>random baseline: 0.998× (95% CI 0.967–1.029)</title></circle><text x="852.0" y="192.0" text-anchor="end" class="valcol muted">1.00×</text><text x="8.0" y="224.0" text-anchor="start" class="grouphead">Against matched decoys — the fair comparison</text><text x="280.0" y="252.0" text-anchor="end" class="rowlab">STaR (2D relPSA)</text><line x1="520.0" y1="248.0" x2="696.0" y2="248.0" class="ci"/><line x1="520.0" y1="243.0" x2="520.0" y2="253.0" class="ci"/><line x1="696.0" y1="243.0" x2="696.0" y2="253.0" class="ci"/><circle cx="608.0" cy="248.0" r="5.5" class="dot dot-accent"><title>STaR (2D relPSA): 1.152× (95% CI 1.080–1.224)</title></circle><text x="852.0" y="252.0" text-anchor="end" class="valcol">1.15×</text><text x="280.0" y="282.0" text-anchor="end" class="rowlab">STaR (3D relPSA)</text><line x1="402.7" y1="278.0" x2="446.7" y2="278.0" class="ci"/><line x1="402.7" y1="273.0" x2="402.7" y2="283.0" class="ci"/><line x1="446.7" y1="273.0" x2="446.7" y2="283.0" class="ci"/><circle cx="424.7" cy="278.0" r="5.5" class="dot dot-accent"><title>STaR (3D relPSA): 1.002× (95% CI 0.984–1.020)</title></circle><text x="852.0" y="282.0" text-anchor="end" class="valcol">1.00×</text><text x="280.0" y="312.0" text-anchor="end" class="rowlab">Lipinski (&gt;=3 of 4)</text><line x1="413.7" y1="308.0" x2="423.4" y2="308.0" class="ci"/><line x1="413.7" y1="303.0" x2="413.7" y2="313.0" class="ci"/><line x1="423.4" y1="303.0" x2="423.4" y2="313.0" class="ci"/><circle cx="418.6" cy="308.0" r="5.5" class="dot dot-accent"><title>Lipinski (&gt;=3 of 4): 0.997× (95% CI 0.993–1.001)</title></circle><text x="852.0" y="312.0" text-anchor="end" class="valcol">1.00×</text><text x="280.0" y="342.0" text-anchor="end" class="rowlab muted">random baseline</text><line x1="364.8" y1="338.0" x2="463.8" y2="338.0" class="ci ci-muted"/><line x1="364.8" y1="333.0" x2="364.8" y2="343.0" class="ci ci-muted"/><line x1="463.8" y1="333.0" x2="463.8" y2="343.0" class="ci ci-muted"/><circle cx="413.7" cy="338.0" r="5.5" class="dot dot-muted"><title>random baseline: 0.993× (95% CI 0.953–1.034)</title></circle><text x="852.0" y="342.0" text-anchor="end" class="valcol muted">0.99×</text></svg></div><figcaption>Enrichment is how much more often a rule picks a true RNA binder than picking at random would. 1.0&#215; means the rule adds nothing. Lipinski’s rule is included as a sanity baseline and, correctly, does nothing &#8212; it was never meant to predict binding.</figcaption><details><summary>Show the numbers</summary><div class="tablewrap"><table><thead><tr><th>Comparison</th><th>Rule</th><th class="n">compounds picked</th><th class="n">enrichment</th><th class="n">95% CI</th></tr></thead><tbody><tr><td>vs approved drugs (naive)</td><td>STaR (2D relPSA)</td><td class="n">1,236</td><td class="n">0.983×</td><td class="n">0.935–1.032</td></tr><tr><td>vs approved drugs (naive)</td><td>STaR (3D relPSA)</td><td class="n">3,148</td><td class="n">1.101×</td><td class="n">1.084–1.119</td></tr><tr><td>vs approved drugs (naive)</td><td>Lipinski (&gt;=3 of 4)</td><td class="n">3,978</td><td class="n">1.031×</td><td class="n">1.025–1.038</td></tr><tr><td>vs approved drugs (naive)</td><td>random baseline</td><td class="n">2,088</td><td class="n">0.998×</td><td class="n">0.967–1.029</td></tr><tr><td>vs matched decoys</td><td>STaR (2D relPSA)</td><td class="n">3,027</td><td class="n">1.152×</td><td class="n">1.080–1.224</td></tr><tr><td>vs matched decoys</td><td>STaR (3D relPSA)</td><td class="n">9,931</td><td class="n">1.002×</td><td class="n">0.984–1.020</td></tr><tr><td>vs matched decoys</td><td>Lipinski (&gt;=3 of 4)</td><td class="n">11,813</td><td class="n">0.997×</td><td class="n">0.993–1.001</td></tr><tr><td>vs matched decoys</td><td>random baseline</td><td class="n">5,952</td><td class="n">0.993×</td><td class="n">0.953–1.034</td></tr></tbody></table></div></details></figure>
+<h3>4.8 Defects found in the published data</h3>
+<p>These are reported because anyone reusing these datasets will hit them, and
+because two of them corrupt exactly the properties under test.</p>
+<ul>
+  <li><b>R-BIND compound 0023</b> is recorded as two structurally different molecules under
+  one identifier across the two supporting files. That is an error in the published dataset,
+  not a formatting quirk.</li>
+  <li><b>R-BIND compound 0149</b> has seven rows whose structures differ only in the final
+  ring-closure digit &#8212; the signature of a spreadsheet autofill. Five of them do not
+  parse. The correct structure was recovered and confirmed against PubChem.</li>
+  <li><b>The two R-BIND files store different protonation states.</b> Joining them without
+  neutralising both sides matches only 32% of compounds, silently.</li>
+  <li><b>17 ROBIN compounds appear twice with contradictory results</b>, one copy active and
+  one inactive. Deduplicating without noticing lets the order of rows in a file decide
+  whether a molecule counts as a binder. These 17 were excluded, and the rule was fixed
+  before any comparison using them was run.</li>
+</ul>
+</section>
+<div class="secno"><span>05</span>Discussion</div>
+<section>
+<h2>What to take away, and what not to</h2>
+<p>On the one dataset where a fair test is possible, the property differences that
+motivated a decade of "RNA-like chemical space" reasoning are almost entirely an artifact of
+the control group. Two thirds of the effect disappears the instant you stop comparing against
+approved drugs, before any statistical adjustment. That is not a subtle correction.</p>
+<p>The limits below are ordered by how much damage they do. The first would change
+what can be concluded; the last two shape interpretation without threatening it.</p>
+<ul>
+  <li><b>Critical &#8212; this tests ROBIN, and the published claims are about R-BIND.</b>
+  The R-BIND test could not be run, because the screening library contains nothing like its
+  compounds (&#167;4.6). Its claims are untested here, not refuted. Anyone citing this work
+  as having overturned R-BIND would be misreading it.</li>
+  <li><b>Important &#8212; the bound is a bound on these properties, in this assay.</b>
+  &#167;4.3 establishes that any residual difference in 14 computed descriptors is smaller
+  than 0.147. It says nothing about properties nobody computed, about three-dimensional
+  shape, or about binding modes a microarray does not detect. Equivalence on a measured
+  panel is not sameness.</li>
+  <li><b>Important &#8212; one screen is one experiment.</b> ROBIN's non-binders are a fair
+  control precisely because they share the assay's quirks with the binders &#8212; which also
+  means any systematic bias in that assay is shared, invisible, and uncorrected here.
+  Replication would require a second screen of comparable size, which does not currently
+  exist publicly.</li>
+  <li><b>Minor &#8212; the reference drug set is a substitute.</b> The FDA library used in
+  the original work was never distributed, so the nearest reproducible equivalent had to
+  stand in for it. The replication gate (15 of 16 properties) suggests this matters little,
+  but it is not nothing.</li>
+</ul>
+<p>The practical implication for anyone building an RNA-focused screening library is
+uncomfortable but simple: filtering compounds to look "RNA-like" according to these rules is
+not currently supported by evidence. And any future study proposing such a rule should be
+asked one question before anything else &#8212; <em>what did you compare against?</em></p>
+<p>A quieter finding may end up mattering more. Two published rule sets cannot be
+reproduced because neither states which definition of surface area it used, and each is
+consistent with a different one. That is a reproducibility problem no amount of statistical
+care on the reader's end can fix.</p>
+</section>
+<div class="secno"><span>06</span>Reproducibility</div>
+<section>
+<h2>Checking any of this</h2>
+<div class="railnote"><b>Standard held</b>A figure that cannot be regenerated from a
+fresh kernel is treated as a bug.</div>
+<p>No dataset is stored in the repository &#8212; raw data is excluded from version
+control and the publisher files cannot be redistributed. Instead every input file is listed
+with its source, a download command where one exists, and a SHA-256 checksum to verify
+against. All random seeds are fixed, dependency versions are pinned, and 24 known-answer
+tests cover the cleaning pipeline.</p>
+<p>Each result above names the script that produced it and the file the numbers were
+read from. The figures on this page were generated directly from those files rather than
+transcribed, so if the analysis changes and this page is not rebuilt, it will be obviously
+stale rather than quietly wrong.</p>
+<div class="tablewrap"><table><thead><tr><th>Result</th><th>Produced by</th><th>Read from data/processed/</th></tr></thead><tbody><tr><td>4.1 Replication gate</td><td><code>src/replication_gate.py</code></td><td><code>replication_gate.csv</code></td></tr><tr><td>4.2 Main comparison, 14 properties</td><td><code>src/core_comparison.py</code></td><td><code>core_comparison.csv, degradation.csv</code></td></tr><tr><td>4.3 Equivalence bounds</td><td><code>src/core_comparison.py</code></td><td><code>core_comparison.csv</code></td></tr><tr><td>4.4 Promiscuity control</td><td><code>src/promiscuity.py</code></td><td><code>promiscuity.csv</code></td></tr><tr><td>4.5 Stratified by RNA shape</td><td><code>src/stratified.py</code></td><td><code>stratified.csv</code></td></tr><tr><td>4.6 R-BIND matching and coverage</td><td><code>src/rbind_matched.py, src/coverage.py</code></td><td><code>rbind_matched.csv, rbind_matching_quality.csv, coverage_nn.csv, coverage_by_property.csv</code></td></tr><tr><td>4.7 STaR rule evaluation</td><td><code>src/star_rules.py</code></td><td><code>star_rules.csv</code></td></tr><tr><td>Curation losses</td><td><code>src/curate.py</code></td><td><code>curation_log.csv</code></td></tr><tr><td>Control-group construction</td><td><code>src/matched_controls.py</code></td><td><code>comparison_groups.parquet, matching_quality.csv</code></td></tr></tbody></table></div>
+</section>
+<div class="secno"><span>07</span>Declarations</div>
+<section>
+<h2>Declarations</h2>
+<div class="railnote"><b>Why this section exists</b>Statements a reader needs in
+    order to weigh the work, kept separate from the work itself.</div>
+<h3>Data availability</h3>
+<p>No dataset is redistributed here. ROBIN is public from the authors' repository;
+R-BIND 2.0 exists only as supporting-information spreadsheets attached to the published
+paper; approved-drug structures come from the ChEMBL REST API at release ChEMBL_37,
+retrieved 2026-05-01. Sources, retrieval commands and SHA-256 checksums are recorded in
+<code>data/raw/PROVENANCE.md</code>. The R-BIND project's own website
+(<code>rbind.chem.duke.edu</code>) no longer resolves, so that dataset survives only as
+publisher attachments &#8212; a fragility worth noting for anyone planning to build on
+it.</p>
+<h3>Code availability</h3>
+<p>All analysis code is in the project repository, with dependencies pinned and
+random seeds fixed. This document is generated by <code>src/build_paper.py</code> and
+rendered by <code>src/render_paper.sh</code>.</p>
+<h3>Use of AI tools</h3>
+<p>An AI coding assistant was used substantially throughout: writing and debugging
+the analysis scripts, drafting and revising this document, and producing its figures. It is
+not an author and holds no accountability for the contents. Every number reported here is
+computed by code that can be rerun, and the prose was reviewed against those outputs;
+readers should nonetheless treat the repository, not this summary, as the record. This
+disclosure follows current journal expectations that AI use be stated explicitly rather
+than left implicit.</p>
+<h3>Author contributions, funding and competing interests</h3>
+<p>Max Wo designed the study, wrote and ran the analysis, and is accountable for
+its conclusions. The work is unfunded undergraduate research carried out at UC Irvine and
+is not affiliated with, endorsed by, or reviewed by any of the groups whose published work
+it re-examines. No competing interests. This is a working draft: it has not been peer
+reviewed, submitted, or externally validated.</p>
+<h3>Reporting standard</h3>
+<p>No established reporting checklist fits a computational reanalysis of public
+datasets &#8212; CONSORT, STROBE and PRISMA all describe study types this is not, and
+claiming adherence to one would be decoration rather than discipline. The commitments
+actually made instead are: the analysis plan and negligibility threshold were fixed before
+results were computed; confirmatory, sensitivity and exploratory findings are labelled
+separately (&#167;03); every numeric claim traces to a named script and output file; and
+null results are reported as bounds rather than as absences.</p>
+</section>
+<div class="footer">RNA-Rule-Of-5 &#183; Max Wo, UC Irvine &#183; informal write-up,
+    August 2026<br>
+    Data: ROBIN (Yazdani et al., <i>Angew Chem Int Ed</i> 2023) &#183; R-BIND 2.0 (Donlic et
+    al., <i>ACS Chem Biol</i> 2022) &#183; ChEMBL_37 approved drugs<br>
+    Analysis: Python 3.14, RDKit 2026.03.4 &#183; effect sizes are Cliff’s delta with
+    2,000-resample bootstrap intervals, Benjamini&#8211;Hochberg corrected</div>
+</article></div>

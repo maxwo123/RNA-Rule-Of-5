@@ -69,7 +69,7 @@ Two documents are history rather than findings. **[`docs/05-scouting-report.md`]
 | `scouting/` | Throwaway exploratory code behind the scouting report. **Not the project pipeline.** |
 | `notebooks/` | Early exploratory analyses. Superseded by `src/`; kept as a record |
 | `data/raw/` | Downloaded data. **Never edited by hand.** |
-| `data/processed/` | Cleaned data and result tables, produced only by code |
+| `data/processed/` | Result tables, produced only by code. The CSVs are committed so every claim can be opened without rerunning anything; the binaries they were built from are not |
 | `figures/` | Generated graphs. Never edited by hand. |
 
 ---
@@ -119,4 +119,4 @@ The standard this repository holds itself to is that a stranger could follow exa
 
 ## License
 
-Code is MIT licensed. Documentation and data are CC BY 4.0. Third-party datasets retain their original licenses — see section 6 of the research brief for the provenance of each.
+Code is MIT licensed ([`LICENSE`](LICENSE)). Documentation, figures and result tables are CC BY 4.0 ([`LICENSE-docs`](LICENSE-docs)). Third-party datasets retain their original licenses — [`data/raw/PROVENANCE.md`](data/raw/PROVENANCE.md) records the provenance and license of each.
