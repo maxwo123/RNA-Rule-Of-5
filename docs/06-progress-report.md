@@ -5,6 +5,13 @@
 **Period covered:** 26 July – 2 August 2026
 **Status:** Setup and feasibility complete. First analysis under way.
 
+> **This report is a snapshot, not the current state.** It describes the project
+> as of 2 August 2026, before the pipeline existed. Its numbers come from the
+> exploratory scouting analysis and were superseded by the definitive ones in
+> [`07-methods.md`](07-methods.md) and [`08-results.md`](08-results.md). Where the
+> two disagree, the later documents are correct. Kept as a record of how the
+> project developed.
+
 ---
 
 ## Background and rationale

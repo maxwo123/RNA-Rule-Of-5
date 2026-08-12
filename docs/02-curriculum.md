@@ -4,6 +4,8 @@
 
 **Where you're starting:** organic chemistry and intro bio done. No coding. No computational chemistry. A Mac laptop.
 
+*This describes the starting point as of July 2026, when the course was written. [`../SKILLS.md`](../SKILLS.md) records what has since been covered.*
+
 **Total time:** about 250 hours over 10 months, part-time.
 
 *Any unfamiliar word is in [`04-glossary.md`](04-glossary.md).*
