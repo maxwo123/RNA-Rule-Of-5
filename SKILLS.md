@@ -22,14 +22,14 @@ The skills this project required, with proof of each in this repository.
 | Summer | 4 · Statistical judgment | 5 / 5 | ✅ |
 | Fall | 5 · Designing a fair comparison | 4 / 4 | ✅ |
 | Fall | 6 · The main result | 3 / 3 | ✅ |
-| Fall | 7 · How people fool themselves | 1 / 5 | 🟡 |
+| Fall | 7 · How people fool themselves | 4 / 5 | 🟡 |
 | Winter | 8 · Reading claims critically | 3 / 3 | ✅ |
 | Winter | 9 · RNA chemistry, knowing when to stop | 2 / 3 | 🟡 |
 | Spring | 10 · Writing it up honestly | 3 / 3 | ✅ |
 | Spring | 11 · Publishing | 0 / 2 | ⬜ |
-| | **Total** | **33 / 41** | |
+| | **Total** | **36 / 41** | |
 
-The eight open entries are concentrated in two places, for one reason each. **Module 7** is about how machine-learning models fool themselves, and this project deliberately does not build a model — it tests the descriptor claims the models were built on. Those skills need a modelling exercise this analysis never called for. **Module 11** is publication, which comes after the write-up now in progress.
+The five open entries are concentrated in two places. **Module 7** is about how machine-learning models fool themselves, and it was open because the project deliberately does not build a predictor. Steps 10 and 11 closed three of its five entries without changing that: a classifier fitted purely as a measuring instrument still has to be split, scrambled and checked for leakage, and doing it properly is the skill. See [`docs/10-ml-extension-plan.md`](docs/10-ml-extension-plan.md) for why this is an audit rather than a model. **Module 11** is publication, which comes after the write-up now in progress.
 
 ---
 
@@ -90,14 +90,14 @@ The eight open entries are concentrated in two places, for one reason each. **Mo
 
 ## Module 7 · How people fool themselves
 
-*Mostly open by design: this project tests the descriptor claims underneath the models rather than building one.*
+*Opened up by Steps 10 and 11, which fit classifiers as instruments for measuring the control groups rather than as predictors — [`docs/10-ml-extension-plan.md`](docs/10-ml-extension-plan.md).*
 
 | Skill | Status | Proof | Date |
 |---|---|---|---|
-| Explain why splitting method matters more than model choice | 🟡 | The negative-set version of the argument is written up in [`00-research-brief.md`](docs/00-research-brief.md); the splitting version has no exercise here | |
-| **Spot data leakage in code you didn't write** | ⬜ | Needs a modelling exercise | |
-| Demonstrate what leakage does to a score, on purpose | ⬜ | Needs a modelling exercise | |
-| Know why accuracy is meaningless when hits are rare | ⬜ | Needs a modelling exercise | |
+| Explain why splitting method matters more than model choice | ✅ | Random folds inflate the same model by only +0.007–0.011 against approved drugs but **+0.028–0.042** against the fair and matched controls — the inflation is largest exactly where the signal is weakest, and would have turned a 0.537 into a 0.579 — [`08-results.md` §3.6.4](docs/08-results.md), [`ml_performance.csv`](data/processed/ml_performance.csv) | 2026-08-17 |
+| **Spot data leakage in code you didn't write** | 🟡 | Found the leak the matched-decoy design creates — each decoy is selected to resemble one specific binder — and established that the obvious fix fails: grouping on scaffold *and* decoy edges merges 59% of the library into one block. Replaced with a paired test — [`ml_dataset.py`](src/ml_dataset.py), [`07-methods.md` §2.7.1](docs/07-methods.md). Found in this project's own design, not in a stranger's code; the full skill wants an external audit | |
+| Demonstrate what leakage does to a score, on purpose | ✅ | Ran the identical model under random and scaffold-grouped folds and reported both, so the size of the inflation is measured rather than asserted — [`src/ml_models.py`](src/ml_models.py) → `SPLIT INFLATION` table in [`ml_performance.csv`](data/processed/ml_performance.csv) | 2026-08-17 |
+| Know why accuracy is meaningless when hits are rare | ✅ | The fair comparison is 1,985 binders against 22,287 controls, where a classifier that calls everything a non-binder is 92% accurate. Accuracy is never reported; average precision is reported against prevalence and every model is class-weighted — [`07-methods.md` §2.7](docs/07-methods.md) | 2026-08-17 |
 | Recognize a result that's too good to be true | ✅ | Took apart an AUROC of 0.87 that swings to 0.899 or 0.784 on the choice of negative set alone — [`00-research-brief.md`](docs/00-research-brief.md) | 2026-08-02 |
 
 ## Module 8 · Reading claims critically
@@ -113,7 +113,7 @@ The eight open entries are concentrated in two places, for one reason each. **Mo
 | Skill | Status | Proof | Date |
 |---|---|---|---|
 | RNA structure vocabulary — motifs, base pairing, stacking | ✅ | Five structural classes analysed separately in [`src/stratified.py`](src/stratified.py); terms defined in [`04-glossary.md`](docs/04-glossary.md) | 2026-08-09 |
-| **Interpret a chemical result — explain *why* a property would matter** | 🟡 | Oxygen count is reported as the one survivor across three structural classes, but no mechanism is offered for why — [`08-results.md` §3.2.2](docs/08-results.md) | |
+| **Interpret a chemical result — explain *why* a property would matter** | 🟡 | Oxygen count survives in three of five structural classes, and is independently the largest and only sign-stable logistic coefficient under all three controls — two methods agreeing on one descriptor of fourteen. Still no mechanism offered, which is what the skill asks for — [`08-results.md` §3.2.2, §3.6.3](docs/08-results.md) | |
 | Recognize when a subgroup is too small, and say so | ✅ | All five classes were checked against the analysis threshold first — the situation the published R-BIND analyses could not reach, several of their classes having fewer than five compounds | 2026-08-09 |
 
 ## Module 10 · Writing it up honestly

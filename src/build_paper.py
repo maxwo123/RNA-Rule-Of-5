@@ -373,6 +373,122 @@ def table_star():
     return "".join(r)
 
 
+def table_ml():
+    """AUROC for every feature set and model under each control group."""
+    d = [x for x in rows("ml_performance.csv") if x["split"] == "scaffold"]
+    order = ["naive", "fair", "matched"]
+    by = {}
+    for x in d:
+        by.setdefault((x["features"], x["model"]), {})[x["task"]] = x
+    r = ['<table><thead><tr><th>Features</th><th>Model</th>'
+         '<th class="n">vs drugs</th><th class="n">vs same screen</th>'
+         '<th class="n">vs matched</th><th class="n">shrinkage</th>'
+         '</tr></thead><tbody>']
+    rowsout = []
+    for (feat, model), t in by.items():
+        if not all(k in t for k in order):
+            continue
+        a = [float(t[k]["auroc"]) for k in order]
+        drop = (a[0] - a[2]) / (a[0] - 0.5) * 100
+        rowsout.append((a[0], feat, model, a, drop))
+    for _, feat, model, a, drop in sorted(rowsout, reverse=True):
+        r.append(f'<tr><td>{e(feat)}</td><td>{e(model)}</td>'
+                 + "".join(f'<td class="n">{v:.3f}</td>' for v in a)
+                 + f'<td class="n">−{drop:.0f}%</td></tr>')
+    r.append("</tbody></table>")
+    return "".join(r)
+
+
+def table_rules_vs_models():
+    """A binary rule's AUROC is its balanced accuracy, so both fit one column."""
+    d = rows("ml_rules_vs_models.csv")
+    label = {"naive": "vs approved drugs", "matched": "vs matched decoys"}
+    names, seen = [], set()
+    for x in d:
+        n = x["classifier"] if x["kind"] == "rule" else "best learned model"
+        if n not in seen:
+            seen.add(n)
+            names.append(n)
+    got = {}
+    for x in d:
+        n = x["classifier"] if x["kind"] == "rule" else "best learned model"
+        got[(n, x["task"])] = float(x["auroc_or_balacc"])
+    r = ['<table><thead><tr><th>Classifier</th>'
+         + "".join(f'<th class="n">{e(v)}</th>' for v in label.values())
+         + '</tr></thead><tbody>']
+    for n in names:
+        cells = "".join(
+            f'<td class="n">{got[(n, k)]:.3f}</td>' if (n, k) in got
+            else '<td class="n">&#8212;</td>' for k in label)
+        strong = n == "best learned model"
+        shown = e(n).replace("&gt;=", "&#8805;")
+        r.append(f'<tr><td>{"<b>" if strong else ""}{shown}{"</b>" if strong else ""}</td>'
+                 f'{cells}</tr>')
+    r.append("</tbody></table>")
+    return "".join(r)
+
+
+def fig_ml_collapse():
+    """Slope chart: AUROC across the three control groups, one line per model."""
+    d = [x for x in rows("ml_performance.csv") if x["split"] == "scaffold"]
+    order = ["naive", "fair", "matched"]
+    by = {}
+    for x in d:
+        by.setdefault((x["features"], x["model"]), {})[x["task"]] = x
+    series = []
+    for (feat, model), t in by.items():
+        if all(k in t for k in order):
+            series.append((feat, model, [float(t[k]["auroc"]) for k in order]))
+    series.sort(key=lambda s: -s[2][2])
+
+    W, H = 760, 400
+    x0, x1, top, bot = 130, 520, 40, 320
+    lo, hi = 0.5, 1.0
+
+    def sy(v):
+        return bot - (v - lo) / (hi - lo) * (bot - top)
+
+    def sx(i):
+        return x0 + i * (x1 - x0) / 2
+
+    s = [f'<svg viewBox="0 0 {W} {H}" role="img" '
+         f'aria-label="AUROC falls from 0.95 against approved drugs to 0.63 '
+         f'against property-matched decoys">']
+    s.append("<title>A learned classifier collapses as the control group is made "
+             "fairer</title>")
+    for v in (0.5, 0.6, 0.7, 0.8, 0.9, 1.0):
+        s.append(line(x0 - 8, sy(v), x1, sy(v), "grid"))
+        s.append(txt(x0 - 16, sy(v) + 4, f"{v:.1f}", "tick", "end"))
+    s.append(txt(x0 + 6, sy(0.5) - 9, "chance", "note", "start"))
+    for i, lab in enumerate(["approved drugs", "same-screen", "matched decoys"]):
+        s.append(txt(sx(i), bot + 26, lab, "tick", "middle"))
+    s.append(txt((x0 + x1) / 2, bot + 50, "control group", "axis-title", "middle"))
+
+    # Colour carries the feature set and shape carries the model, so neither
+    # encoding depends on the other and neither depends on colour alone.
+    hue = {f: f"s{i + 1}" for i, f in enumerate(
+        dict.fromkeys(f for f, _, _ in sorted(series, key=lambda s: s[0])))}
+    shape = {"logistic regression": 0, "gradient boosting": 1}
+
+    placed = []
+    for feat, model, a in series:
+        pts = " ".join(f"{sx(i):.1f},{sy(v):.1f}" for i, v in enumerate(a))
+        cls = hue[feat]
+        s.append(f'<polyline points="{pts}" class="ml-line {cls}"/>')
+        for i, v in enumerate(a):
+            s.append(mark(sx(i), sy(v), shape.get(model, 2), f"dot {cls}",
+                          f"{feat}, {model}: {v:.3f}"))
+        y = sy(a[2])
+        while any(abs(y - p) < 15 for p in placed):
+            y += 15
+        placed.append(y)
+        s.append(line(x1 + 6, sy(a[2]), x1 + 16, y, "leader"))
+        s.append(txt(x1 + 22, y + 4,
+                     f"{feat}, {model.split()[0]}", f"serlab {cls}"))
+    s.append("</svg>")
+    return "".join(s)
+
+
 def table_coverage():
     d = rows("coverage_by_property.csv")
     r = ['<table><thead><tr><th>Property</th><th class="n">R-BIND range (5–95%)</th>'
@@ -647,6 +763,11 @@ figure figcaption{font-size:.92rem; line-height:1.55; color:var(--ink2); margin-
 .dot-accent{fill:var(--accent)} .dot-muted{fill:var(--ink3)}
 .ci{stroke:var(--accent); stroke-width:2; stroke-linecap:round}
 .ci-muted{stroke:var(--ink3)}
+.leader{stroke:var(--grid); stroke-width:1; stroke-linecap:round}
+.ml-line{fill:none; stroke-width:2.4; stroke-linejoin:round; stroke-linecap:round}
+.ml-line.s1{stroke:var(--s1)} .ml-line.s2{stroke:var(--s2)} .ml-line.s3{stroke:var(--s3)}
+.serlab{font-size:11.5px}
+.serlab.s1{fill:var(--s1)} .serlab.s2{fill:var(--s2)} .serlab.s3{fill:var(--s3)}
 .fill-s1{fill:var(--s1)} .fill-s2{fill:var(--s2)} .fill-s3{fill:var(--s3)}
 .fill-seq{fill:var(--seq)} .fill-flag{fill:var(--flag)}
 .fill-track{fill:var(--rule-soft)}
@@ -1173,7 +1294,68 @@ share a definition, and neither states one.</p>''')
       '<details><summary>Show the numbers</summary>'
       '<div class="tablewrap">' + table_star() + '</div></details></figure>')
 
-    A('<h3>4.8 Defects found in the published data</h3>')
+    A('<h3>4.8 The same collapse when the rule is learned, not written</h3>')
+    A('''<p>Everything to this point tests rules somebody wrote by hand, which invites one
+objection: perhaps the separation is real and four hand-tuned thresholds were simply too
+blunt to find it. Letting a model search for the best boundary it can settles that. The
+design was fixed in advance, and no model here is offered as a predictor &#8212; nothing was
+tuned, nothing is released, and a high score is treated as something to explain rather than
+as a success.</p>''')
+
+    A('<figure class="full"><p class="figlab">Figure 8 &#183; Learned classifiers</p>'
+      '<p class="figtitle">A fitted model separates binders from approved drugs at 0.95 '
+      '&#8212; and from a fair control at 0.63</p>'
+      '<div class="chart-scroll">' + fig_ml_collapse() + '</div>'
+      '<figcaption>AUROC runs from 0.5 (chance) to 1.0 (perfect). Every point is scored on '
+      'compounds the model never saw, held out in whole scaffold families so that near-copies '
+      'of a test compound cannot sit in the training set. Label-scrambling controls land at '
+      '0.495&#8211;0.519, confirming the evaluation itself does not leak.</figcaption>'
+      '<details><summary>Show the numbers</summary>'
+      '<div class="tablewrap">' + table_ml() + '</div></details></figure>')
+
+    A('''<p><b>Almost all of the collapse happens before any property matching.</b> Going
+from approved drugs to compounds screened in the same experiment takes the best model from
+0.951 to 0.635. Matching those compounds on properties takes it the rest of the way, to
+0.631 &#8212; 99% of the total fall comes from the change of library alone. The
+descriptor analysis put that figure at 69%. Measured through a model, the library artifact
+accounts for essentially all of it.</p>''')
+
+    A('''<p>Two findings sit underneath the headline and neither should be dropped. The
+first was not what the analysis set out to test.</p>''')
+
+    A('<figure class="full"><p class="figlab">Figure 9 &#183; Rules against models</p>'
+      '<p class="figtitle">Where a model finds 0.95, the published rules find nothing</p>'
+      '<div class="tablewrap">' + table_rules_vs_models() + '</div>'
+      '<figcaption>A rule that either passes a compound or does not has a single operating '
+      'point, and for such a classifier AUROC equals balanced accuracy &#8212; which puts a '
+      'hand-written rule and a fitted model on one scale. 0.5 is chance.</figcaption>'
+      '</figure>')
+
+    A('''<p><b>The rules fail against the naive control too.</b> Against approved drugs there
+is a great deal of separation available, and a model extracts almost all of it. The published
+rules capture next to none, one reading of the STaR rule landing below chance. So they are
+not a lossy summary of a real effect &#8212; they do not describe even the artifact.</p>''')
+
+    A('''<p><b>Bulk properties are exhausted; molecular structure is not.</b> Against matched
+decoys, gradient boosting on the fourteen properties reaches 0.537, and on the strictest test
+available &#8212; ranking each held-out binder against its own five decoys and nothing else
+&#8212; 0.530, an interval touching chance. Structural fingerprints reach 0.629 and 0.625 on
+the same paired test, with an interval clearly excluding it. Adding the properties to the
+fingerprints changes nothing, so whatever the model is using is not the property panel.</p>''')
+
+    A('''<p>The honest reading is two-part. The property-based description of RNA binders is
+finished: no function of these fourteen numbers separates binders from matched decoys. But
+something in the molecular structure does, worth roughly 0.13 of AUROC above chance &#8212;
+far too weak to select compounds with, and far too consistent to dismiss.</p>''')
+
+    A('''<div class="railnote"><b>Not a worse model</b>A lower score under a fair control is
+not a worse model. Wen et al. report the complement of this result: a model trained on naive
+negatives scored 0.598 on an external benchmark and 0.433 on a second &#8212; worse than
+random &#8212; while the same model trained on property-matched decoys reached 0.899. The
+collapse measured here is the price of an honest control group, and the published evidence is
+that the price buys transferability.</div>''')
+
+    A('<h3>4.9 Defects found in the published data</h3>')
     A('''<p>These are reported because anyone reusing these datasets will hit them, and
 because two of them corrupt exactly the properties under test.</p>''')
     A('''<ul>
