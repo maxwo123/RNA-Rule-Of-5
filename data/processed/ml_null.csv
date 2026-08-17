@@ -1,0 +1,4 @@
+task,control,n_runs,mean_auroc,sd,max_auroc
+naive,naive: approved drugs,20,0.519,0.0649,0.6645
+fair,fair: same-screen non-binders,20,0.5058,0.0391,0.5702
+matched,matched: property-matched decoys,20,0.4952,0.023,0.5431

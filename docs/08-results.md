@@ -202,3 +202,159 @@ would have stripped stereocentres from 23% of ROBIN's stereo-bearing compounds
 against 47% of R-BIND's. Since stereocentre count is one of the descriptors under
 test, that asymmetry would have manufactured a difference no chemistry accounts
 for.
+
+---
+
+## 3.6 A learned classifier collapses the same way
+
+*`src/ml_dataset.py`, `src/ml_models.py` → `data/processed/ml_performance.csv`,
+`ml_paired.csv`, `ml_null.csv`, `ml_rules_vs_models.csv`, `ml_importance.csv`*
+
+The rules tested in §3.4 are classifiers written by hand, so a null result there
+invites one objection: perhaps the separation exists and four hand-tuned
+thresholds were too blunt to find it. Fitting the boundary instead of asserting
+it settles that. The design was fixed in advance (`docs/10-ml-extension-plan.md`)
+and the models are instruments, not products — nothing is tuned, nothing is
+offered as a predictor.
+
+**The same collapse appears, and it is larger.**
+
+| Features | Model | vs drugs | vs same screen | vs matched | shrinkage |
+|---|---|---|---|---|---|
+| properties + ECFP4 | gradient boosting | 0.951 | 0.635 | 0.631 | 71% |
+| ECFP4 | gradient boosting | 0.933 | 0.633 | 0.629 | 70% |
+| properties | gradient boosting | 0.906 | 0.579 | **0.537** | 91% |
+| properties + ECFP4 | logistic | 0.868 | 0.606 | 0.601 | 73% |
+| ECFP4 | logistic | 0.866 | 0.607 | 0.601 | 72% |
+| properties | logistic | 0.809 | 0.632 | 0.601 | 67% |
+
+*AUROC under five scaffold-grouped folds; 1,000-resample stratified bootstrap
+intervals in `ml_performance.csv`. Shrinkage is measured on AUROC above chance,
+since 0.50 is the floor. **Figure 3.***
+
+Against approved drugs the best model reaches **0.951**, exceeding the **0.87**
+reported for this dataset in 2023. This is not a replication of that figure —
+the features, the model and the split all differ, and the comparison is offered
+only to establish that the naive separation is at least as large here as it was
+there. The number is reproduced not as a success but as the quantity to be
+explained: against compounds screened in the same experiment it falls to
+**0.635**, and against property-matched decoys to **0.631**.
+
+**The decomposition is more extreme than for the descriptors.** Of the total
+collapse in AUROC above chance, **99% is removed by the fair control alone**
+(0.951 → 0.635); property matching removes the remaining 1% (0.635 → 0.631). The
+descriptor analysis in §3.2 attributed 69% of its shrinkage to the library
+artifact. Measured through a model, the library artifact accounts for essentially
+all of it.
+
+### 3.6.1 The rules fail even where the signal is large
+
+*`ml_rules_vs_models.csv`*
+
+A binary rule has one operating point, and the AUROC of a binary classifier is
+its balanced accuracy — which puts a hand-written rule and a fitted model on one
+axis.
+
+| Classifier | vs approved drugs | vs matched decoys |
+|---|---|---|
+| STaR rule (2D relPSA) | 0.490 | 0.530 |
+| STaR rule (3D relPSA) | 0.570 | 0.511 |
+| Lipinski (≥3 of 4) | 0.530 | 0.499 |
+| best learned model | **0.951** | **0.631** |
+
+This is the sharpest result in the section, and it is not the one the extension
+was built to find. Against approved drugs there is a great deal of separation
+available — a model extracts 0.951 of it — and **the published rules capture
+almost none**, one convention of the STaR rule landing below chance at 0.490.
+The rules do not fail only because the fair control removes the signal. They
+fail against the naive control too, where the signal is enormous.
+
+The rules are therefore not a lossy summary of a real effect. They do not
+describe even the artifact.
+
+### 3.6.2 What survives, and what it is made of
+
+Under matched decoys the two feature sets part company, and the difference is
+the most informative thing here.
+
+- **Bulk properties carry almost nothing.** Gradient boosting on the 14-descriptor
+  panel reaches 0.537, and on the paired test — each held-out binder ranked
+  against its own five decoys — **0.530 [0.515, 0.546]**.
+- **Structure carries a weak but real signal.** ECFP4 reaches 0.629, and the
+  paired test gives **0.625 [0.610, 0.640]**, an interval clearly excluding
+  chance.
+- **Adding properties to fingerprints changes nothing** (0.631 versus 0.629),
+  so whatever the model is using is not the descriptor panel.
+
+The honest reading is two-part and neither half should be dropped. The
+property-based description of RNA binders is exhausted: no function of these 14
+descriptors separates binders from matched decoys. But there is something in the
+molecular structure that the descriptors do not capture, worth roughly 0.13
+AUROC above chance. It is far too weak to select compounds with, and far too
+consistent to dismiss.
+
+### 3.6.3 The learned coefficients relocate the published claim
+
+*`ml_importance.csv`*
+
+Standardised logistic coefficients on the descriptor panel, fitted separately
+against each control group. A coefficient that changes sign between columns was
+describing the control group rather than the binders.
+
+| Descriptor | vs drugs | vs same screen | vs matched |
+|---|---|---|---|
+| oxygen count | −1.347 | −0.901 | −0.833 |
+| H-bond acceptors | +1.138 | +0.306 | +0.331 |
+| nitrogen count | −0.514 | −0.615 | −0.527 |
+| **aromatic rings** | **+0.510** | **−0.193** | **−0.174** |
+| **molecular weight** | **−0.580** | **+0.202** | **+0.418** |
+| **TPSA** | **−0.247** | **+0.125** | **+0.039** |
+| **fraction sp³** | **+0.076** | **−0.177** | **−0.161** |
+
+**Aromatic ring count flips sign.** More aromatic rings push a compound towards
+"RNA binder" when the comparison is approved drugs (+0.510) and away from it when
+the comparison is matched decoys (−0.174). The field's central structural claim —
+that RNA binders are flatter and more aromatic — is, on this evidence, a
+statement about approved drugs. Molecular weight, TPSA and fraction sp³ flip the
+same way.
+
+**Oxygen count does not flip.** It is the largest coefficient in every column and
+holds its sign and most of its magnitude throughout (−1.347, −0.901, −0.833).
+That is the same descriptor §3.2.2 found surviving stratification in three of
+five structural classes, recovered here by a different method. Two independent
+analyses agreeing on one descriptor out of fourteen is the strongest single
+signal this project has produced — and no mechanism is offered for it.
+
+### 3.6.4 The validity checks
+
+All three were fixed before the evaluation (§2.7.1) and all three are reported
+whatever they say.
+
+**Label scrambling** lands where it must: 0.495 ± 0.023 against matched decoys,
+0.506 ± 0.039 against the fair control, 0.519 ± 0.065 against approved drugs over
+20 runs each. The evaluation itself does not leak. The naive comparison's wider
+spread reflects its smaller control set (2,142 compounds) and is the reason its
+intervals should be read less confidently than the others'.
+
+**Random splitting inflates, and it inflates worst where the signal is weakest.**
+The same model scored with random folds instead of scaffold-grouped folds gains
++0.007 to +0.011 on the naive comparison but **+0.028 to +0.042** on the fair and
+matched comparisons. A careless split would have turned the properties-only
+matched result from 0.537 into 0.579 — from "chance" into "something" — which is
+precisely the failure mode this project exists to document.
+
+**The paired test** is reported in §3.6.2 and agrees with the pooled estimate
+throughout, so the decoy pairing is not carrying the result.
+
+### 3.6.5 What this does not show
+
+A lower AUROC under matched controls is **not a worse model**. Wen et al. (2026)
+report the complement of this result: a model trained on naive negatives scored
+0.598 on an external benchmark and 0.433 on a second — worse than random — while
+the same model trained on property-matched decoys reached 0.899. The collapse
+reported here is the price of an honest control group, and the published evidence
+is that the price buys transferability.
+
+No model in this section is offered for use. None was tuned, none was validated
+on an external set, and the surviving effect is far too small to select compounds
+with. The claim is about what the evidence supports, not about what predicts.

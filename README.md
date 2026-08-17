@@ -28,6 +28,8 @@ Against approved drugs, 7 of 14 properties separate RNA binders from the control
 
 The pipeline reproduces the published comparison first, as a precondition for interpreting anything new: 15 of 16 descriptors match the published direction and significance verdict, with recomputed means within a median 0.9% of the published values. The original measurements were sound. What is in question is what they were compared against.
 
+**The same thing happens when the rule is learned instead of written.** A gradient-boosted classifier separates RNA binders from approved drugs at AUROC 0.951 — comfortably above the 0.87 published for this dataset — and falls to 0.631 against property-matched decoys from the same screen. 99% of that collapse happens before any property matching, simply by comparing within one library. Two details are worth more than the headline: the published rules score 0.490–0.570 against approved drugs *where a model finds 0.951*, so they do not describe even the artifact; and molecular fingerprints hold a weak but real 0.629 under the fair control where the property panel reaches only 0.537. There is something in the structure that the properties do not capture — far too small to select compounds with, and too consistent to dismiss.
+
 Three qualifications matter and are stated at length in the results:
 
 - **One signal survives.** Oxygen count remains non-negligible under matched controls in three of five RNA structural classes. The effect is small.
@@ -48,6 +50,7 @@ For the reasoning behind them, read in order:
 2. **[`docs/01-project-plan.md`](docs/01-project-plan.md)** — the plan, in ten steps, with the predictions recorded before each step was run.
 3. **[`docs/07-methods.md`](docs/07-methods.md)** — every data source, curation decision and statistical choice, each naming the script that implements it.
 4. **[`docs/08-results.md`](docs/08-results.md)** — every result, each naming the file its numbers were read from.
+5. **[`docs/10-ml-extension-plan.md`](docs/10-ml-extension-plan.md)** — the machine-learning extension: why fitting a classifier here is an audit rather than the model-building the plan warns against, and the design fixed before it was run.
 
 Two documents are history rather than findings. **[`docs/05-scouting-report.md`](docs/05-scouting-report.md)** is a rapid feasibility analysis run before the pipeline existed; **it is not a result**, and the warnings at the top explain why. **[`docs/06-progress-report.md`](docs/06-progress-report.md)** narrates the project as of early August 2026 and has been overtaken by the two documents above.
 
@@ -80,6 +83,8 @@ Two documents are history rather than findings. **[`docs/05-scouting-report.md`]
 
 Steps 0 through 8 of the plan are done: curation pipeline, replication gate, matched controls, core comparison, promiscuity control, rule evaluation and stratified analysis. Step 9, the write-up, is under way — Methods and Results are drafted and the informal paper builds from them.
 
+Steps 10 through 12, added 2026-08-17, repeat the comparison with the classifier **fitted** rather than asserted, closing a commitment Step 7 made and did not keep. The plan and its pre-registered design are in [`docs/10-ml-extension-plan.md`](docs/10-ml-extension-plan.md); the results are §3.6, and the paper carries them as §4.8. No model here is a predictor — none is tuned, none is released, and a high score is treated as an artifact to explain.
+
 ---
 
 ## Running this project
@@ -107,9 +112,14 @@ uv run python src/star_rules.py        # evaluate the published STaR rules
 uv run python src/stratified.py        # by RNA structural class
 uv run python src/rbind_matched.py     # the same design applied to R-BIND
 uv run python src/coverage.py          # whether that design was viable at all
+uv run python src/ml_dataset.py        # learning dataset: fingerprints, scaffolds
+uv run python src/ml_models.py         # learned classifiers under the same controls
 uv run python src/figures.py           # figures 1 and 2
+uv run python src/ml_figures.py        # figure 3
 ./src/render_paper.sh                  # docs/09-informal-paper.html and .pdf
 ```
+
+`src/ml_models.py` takes roughly half an hour; every other script runs in minutes.
 
 `uv run pytest` runs the curation tests. `uv run jupyter lab` opens the exploratory notebooks, which are a record of earlier work and are not part of the pipeline.
 

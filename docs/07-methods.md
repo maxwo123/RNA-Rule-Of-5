@@ -238,9 +238,82 @@ verdict** at α = 0.05 both match the published values.
 
 ---
 
-## 2.7 Software
+## 2.7 Learned classifiers
 
-Python 3.14.6, RDKit 2026.03.4, pandas 3.0.5, SciPy 1.18.0, NumPy 2.5.1.
+The rule evaluation in §2.6 tests classifiers somebody wrote by hand. To
+establish that a negative result there is a fact about the evidence rather than
+about the rule-writing, the same three comparisons were repeated with the
+decision boundary **fitted** rather than asserted (`src/ml_dataset.py`,
+`src/ml_models.py`). The design was fixed in advance and is recorded in
+`docs/10-ml-extension-plan.md`.
+
+No model here is offered as a predictor. Nothing is tuned, nothing is released,
+and a high score is treated as an artifact to be explained rather than as a
+result. The model is an instrument for measuring how much separable signal each
+control group leaves behind, used exactly as enrichment factor is used in §2.6.
+
+**Compounds.** Unchanged. The sets, the standardisation ladder and the matching
+scheme are imported from `src/matched_controls.py`, and the approved-drug set is
+taken by identifier from the Step 3 table so that its 140–706 Da window is
+preserved. 490 approved drugs also appear in the ROBIN screening library; the
+22 of those that are RNA binders are excluded from the naive negative set, since
+a compound cannot serve as its own control.
+
+**Features.** Three sets: the 14-descriptor panel of §2.3; ECFP4 (Morgan,
+radius 2, 2,048 bits); and the two concatenated. ASA and relPSA are withheld for
+the reason given in §2.3 — the surface-area convention is unresolved, and a
+model must not be handed a feature the descriptor analysis declined to use.
+
+**Models.** L2-regularised logistic regression and histogram gradient boosting,
+both at library defaults with `class_weight='balanced'`. **No hyperparameter was
+tuned at any point**, which is a design commitment rather than an economy: a
+tuned model measures the tuner. Logistic regression is included because it *is*
+a rule — one weight per descriptor and one threshold — so its coefficients can
+be read directly against what the published rules assert.
+
+**Validation.** Five folds grouped on **Bemis-Murcko scaffold**, so that whole
+analogue series are held out together. Vendor libraries are built as analogue
+series, and a random split leaves near-copies of every test compound in the
+training set. A random split is computed alongside solely to measure how much it
+inflates, and is never reported as a result.
+
+**AUROC** is the primary metric, with stratified percentile bootstrap intervals
+over 1,000 resamples. Average precision is reported against prevalence, and
+accuracy is never reported: the negative sets range from 2,142 to 22,287
+compounds against 1,985 binders, and on the fair comparison a model that calls
+everything a non-binder is 92% accurate.
+
+### 2.7.1 Three ways the score could be wrong, and the control for each
+
+Fixed before the evaluation so that none could be added or dropped afterwards.
+
+**Learning the matching scheme.** Each decoy was selected to resemble one
+particular binder, so a pooled score mixes that structure into the estimate. The
+**paired test** removes it: each held-out binder is ranked against its own five
+decoys and nothing else, and the statistic is the proportion of those pairs it
+wins. This is the strictest form of the question and needs no grouping, because
+the comparison is within-set.
+
+Folding the pairing into the fold assignment was tried first and abandoned:
+joining every decoy to its binder and every compound to its scaffold-mates
+merges **59% of the library into one connected block**, because shared decoys
+chain unrelated binders together, leaving nothing that can be held out. It is
+also the wrong instinct — a decoy resembles its binder while carrying the
+opposite label, so seeing the binder in training makes the decoy harder to call,
+not easier.
+
+**Fitting noise.** Labels were permuted and the entire scaffold-grouped
+procedure rerun 20 times per control group. A pipeline that scores above chance
+on scrambled labels is leaking through the evaluation itself.
+
+**Reading class imbalance.** Handled by the metric choice above.
+
+---
+
+## 2.8 Software
+
+Python 3.14.6, RDKit 2026.03.4, pandas 3.0.5, SciPy 1.18.0, NumPy 2.5.1,
+scikit-learn 1.9.0.
 Dependencies are pinned in `uv.lock`. All random seeds are fixed. The analysis
 is reproducible from a clean clone given the data-acquisition step in the
 README; 24 known-answer tests covering the curation ladder run with

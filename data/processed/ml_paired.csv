@@ -1,0 +1,7 @@
+features,model,n_binders,n_pairs,paired_auc,ci_lo,ci_hi,reading
+properties,logistic regression,1985,9925,0.599,0.5841,0.615,weak
+properties,gradient boosting,1985,9925,0.53,0.515,0.5457,indistinguishable from chance
+ECFP4,logistic regression,1985,9925,0.5992,0.5847,0.6145,weak
+ECFP4,gradient boosting,1985,9925,0.6247,0.6095,0.64,weak
+properties + ECFP4,logistic regression,1985,9925,0.5992,0.5844,0.6144,weak
+properties + ECFP4,gradient boosting,1985,9925,0.6214,0.6053,0.6382,weak
