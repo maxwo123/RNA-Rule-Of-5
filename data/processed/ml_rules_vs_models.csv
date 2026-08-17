@@ -1,0 +1,9 @@
+task,classifier,kind,auroc_or_balacc,mcc,enrichment
+naive,STaR rule (2D relPSA),rule,0.49,-0.0218,0.968
+naive,STaR rule (3D relPSA),rule,0.5699,0.1655,1.088
+naive,Lipinski (>=3 of 4),rule,0.5297,0.152,1.03
+naive,best model: properties + ECFP4 / gradient boosting,model,0.9508,0.7817,
+matched,STaR rule (2D relPSA),rule,0.5304,0.0577,1.196
+matched,STaR rule (3D relPSA),rule,0.5108,0.0229,1.021
+matched,Lipinski (>=3 of 4),rule,0.4987,-0.0111,0.998
+matched,best model: properties + ECFP4 / gradient boosting,model,0.6311,0.1793,
